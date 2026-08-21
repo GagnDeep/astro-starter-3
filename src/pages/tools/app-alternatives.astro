@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AppAlternatives from "../../components/tools/AppAlternatives.jsx";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "App Alternatives Finder Tool",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All"
+};
+---
+
+<Layout
+  title="Open-Source App Alternatives Finder Tool"
+  description="Search open-source, zero-tracking replacements for Google Chrome, WhatsApp, Google Maps, Gmail, YouTube, and Google Drive."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-6">
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/tools" class="hover:text-sky-400">Tools</a>
+      <span>/</span>
+      <span class="text-slate-200">App Alternatives</span>
+    </nav>
+
+    <AppAlternatives client:visible />
+
+    <ThreatCaptureCallout variant="inline" />
+  </div>
+</Layout>

@@ -1,26 +1,81 @@
 ---
-import { footer } from "../../../data/navigation.json";
+import ThreatCaptureCallout from "../utility/ThreatCaptureCallout.astro";
 ---
 
-<footer class="bg-gray-800 text-white">
-  <div class="mx-auto max-w-6xl px-8 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-8">
-      <a class="flex justify-center sm:justify-start" href={footer.logo_url}>
-        <img class="w-48" src={footer.logo} alt={footer.logo_alt_text} />
-      </a>
+<footer class="bg-slate-950 border-t border-slate-800 mt-auto text-slate-400 font-mono text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-      <ul class="flex gap-6 items-center justify-center">
-        {footer.links.map((link) => (
-          <li>
-            <a class="hover:text-gray-300 transition-colors" href={link.link}>
-              {link.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <!-- Footer Threat Intel Capture Block -->
+    <ThreatCaptureCallout variant="footer" />
 
-      <div class="text-center sm:text-end text-sm text-gray-400">
-        &copy; {new Date().getFullYear()} {footer.copyright}
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-8 border-t border-b border-slate-800">
+
+      <!-- Column 1: Core Mission & Verification Statement -->
+      <div class="space-y-3 md:col-span-1">
+        <a href="/" class="flex items-center gap-2">
+          <div class="w-6 h-6 bg-sky-500 text-slate-950 font-display font-extrabold flex items-center justify-center text-xs cut-corner-sm">
+            MPP
+          </div>
+          <span class="font-display font-bold text-slate-100 text-sm">mostprivatephone.com</span>
+        </a>
+        <p class="text-xs leading-relaxed text-slate-400">
+          Independent benchmark for hardened smartphones, GrapheneOS compatibility, AOSP security models, and hardware remote attestation.
+        </p>
+        <p class="text-[11px] text-slate-400">
+          Primary sources cited with dates. Sceptical evaluation of all hardware threat claims.
+        </p>
+      </div>
+
+      <!-- Column 2: Navigation Hubs -->
+      <div>
+        <h4 class="font-display text-slate-200 text-xs uppercase font-bold tracking-wider mb-3">Core Hubs</h4>
+        <ul class="space-y-2">
+          <li><a href="/devices" class="hover:text-sky-400 transition-colors">Device Reviews Directory</a></li>
+          <li><a href="/concepts" class="hover:text-sky-400 transition-colors">Privacy Concepts Library</a></li>
+          <li><a href="/guides" class="hover:text-sky-400 transition-colors">Hardening & Setup Guides</a></li>
+          <li><a href="/tools" class="hover:text-sky-400 transition-colors">Interactive Security Tools</a></li>
+          <li><a href="/posts" class="hover:text-sky-400 transition-colors">Deep-Dive Analysis Posts</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Key Comparisons & Tools -->
+      <div>
+        <h4 class="font-display text-slate-200 text-xs uppercase font-bold tracking-wider mb-3">Direct Comparisons</h4>
+        <ul class="space-y-2">
+          <li><a href="/compare/grapheneos-vs-calyxos" class="hover:text-sky-400 transition-colors">GrapheneOS vs CalyxOS</a></li>
+          <li><a href="/compare/pixel-8a-vs-fairphone-5" class="hover:text-sky-400 transition-colors">Pixel 8a vs Fairphone 5</a></li>
+          <li><a href="/compare/grapheneos-vs-lineageos" class="hover:text-sky-400 transition-colors">GrapheneOS vs LineageOS</a></li>
+          <li><a href="/compare/nitrophone-vs-pixel" class="hover:text-sky-400 transition-colors">NitroPhone vs Stock Pixel</a></li>
+          <li><a href="/tools/threat-model-quiz" class="hover:text-sky-400 transition-colors">Threat Model Quiz</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Ethics & Compliance -->
+      <div>
+        <h4 class="font-display text-slate-200 text-xs uppercase font-bold tracking-wider mb-3">Site Standards</h4>
+        <ul class="space-y-2">
+          <li><a href="/about" class="hover:text-sky-400 transition-colors">About & Methodology</a></li>
+          <li><a href="/faq" class="hover:text-sky-400 transition-colors">Frequently Asked Questions</a></li>
+          <li><a href="/contact" class="hover:text-sky-400 transition-colors">Encrypted Contact & PGP</a></li>
+          <li><a href="/privacy" class="hover:text-sky-400 transition-colors">No-Tracking Privacy Policy</a></li>
+          <li><a href="/legal" class="hover:text-sky-400 transition-colors">Legal & FTC Disclosures</a></li>
+          <li><a href="/rss.xml" class="hover:text-amber-400 transition-colors flex items-center gap-1">
+            <svg class="w-3 h-3 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/></svg>
+            <span>RSS Intel Feed</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Regulatory Disclosure & Copyright Bar -->
+    <div class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+      <div>
+        © {new Date().getFullYear()} mostprivatephone.com. All technical content primary-sourced and evidence-verified.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>No Cookie Tracking</span>
+        <span>Zero Third-Party Analytics</span>
+        <a href="/legal" class="text-slate-300 hover:text-sky-400 underline">Affiliate Disclosure</a>
       </div>
     </div>
   </div>

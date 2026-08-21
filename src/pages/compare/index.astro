@@ -1,0 +1,72 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const comparisons = await getCollection("comparisons");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Direct Smartphone & OS Security Comparisons",
+  "itemListElement": comparisons.map((c, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": c.data.title,
+    "url": `https://mostprivatephone.com/compare/${c.id.replace('.md', '')}`
+  }))
+};
+---
+
+<Layout
+  title="Direct Head-to-Head Smartphone & OS Security Comparisons"
+  description="Side-by-side technical breakdowns comparing GrapheneOS vs CalyxOS, Pixel 8a vs Fairphone 5, NitroPhone vs Pixel, GrapheneOS vs LineageOS, and De-Googled vs Stock Android."
+  jsonLd={jsonLd}
+>
+  <div class="py-6 max-w-4xl mx-auto">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Direct Comparisons</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Head-to-Head Security Comparisons
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Objective side-by-side technical evaluations comparing hardware security modules, operating systems, and privacy trade-offs.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {comparisons.map((item) => (
+        <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner hover:border-sky-500/60 transition-colors">
+          <div class="flex items-center gap-2 text-xs font-mono text-sky-400 mb-2">
+            <span>VS COMPARISON</span>
+            <span>•</span>
+            <span class="text-slate-300">{item.data.item_a} vs {item.data.item_b}</span>
+          </div>
+
+          <h2 class="text-xl font-display font-bold text-slate-100 mb-2">
+            <a href={`/compare/${item.id.replace('.md', '')}`} class="hover:text-sky-400 transition-colors">
+              {item.data.title}
+            </a>
+          </h2>
+
+          <p class="text-xs font-mono text-slate-300 leading-relaxed mb-4">
+            {item.data.summary}
+          </p>
+
+          <div class="bg-slate-950 p-3 border border-slate-700/80 text-xs font-mono text-slate-300 mb-4">
+            <strong class="text-sky-400 font-display">Bottom Line Verdict:</strong> {item.data.verdict}
+          </div>
+
+          <a
+            href={`/compare/${item.id.replace('.md', '')}`}
+            class="text-xs font-mono text-sky-400 font-semibold hover:underline"
+          >
+            Read Full Comparison Matrix →
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

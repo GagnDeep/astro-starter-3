@@ -1,0 +1,169 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const devices = await getCollection("devices");
+  return devices.map((device) => ({
+    params: { slug: device.id.replace('.md', '') },
+    props: { device },
+  }));
+}
+
+const { device } = Astro.props;
+const { Content } = await render(device);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": `${device.data.brand} ${device.data.model}`,
+    "description": device.data.summary,
+    "brand": {
+      "@type": "Brand",
+      "name": device.data.brand
+    },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": device.data.price_range,
+      "availability": "https://schema.org/InStock"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Review",
+    "itemReviewed": {
+      "@type": "Product",
+      "name": `${device.data.brand} ${device.data.model}`
+    },
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": device.data.rating,
+      "bestRating": "10",
+      "worstRating": "1"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "mostprivatephone.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "mostprivatephone.com"
+    }
+  }
+];
+---
+
+<Layout
+  title={`${device.data.title}`}
+  description={device.data.summary}
+  hasAffiliateLinks={true}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto py-6">
+    <!-- Breadcrumb -->
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/devices" class="hover:text-sky-400">Devices</a>
+      <span>/</span>
+      <span class="text-slate-200">{device.data.model}</span>
+    </nav>
+
+    <!-- Review Header -->
+    <header class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-xs font-mono bg-sky-500/10 text-sky-400 border border-sky-500/30 px-2.5 py-1 cut-corner-sm">
+          {device.data.recommendation_status}
+        </span>
+        <span class="text-xs font-mono text-slate-400">
+          Price: {device.data.price_range}
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-slate-50 mb-4">
+        {device.data.title}
+      </h1>
+
+      <p class="text-slate-300 font-mono text-sm leading-relaxed mb-6">
+        {device.data.summary}
+      </p>
+
+      <!-- Key Specs Table -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-800/80 border border-slate-700 p-4 cut-corner-sm font-mono text-xs">
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase">SoC</span>
+          <strong class="text-slate-100">{device.data.soc}</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase">Security Chip</span>
+          <strong class="text-slate-100">{device.data.security_chip}</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase">HW Attestation</span>
+          <strong class="text-emerald-400">{device.data.hardware_attestation}</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase">Patch Support End</span>
+          <strong class="text-sky-400">{device.data.guaranteed_patch_end}</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- HONEST DOWNSIDES BLOCK -->
+    <div class="bg-slate-800/90 border-l-4 border-amber-500 p-5 my-6 cut-corner-sm">
+      <h3 class="text-base font-display font-bold text-amber-400 mb-2 flex items-center gap-2">
+        <span>⚠ HONEST DOWNSIDES & TRADE-OFFS</span>
+      </h3>
+      <ul class="list-disc list-inside space-y-1 font-mono text-xs text-slate-300 mb-4">
+        {device.data.downsides.map((downside) => (
+          <li>{downside}</li>
+        ))}
+      </ul>
+      <div class="bg-slate-950 p-3 border border-slate-700 text-xs font-mono text-slate-300">
+        <strong class="text-amber-400">Who Should NOT Buy This Device:</strong> {device.data.anti_recommendation_who}
+      </div>
+    </div>
+
+    <!-- Primary Citation Banner -->
+    <div class="bg-slate-950 border border-slate-800 p-4 mb-8 font-mono text-xs text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div>
+        <strong class="text-slate-200">Primary Source Citation:</strong> {device.data.primary_source.name} ({device.data.primary_source.date})
+      </div>
+      <a
+        href={device.data.primary_source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sky-400 hover:underline shrink-0"
+      >
+        View Vendor Source ↗
+      </a>
+    </div>
+
+    <!-- Main Review Body Prose -->
+    <div class="prose prose-slate max-w-none">
+      <Content />
+    </div>
+
+    <!-- Affiliate Buying Action Block -->
+    {device.data.affiliate_link && (
+      <div class="bg-slate-800 border border-slate-700 p-6 my-8 text-center cut-corner">
+        <h3 class="text-lg font-display font-bold text-slate-100 mb-2">Buy Unlocked Hardware for GrapheneOS / CalyxOS Flashing</h3>
+        <p class="text-xs font-mono text-slate-300 mb-4">Verify unlocked status prior to purchase. Carrier locked models (e.g. Verizon Pixels) cannot unlock bootloaders.</p>
+        <a
+          href={device.data.affiliate_link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-sky-500 hover:bg-sky-400 text-slate-950 font-display font-bold text-xs px-6 py-3 cut-corner-sm transition-colors"
+        >
+          Check Unlocked Pricing & Availability ↗
+        </a>
+      </div>
+    )}
+
+    <!-- Inline Threat Capture -->
+    <ThreatCaptureCallout variant="inline" />
+  </article>
+</Layout>

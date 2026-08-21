@@ -1,0 +1,74 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const concepts = await getCollection("concepts");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Smartphone Privacy & Security Concepts Library",
+  "itemListElement": concepts.map((c, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": c.data.title,
+    "url": `https://mostprivatephone.com/concepts/${c.id.replace('.md', '')}`
+  }))
+};
+---
+
+<Layout
+  title="Privacy & Hardware Security Concepts Library (15 Articles)"
+  description="Master foundational smartphone threat modeling, verified boot, hardware attestation, baseband isolation, sandboxed Play Services, and MAC randomization."
+  jsonLd={jsonLd}
+>
+  <div class="py-6">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Reference Library</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Smartphone Privacy & Security Concepts Library (15 Articles)
+      </h1>
+      <p class="text-slate-300 font-mono text-sm max-w-3xl leading-relaxed">
+        Technical breakdowns of mobile attack surfaces, AOSP sandboxing mechanics, cryptographic remote attestation, and hardware security module architecture.
+      </p>
+    </div>
+
+    <!-- Grid of 15 Concepts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {concepts.map((concept) => (
+        <div class="bg-slate-800/80 border border-slate-700 p-5 cut-corner flex flex-col justify-between hover:border-sky-500/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 border border-sky-500/30">
+                {concept.data.category}
+              </span>
+              <span class="text-[10px] font-mono text-amber-400 border border-amber-500/30 px-2 py-0.5 bg-amber-500/10">
+                Threat: {concept.data.threat_level}
+              </span>
+            </div>
+
+            <h2 class="text-lg font-display font-bold text-slate-100 mb-2">
+              <a href={`/concepts/${concept.id.replace('.md', '')}`} class="hover:text-sky-400 transition-colors">
+                {concept.data.title}
+              </a>
+            </h2>
+
+            <p class="text-xs font-mono text-slate-300 line-clamp-3 mb-4 leading-relaxed">
+              {concept.data.summary}
+            </p>
+          </div>
+
+          <a
+            href={`/concepts/${concept.id.replace('.md', '')}`}
+            class="text-xs font-mono text-sky-400 font-semibold hover:underline pt-3 border-t border-slate-700/60"
+          >
+            Read Technical Concept →
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

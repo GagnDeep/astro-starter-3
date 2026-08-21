@@ -1,0 +1,56 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThreatModelQuiz from "../../components/tools/ThreatModelQuiz.jsx";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Threat Model Quiz Tool",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All"
+};
+---
+
+<Layout
+  title="Threat Model Quiz — Interactive Smartphone Security Diagnostic"
+  description="Determine your mobile threat profile tier and find the optimal combination of hardware (Google Pixel, Fairphone, Librem 5) and operating system (GrapheneOS, CalyxOS, PureOS)."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-6">
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/tools" class="hover:text-sky-400">Tools</a>
+      <span>/</span>
+      <span class="text-slate-200">Threat Model Quiz</span>
+    </nav>
+
+    <!-- Client Island with client:visible -->
+    <ThreatModelQuiz client:visible />
+
+    <!-- Static Fallback for No-JS Environments -->
+    <noscript>
+      <div class="mt-8 p-6 bg-slate-800 border border-slate-700 cut-corner font-mono text-xs text-slate-300">
+        <h3 class="text-lg font-display font-bold text-sky-400 mb-2">[STATIC FALLBACK MATRIX: NO JAVASCRIPT DETECTED]</h3>
+        <p class="mb-4">Here is the static guidance matrix based on threat tier:</p>
+        <div class="space-y-4">
+          <div class="bg-slate-950 p-4 border border-slate-700">
+            <strong class="text-slate-100 block mb-1">Tier 1 & 2: Mass Surveillance & Physical Theft Defense</strong>
+            <p>Recommendation: <strong>Google Pixel 8a or Pixel 9</strong> running <strong>GrapheneOS</strong>. Provides Titan M2 HSM rate-limiting, custom key verified boot, and MTE memory safety.</p>
+          </div>
+          <div class="bg-slate-950 p-4 border border-slate-700">
+            <strong class="text-slate-100 block mb-1">Tier 3: Targeted Forensics & Dissident Protection</strong>
+            <p>Recommendation: <strong>Google Pixel 9 Pro</strong> running <strong>GrapheneOS</strong> with secondary profile isolation, JIT disabled, and auto-reboot timers.</p>
+          </div>
+          <div class="bg-slate-950 p-4 border border-slate-700">
+            <strong class="text-slate-100 block mb-1">Tier 4: Physical Hardware Kill Switches Needed</strong>
+            <p>Recommendation: <strong>Purism Librem 5</strong> running PureOS (accepting short battery life trade-offs for physical circuit breakers).</p>
+          </div>
+        </div>
+      </div>
+    </noscript>
+
+    <ThreatCaptureCallout variant="inline" />
+  </div>
+</Layout>

@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "No-Tracking Privacy Policy",
+  "description": "Technical zero-tracking privacy guarantee for mostprivatephone.com."
+};
+---
+
+<Layout
+  title="No-Tracking Privacy Policy — Zero Third-Party Analytics"
+  description="Technical privacy policy for mostprivatephone.com. We use zero tracking scripts, zero cookie banners, and zero third-party analytics."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Privacy Guarantee</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        No-Tracking Privacy Policy
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Last Updated: February 2025 • Genuine 0% Behavioral Tracking Commitment.
+      </p>
+    </div>
+
+    <div class="space-y-6 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-sky-400 mb-2">1. Zero Third-Party Tracking Scripts</h2>
+        <p>
+          We do not load Google Analytics, Meta Pixels, Hotjar, or any third-party behavioral analytics scripts. Your IP address and browsing patterns are never sold or shared.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-sky-400 mb-2">2. No Cookie Banner Needed</h2>
+        <p>
+          Because we do not write tracking or advertising cookies to your device, we do not annoy you with cookie consent popups.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-sky-400 mb-2">3. Server Logs & Anonymization</h2>
+        <p>
+          Standard web server access logs are strictly kept for infrastructure security and rate-limiting against denial-of-service (DoS) attacks. Logged IP addresses are automatically purged within 7 days.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-sky-400 mb-2">4. Newsletter Subscriptions</h2>
+        <p>
+          If you opt to subscribe to our threat intel briefing, your email address is stored securely and strictly used for dispatching security advisories. You can unsubscribe at any time.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

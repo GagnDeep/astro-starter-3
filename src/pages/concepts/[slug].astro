@@ -1,0 +1,85 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const concepts = await getCollection("concepts");
+  return concepts.map((concept) => ({
+    params: { slug: concept.id.replace('.md', '') },
+    props: { concept },
+  }));
+}
+
+const { concept } = Astro.props;
+const { Content } = await render(concept);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": concept.data.title,
+  "description": concept.data.summary,
+  "author": {
+    "@type": "Organization",
+    "name": "mostprivatephone.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "mostprivatephone.com"
+  }
+};
+---
+
+<Layout
+  title={`${concept.data.title}`}
+  description={concept.data.summary}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto py-6">
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/concepts" class="hover:text-sky-400">Concepts</a>
+      <span>/</span>
+      <span class="text-slate-200">{concept.data.title}</span>
+    </nav>
+
+    <header class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-mono text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 cut-corner-sm">
+          {concept.data.category}
+        </span>
+        <span class="text-xs font-mono text-amber-400 border border-amber-500/30 px-2.5 py-1 bg-amber-500/10">
+          Threat Importance: {concept.data.threat_level}
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-slate-50 mb-4">
+        {concept.data.title}
+      </h1>
+
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        {concept.data.summary}
+      </p>
+    </header>
+
+    <!-- Primary Sources Cited -->
+    <div class="bg-slate-950 border border-slate-800 p-4 mb-8 font-mono text-xs text-slate-400">
+      <strong class="text-slate-200 block mb-2">Primary Source Documentation & Citations:</strong>
+      <ul class="space-y-1">
+        {concept.data.primary_sources.map((src) => (
+          <li class="flex items-center justify-between">
+            <span>• {src.name} ({src.date})</span>
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Source Link ↗</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="prose prose-slate max-w-none">
+      <Content />
+    </div>
+
+    <ThreatCaptureCallout variant="inline" />
+  </article>
+</Layout>

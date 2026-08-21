@@ -1,0 +1,92 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const devices = await getCollection("devices");
+const sortedDevices = [...devices].sort((a, b) => b.data.rating - a.data.rating);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Hardened Smartphone Reviews Directory",
+  "itemListElement": sortedDevices.map((d, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": d.data.title,
+    "url": `https://mostprivatephone.com/devices/${d.id.replace('.md', '')}`
+  }))
+};
+---
+
+<Layout
+  title="Hardened Smartphone Reviews Directory — 20 Device Benchmarks"
+  description="Comprehensive reviews of the 20 most private smartphones. Evaluates Pixel 9 Pro, Pixel 8a, NitroPhone 5, Fairphone 5, and Librem 5 across hardware attestation, Titan M2 HSM, and patch support."
+  hasAffiliateLinks={true}
+  jsonLd={jsonLd}
+>
+  <div class="py-6">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Device Directory</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Hardened Smartphone Reviews (20 Devices)
+      </h1>
+      <p class="text-slate-300 font-mono text-sm max-w-3xl leading-relaxed">
+        Every device review states what the device is bad at and who shouldn't buy it. Sourced from primary documentation with verified security support commitments.
+      </p>
+    </div>
+
+    <!-- Grid of 20 Devices -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sortedDevices.map((device) => (
+        <div class="bg-slate-800/80 border border-slate-700 p-5 cut-corner flex flex-col justify-between hover:border-sky-500/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class={`text-[10px] font-mono px-2 py-0.5 border ${
+                device.data.recommendation_status === 'Top Pick'
+                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                  : device.data.recommendation_status === 'Caution / Unrecommended'
+                  ? 'bg-red-500/10 text-red-400 border-red-500/30'
+                  : 'bg-sky-500/10 text-sky-400 border-sky-500/30'
+              }`}>
+                {device.data.recommendation_status}
+              </span>
+              <span class="text-xs font-display font-bold text-amber-400">
+                ★ {device.data.rating} / 10
+              </span>
+            </div>
+
+            <h2 class="text-lg font-display font-bold text-slate-100 mb-1">
+              <a href={`/devices/${device.id.replace('.md', '')}`} class="hover:text-sky-400 transition-colors">
+                {device.data.brand} {device.data.model}
+              </a>
+            </h2>
+
+            <div class="text-xs font-mono text-slate-400 mb-3 space-y-1">
+              <div><strong class="text-slate-300">SoC:</strong> {device.data.soc}</div>
+              <div><strong class="text-slate-300">Security Chip:</strong> {device.data.security_chip}</div>
+              <div><strong class="text-slate-300">Recommended OS:</strong> <span class="text-sky-300">{device.data.os_support}</span></div>
+              <div><strong class="text-slate-300">Patch Support:</strong> {device.data.guaranteed_patch_end}</div>
+            </div>
+
+            <p class="text-xs font-mono text-slate-300 line-clamp-3 mb-4 leading-relaxed">
+              {device.data.summary}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-700/60 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">{device.data.price_range}</span>
+            <a
+              href={`/devices/${device.id.replace('.md', '')}`}
+              class="text-xs font-mono text-sky-400 font-semibold hover:underline"
+            >
+              Read Full Review →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

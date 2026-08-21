@@ -1,78 +1,78 @@
 ---
-import { header } from "../../../data/navigation.json";
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { href: "/devices", label: "Devices" },
+  { href: "/concepts", label: "Concepts" },
+  { href: "/guides", label: "Guides" },
+  { href: "/tools", label: "Tools" },
+  { href: "/posts", label: "Articles" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/faq", label: "FAQ" },
+];
 ---
 
-<header class="bg-white">
-  <div class="mx-auto max-w-6xl px-8">
-    <nav class="flex items-center justify-between py-4">
-      <a href={header.logo_url}>
-        <img class="w-48" src={header.logo} alt={header.logo_alt_text} />
+<header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo / Site Name -->
+      <a href="/" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 bg-sky-500 text-slate-950 font-display font-extrabold flex items-center justify-center text-sm cut-corner-sm group-hover:bg-sky-400 transition-colors">
+          MPP
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-slate-100 text-base leading-none tracking-tight group-hover:text-sky-400 transition-colors">
+            mostprivatephone<span class="text-sky-400">.com</span>
+          </span>
+          <span class="text-[10px] font-mono text-slate-400 leading-tight">Hardened Hardware & AOSP Intel</span>
+        </div>
       </a>
 
-      <ul class="hidden sm:flex items-center gap-6">
-        {header.links.map((link) => (
-          <li>
-            <a class="text-gray-700 hover:text-gray-500 transition-colors" href={link.link}>
-              {link.text}
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+        {navItems.map((item) => {
+          const isActive = currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              class={`px-3 py-1.5 text-xs font-mono font-medium transition-colors ${
+                isActive
+                  ? "text-sky-400 bg-slate-800 border-b-2 border-sky-400"
+                  : "text-slate-300 hover:text-slate-100 hover:bg-slate-800/60"
+              }`}
+            >
+              {item.label}
             </a>
-          </li>
-        ))}
-      </ul>
+          );
+        })}
+      </nav>
 
-      <button
-        class="sm:hidden p-2"
-        aria-label="Open navigation menu"
-        popovertarget="mobile-menu"
-        popovertargetaction="show"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      <div popover id="mobile-menu" class="fixed inset-0 m-0 w-full h-full max-w-none max-h-none border-none bg-white z-50">
-        <div class="flex flex-col h-full">
-        <div class="mx-auto w-full max-w-6xl flex items-center justify-between px-8 py-4">
-          <a href={header.logo_url}>
-            <img class="w-48" src={header.logo} alt={header.logo_alt_text} />
-          </a>
-          <button
-            class="p-2"
-            aria-label="Close navigation menu"
-            popovertarget="mobile-menu"
-            popovertargetaction="hide"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <ul class="flex flex-1 flex-col items-center justify-center gap-0 divide-y divide-gray-200">
-          {header.links.map((link) => (
-            <li class="w-full max-w-xs text-center">
-              <a class="block py-5 text-2xl font-medium text-gray-800 hover:text-blue-600 transition-colors" href={link.link}>
-                {link.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-        </div>
+      <!-- Quick Action / Direct Matrix CTA -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a
+          href="/devices"
+          class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-sky-500/30 text-xs font-mono font-semibold px-3 py-1.5 transition-colors cut-corner-sm"
+        >
+          [Device Matrix]
+        </a>
       </div>
-    </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Scroll Bar -->
+  <div class="md:hidden flex overflow-x-auto bg-slate-950 border-t border-slate-800 px-2 py-2 space-x-2 scrollbar-none text-xs font-mono">
+    {navItems.map((item) => {
+      const isActive = currentPath.startsWith(item.href);
+      return (
+        <a
+          href={item.href}
+          class={`whitespace-nowrap px-2.5 py-1 rounded-none ${
+            isActive ? "bg-sky-500 text-slate-950 font-bold" : "text-slate-300 bg-slate-800"
+          }`}
+        >
+          {item.label}
+        </a>
+      );
+    })}
   </div>
 </header>
-
-<style>
-  #mobile-menu {
-    opacity: 0;
-    transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete;
-  }
-  #mobile-menu:popover-open {
-    opacity: 1;
-  }
-  @starting-style {
-    #mobile-menu:popover-open {
-      opacity: 0;
-    }
-  }
-</style>

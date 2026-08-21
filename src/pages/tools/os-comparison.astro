@@ -1,0 +1,151 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import OSComparisonMatrixComp from "../../components/tools/OSComparisonMatrix";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mobile Operating System Security Comparison Matrix",
+  "operatingSystem": "Web",
+  "applicationCategory": "SecurityApplication",
+  "description": "Comprehensive feature-by-feature evaluation comparing GrapheneOS, CalyxOS, /e/OS, Stock Android, and iOS across memory hardening, bootloader attestation, and sandboxing.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+};
+---
+
+<Layout
+  title="OS Comparison Matrix: GrapheneOS vs CalyxOS vs /e/OS vs iOS"
+  description="Technical side-by-side comparison of mobile operating systems. Evaluate memory hardening (hardened_malloc, MTE), sandboxed Google Play vs microG, AVB 2.0 bootloader locking, and hardware key attestation."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Breadcrumbs -->
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/tools/threat-model-quiz" class="text-slate-200">Tools</a>
+      <span>/</span>
+      <span class="text-emerald-400">OS Comparison Matrix</span>
+    </nav>
+
+    <!-- Header Block -->
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Technical Evaluation Matrix
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold font-display text-white mt-3 mb-4">
+        Mobile OS Security & Hardening Matrix
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+        Not all "de-Googled" operating systems provide security hardening. Systems using microG signature spoofing trade away security boundaries to mimic Google APIs, whereas GrapheneOS runs Google Play inside an unprivileged sandbox using standard Android IPC permissions.
+      </p>
+    </div>
+
+    <!-- React Island -->
+    <OSComparisonMatrixComp client:load />
+
+    <!-- Static Fallback Section -->
+    <section class="mt-16 pt-12 border-t border-slate-800">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <h2 class="text-xl font-bold font-display text-white">Complete Technical Comparison Table (Static Fallback)</h2>
+      </div>
+      <p class="text-slate-400 text-sm mb-6">
+        Detailed technical specifications sourced directly from project documentation and primary source code repositories [Dated: Feb 2025].
+      </p>
+
+      <div class="overflow-x-auto border border-slate-800 rounded-lg">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">Technical Dimension</th>
+              <th class="p-3">GrapheneOS</th>
+              <th class="p-3">CalyxOS</th>
+              <th class="p-3">/e/OS</th>
+              <th class="p-3">Stock Android</th>
+              <th class="p-3">Apple iOS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-semibold text-white">Google Play Integration</td>
+              <td class="p-3 text-emerald-400 font-semibold">Unprivileged Sandbox Layer</td>
+              <td class="p-3 text-amber-300">microG Signature Spoofing</td>
+              <td class="p-3 text-amber-300">microG Signature Spoofing</td>
+              <td class="p-3 text-rose-400">Privileged System App</td>
+              <td class="p-3 text-slate-400">Apple Native Frameworks</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Memory Allocator</td>
+              <td class="p-3 text-emerald-400 font-semibold">hardened_malloc (Default)</td>
+              <td class="p-3 text-slate-300">scudo (AOSP Default)</td>
+              <td class="p-3 text-slate-300">jemalloc (Legacy)</td>
+              <td class="p-3 text-slate-300">scudo (AOSP Default)</td>
+              <td class="p-3 text-slate-300">Apple Guard Malloc</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">ARMv9 MTE Support</td>
+              <td class="p-3 text-emerald-400 font-semibold">Enforced / Asynchronous</td>
+              <td class="p-3 text-rose-400">Disabled</td>
+              <td class="p-3 text-rose-400">Disabled</td>
+              <td class="p-3 text-slate-400">Developer Toggle Only</td>
+              <td class="p-3 text-slate-400">Unsupported</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Bootloader Lock & AVB 2.0</td>
+              <td class="p-3 text-emerald-400 font-semibold">Enforced Custom Key Lock</td>
+              <td class="p-3 text-emerald-400 font-semibold">Enforced Custom Key Lock</td>
+              <td class="p-3 text-amber-400">Vendor Dependent</td>
+              <td class="p-3 text-amber-400">Locked to OEM Key</td>
+              <td class="p-3 text-slate-400">Hardware Locked</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Hardware Key Attestation</td>
+              <td class="p-3 text-emerald-400 font-semibold">Auditor App Integration</td>
+              <td class="p-3 text-amber-400">Basic Keystore</td>
+              <td class="p-3 text-rose-400">None</td>
+              <td class="p-3 text-slate-300">Play Integrity API</td>
+              <td class="p-3 text-slate-300">Apple DeviceCheck</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Per-App Network Permission</td>
+              <td class="p-3 text-emerald-400 font-semibold">Native OS Toggle</td>
+              <td class="p-3 text-emerald-400 font-semibold">Datura Firewall</td>
+              <td class="p-3 text-emerald-400 font-semibold">Advanced Privacy Toggle</td>
+              <td class="p-3 text-rose-400">Third-Party VPN required</td>
+              <td class="p-3 text-amber-400">Local Network Only</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Storage Scopes</td>
+              <td class="p-3 text-emerald-400 font-semibold">Native Storage Scopes</td>
+              <td class="p-3 text-slate-300">AOSP Scoped Storage</td>
+              <td class="p-3 text-slate-300">AOSP Scoped Storage</td>
+              <td class="p-3 text-slate-300">AOSP Scoped Storage</td>
+              <td class="p-3 text-emerald-400 font-semibold">App Sandbox Enforced</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deep Concepts Link Cards -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
+      <a href="/concepts/sandboxed-play-services" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Deep Dive Concept</span>
+        <strong class="text-white text-sm block mb-2">Sandboxed Google Play vs microG</strong>
+        <p class="text-slate-400 text-[11px]">Detailed technical analysis of IPC permission models and signature spoofing security risks.</p>
+      </a>
+      <a href="/concepts/verified-boot" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Deep Dive Concept</span>
+        <strong class="text-white text-sm block mb-2">Android Verified Boot (AVB 2.0) Deep Dive</strong>
+        <p class="text-slate-400 text-[11px]">How cryptographic root of trust key insertion preserves physical storage encryption integrity.</p>
+      </a>
+    </div>
+
+  </div>
+</Layout>

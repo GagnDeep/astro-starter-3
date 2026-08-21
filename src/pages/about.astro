@@ -1,5 +1,55 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About mostprivatephone.com & Sceptic's Pledge",
+  "description": "Mission statement, technical scope, and editorial independence pledge for mostprivatephone.com."
+};
 ---
 
-<AboutPage />
+<Layout
+  title="About & Editorial Independence: The Sceptic's Pledge"
+  description="Mission statement and editorial principles for mostprivatephone.com. Evidence-led mobile security research, primary source dated citations, and sceptic's pledge."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">About</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Editorial Mission
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        About & The Sceptic's Pledge
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed">
+        The privacy tech market is saturated with misleading marketing terms: "military-grade encryption", "unhackable satellite phones", and "completely anonymous de-Googled devices". We exist to provide technical, evidence-backed clarity.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+
+      <h2>The Sceptic's Pledge</h2>
+
+      <div class="p-6 bg-[#111827] border border-emerald-500/30 rounded-lg space-y-4 my-6 font-mono text-xs text-slate-200">
+        <p><strong>1. Evidence Over Hype:</strong> We will never claim a device or operating system defeats an adversary it doesn't. Threat model limits are explicitly stated on every review page.</p>
+        <p><strong>2. Primary Source Sourcing:</strong> Technical claims regarding hardware attestation, AVB 2.0, memory allocators, or patch lifespans are cited with dated primary sources (GrapheneOS docs, AOSP specs, vendor security bulletins).</p>
+        <p><strong>3. Clear "Who Shouldn't Buy" Statements:</strong> Every review includes explicit warnings detailing who should NOT purchase the device based on usability or threat model limits.</p>
+        <p><strong>4. Funding Independence:</strong> We do not accept paid reviews, sponsored placements, or vendor copy. Non-profit projects like GrapheneOS and CalyxOS receive equal technical evaluation regardless of affiliate relationships.</p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs text-slate-400">
+      MostPrivatePhone Research Team • Published Feb 2025
+    </div>
+
+  </div>
+</Layout>

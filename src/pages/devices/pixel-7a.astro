@@ -1,0 +1,101 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Google Pixel 7a",
+    "description": "Value budget hardware target for GrapheneOS featuring Tensor G2 and Titan M2 security module.",
+    "brand": { "@type": "Brand", "name": "Google" }
+  }
+];
+---
+
+<Layout
+  title="Google Pixel 7a Security Review: Budget Hardened Android Target"
+  description="Security evaluation of Google Pixel 7a running GrapheneOS. Tensor G2, Titan M2 attestation, AVB 2.0 bootloader locking, and budget pricing."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/#devices" class="hover:text-emerald-400">Devices</a>
+      <span>/</span>
+      <span class="text-emerald-400">Pixel 7a</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="badge-neutral px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+          Budget GrapheneOS Workhorse
+        </span>
+        <span class="text-xs font-mono text-slate-400">Dated: Feb 2025</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mb-4">
+        Google Pixel 7a: Budget Hardened Smartphone Target
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        The Pixel 7a remains a popular entry point for users seeking full GrapheneOS production support, Titan M2 hardware attestation, and bootloader locking on a tight budget ($250-$350 refurbished).
+      </p>
+    </div>
+
+    <div class="my-8 bg-[#111827] border border-slate-800 rounded-lg p-6 font-mono text-xs">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+        Specifications
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <span class="text-slate-400 block text-[10px]">SOC</span>
+          <strong class="text-slate-100">Google Tensor G2 (ARMv8 Architecture)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SECURE ELEMENT</span>
+          <strong class="text-emerald-400">Titan M2 Module Included</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">ARMv9 MTE</span>
+          <strong class="text-rose-400">Not Supported (Tensor G2 is ARMv8)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">PATCH EOL</span>
+          <strong class="text-slate-100">May 2028 (5 Years)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Key Difference: ARMv8 vs ARMv9</h2>
+      <p>
+        While the Pixel 7a includes the Titan M2 hardware secure element, its Tensor G2 SoC is based on the ARMv8 architecture, which lacks hardware Memory Tagging Extension (MTE). Memory safety protection relies on software <code>hardened_malloc</code> without hardware CPU enforcement [Pixel Security Specifications, 2024].
+      </p>
+
+      <h2>2. Support Timeline Reality</h2>
+      <p>
+        The Pixel 7a receives official security patches through May 2028. Buyers seeking a 7-year support horizon should consider the Pixel 8a instead.
+      </p>
+
+      <div class="my-8 p-6 bg-rose-950/20 border border-rose-500/30 rounded-lg text-xs font-mono">
+        <h3 class="text-rose-400 font-bold text-sm uppercase mb-2">🛑 WHO SHOULD NOT BUY THIS DEVICE</h3>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li>Buyers expecting 7+ year software maintenance commitments.</li>
+          <li>Users requiring hardware ARMv9 MTE memory corruption mitigation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-amber-400 font-bold">[AFFILIATE LINK]</span>
+        <p class="text-slate-400 text-[11px] mt-1">Refurbished hardware supplier referral links.</p>
+      </div>
+      <a href="https://store.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded shrink-0 transition-colors">
+        Check Refurbished Availability →
+      </a>
+    </div>
+
+  </div>
+</Layout>

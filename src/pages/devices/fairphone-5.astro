@@ -1,0 +1,110 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Fairphone 5",
+    "description": "Modular repairable smartphone target for /e/OS and CalyxOS, featuring user-replaceable battery and 10-year support claims.",
+    "brand": { "@type": "Brand", "name": "Fairphone" }
+  }
+];
+---
+
+<Layout
+  title="Fairphone 5 Security & Repairability Review: /e/OS & CalyxOS Evaluation"
+  description="Critical evaluation of Fairphone 5. Analyzes 10-year repairability claims vs missing Titan M2 hardware security module and ARMv9 memory tagging extension."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/#devices" class="hover:text-emerald-400">Devices</a>
+      <span>/</span>
+      <span class="text-emerald-400">Fairphone 5</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="badge-neutral px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+          Repairability Benchmark
+        </span>
+        <span class="text-xs font-mono text-slate-400">Dated: Feb 2025</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mb-4">
+        Fairphone 5: Modular Hardware vs Security Hardening
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        The Fairphone 5 is unmatched in user repairability, modular spare parts availability, and 10-year hardware support ambitions. However, for threat models concerned with zero-day exploitation or physical forensic extraction, its missing security hardware requires careful trade-off analysis.
+      </p>
+    </div>
+
+    <div class="my-8 bg-[#111827] border border-slate-800 rounded-lg p-6 font-mono text-xs">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+        Technical & Security Specifications
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <span class="text-slate-400 block text-[10px]">SOC</span>
+          <strong class="text-slate-100">Qualcomm QCM6490 (Industrial Long-Life)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SECURE ELEMENT</span>
+          <strong class="text-amber-400">Standard Keystore (No Titan M2 / Secure Module)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">ARMv9 MTE</span>
+          <strong class="text-rose-400">Unsupported (ARMv8 SoC Architecture)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">BOOTLOADER RELOCKING</span>
+          <strong class="text-emerald-400">Supported (AVB 2.0 with CalyxOS / /e/OS)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SUPPORT LIFESPAN</span>
+          <strong class="text-emerald-400">Targeted through 2033 (10 Years)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Repairability Advantage</h2>
+      <p>
+        Fairphone 5 allows users to replace the battery, camera module, USB-C port, and screen using standard Phillips screwdriver tools. For users concerned about hardware degradation or battery throttling, Fairphone guarantees spare parts availability through 2033 [Fairphone Sustainability Report, 2024].
+      </p>
+
+      <h2>2. Security Compromises: Why GrapheneOS Does Not Support Fairphone</h2>
+      <p>
+        GrapheneOS rejected support for Fairphone hardware due to missing hardware attestation capabilities and slow kernel security patch integration from upstream suppliers [GrapheneOS FAQ, 2025].
+      </p>
+      <ul>
+        <li><strong>No Titan M2 Secure Element:</strong> Physical PIN extraction throttling relies on standard ARM TrustZone instead of an isolated hardware secure element.</li>
+        <li><strong>No Memory Tagging Extension:</strong> Native C/C++ memory corruption attacks cannot be blocked at the hardware level.</li>
+      </ul>
+
+      <div class="my-8 p-6 bg-rose-950/20 border border-rose-500/30 rounded-lg text-xs font-mono">
+        <h3 class="text-rose-400 font-bold text-sm uppercase mb-2">🛑 WHO SHOULD NOT BUY THIS DEVICE</h3>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li>Journalists or activists facing targeted state-sponsored zero-day threats.</li>
+          <li>Users expecting GrapheneOS installation support.</li>
+          <li>Buyers wanting flagship computational photography camera quality.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-amber-400 font-bold">[VENDOR AFFILIATE LINK]</span>
+        <p class="text-slate-400 text-[11px] mt-1">Official Fairphone referral partner link.</p>
+      </div>
+      <a href="https://shop.fairphone.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded shrink-0 transition-colors">
+        Order Fairphone 5 Direct →
+      </a>
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,127 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThreatModelQuizComp from "../../components/tools/ThreatModelQuiz";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mobile Security Threat Model Quiz",
+  "operatingSystem": "Web",
+  "applicationCategory": "SecurityApplication",
+  "description": "Interactive threat modelling tool matching user security requirements with hardened mobile operating systems and hardware attestation specs.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+};
+---
+
+<Layout
+  title="Threat Model Quiz: Match Your Risk Profile to Hardware & OS"
+  description="Interactive threat modelling assessment for smartphone security. Evaluate adversary capabilities, app compatibility needs, and hardware attestation requirements."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Breadcrumbs -->
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/tools/threat-model-quiz" class="text-slate-200">Tools</a>
+      <span>/</span>
+      <span class="text-emerald-400">Threat Model Quiz</span>
+    </nav>
+
+    <!-- Header Block -->
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Interactive Diagnostic Tool
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold font-display text-white mt-3 mb-4">
+        Mobile Threat Model Assessment
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+        Security is not a single binary toggle—it is a set of trade-offs calibrated against specific adversary profiles. Over-specifying your threat model adds unnecessary usability friction; under-specifying leaves you vulnerable to physical extraction or zero-day memory exploitation.
+      </p>
+    </div>
+
+    <!-- React Island -->
+    <ThreatModelQuizComp client:load />
+
+    <!-- Static Fallback Section (Visible for crawlers & JS-disabled users) -->
+    <section class="mt-16 pt-12 border-t border-slate-800">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <h2 class="text-xl font-bold font-display text-white">Static Threat Model Matrix (Fallback Reference)</h2>
+      </div>
+      <p class="text-slate-400 text-sm mb-6">
+        If JavaScript is disabled in your browser environment, use this deterministic matrix to evaluate your security and privacy requirements against supported operating systems and hardware platforms [Dated: Feb 2025].
+      </p>
+
+      <div class="overflow-x-auto border border-slate-800 rounded-lg">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">Adversary Profile</th>
+              <th class="p-3">Primary Defense Required</th>
+              <th class="p-3">Recommended OS</th>
+              <th class="p-3">Minimum Hardware Requirements</th>
+              <th class="p-3">Trade-offs & Non-Goals</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-semibold text-white">Commercial Data Harvesters / Ad Tech</td>
+              <td class="p-3">Network telemetry blocking & ID randomization</td>
+              <td class="p-3 text-emerald-400">GrapheneOS / CalyxOS / /e/OS</td>
+              <td class="p-3">Standard AOSP device with unlockable bootloader</td>
+              <td class="p-3 text-slate-400">Does not protect against forensic physical extraction.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Forensic Extraction / Stalkerware / Police Seizure</td>
+              <td class="p-3">Android Verified Boot (AVB 2.0) with custom keys + Secure Element PIN throttling</td>
+              <td class="p-3 text-emerald-400">GrapheneOS / CalyxOS</td>
+              <td class="p-3">Google Pixel (Titan M2 hardware security module)</td>
+              <td class="p-3 text-slate-400">Requires strong lockscreen passphrase (>8 digits/alphanumeric).</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Targeted Zero-Day Exploitation (Pegasus / RCEs)</td>
+              <td class="p-3">ARMv9 Memory Tagging Extension (MTE) + hardened_malloc + per-app exploit mitigations</td>
+              <td class="p-3 text-emerald-400">GrapheneOS exclusively</td>
+              <td class="p-3">Google Pixel 8 / 8a / 9 / 9 Pro (ARMv9 SoC)</td>
+              <td class="p-3 text-slate-400">Slight memory overhead; does not block baseband firmware exploits.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">Hardware Longevity & E-Waste Reduction</td>
+              <td class="p-3">Modular parts + long vendor kernel maintenance</td>
+              <td class="p-3 text-amber-300">/e/OS / CalyxOS / Stock Android</td>
+              <td class="p-3">Fairphone 5 / Shiftphone SHIFT8</td>
+              <td class="p-3 text-slate-400">Lacks Titan M2 secure hardware attestation and ARMv9 MTE.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deep Concepts Link Cards -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
+      <a href="/concepts/threat-modelling" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Concept Guide</span>
+        <strong class="text-white text-sm block mb-2">Mobile Threat Modelling 101</strong>
+        <p class="text-slate-400 text-[11px]">Learn how physical vs remote attack vectors dictate device configuration.</p>
+      </a>
+      <a href="/concepts/verified-boot" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Concept Guide</span>
+        <strong class="text-white text-sm block mb-2">Verified Boot & Custom Keys</strong>
+        <p class="text-slate-400 text-[11px]">Why OEM unlocking must allow re-locking with custom root of trust keys.</p>
+      </a>
+      <a href="/concepts/hardware-attestation" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Concept Guide</span>
+        <strong class="text-white text-sm block mb-2">Hardware Attestation & Titan M2</strong>
+        <p class="text-slate-400 text-[11px]">Cryptographic proof of system integrity via the Auditor app.</p>
+      </a>
+    </div>
+
+  </div>
+</Layout>

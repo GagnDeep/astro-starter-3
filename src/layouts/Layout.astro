@@ -1,87 +1,79 @@
 ---
-import path from "node:path";
 import "../styles/main.css";
 import site from "../../data/site.json";
 import Header from "../components/navigation/header.astro";
 import Footer from "../components/navigation/footer.astro";
 import { SEO } from "astro-seo";
 
-export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
-}
-
 export interface Props {
-  title: string;
-  seo?: SEOProps;
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  image?: string;
+  type?: string;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
+const {
+  title,
+  description = site.description,
+  canonicalUrl,
+  image = "/siteicon.png",
+  type = "website",
+  jsonLd,
+} = Astro.props;
 
-let pageTitle = "";
-if (!title) {
-  pageTitle = site.site_title;
-} else if (Astro.url.pathname === "/") {
-  pageTitle = title;
-} else {
-  pageTitle = `${title} | ${site.site_title}`;
-}
+const baseUrl = site.site_url;
 
-const description = seo?.page_description ?? site.description;
-const image = seo?.featured_image ?? site.image;
-const imagePath = path.join(baseUrl, image);
-const imageAlt = seo?.featured_image_alt ?? site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+const pageTitle = title
+  ? `${title} | ${site.site_title}`
+  : `${site.site_title} | ${site.site_subtitle}`;
+
+const currentUrl = canonicalUrl || `${baseUrl}${Astro.url.pathname}`;
+const imageUrl = image.startsWith("http") ? image : `${baseUrl}${image}`;
+
+const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd) : null;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/siteicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="MostPrivatePhone RSS Feed" href="/feed.xml" />
     <meta name="generator" content={Astro.generator} />
 
     <SEO
-      noindex={seo?.no_index || false}
       title={pageTitle}
       description={description}
-      canonical={canonicalURL.toString()}
+      canonical={currentUrl}
       openGraph={{
         basic: {
           title: pageTitle,
-          url: baseUrl?.toString(),
-          type: seo?.open_graph_type || "website",
-          image: imagePath,
+          url: currentUrl,
+          type: type || "website",
+          image: imageUrl,
         },
         optional: { description },
-        image: { url: imagePath, alt: imageAlt },
+        image: { url: imageUrl, alt: "mostprivatephone.com" },
       }}
       twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
+        creator: site.twitter_site,
+        site: site.twitter_site,
         card: "summary_large_image",
       }}
     />
+
+    {serializedJsonLd && (
+      <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
+    )}
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="bg-[#0b0f19] text-slate-100 flex flex-col min-h-screen selection:bg-emerald-500 selection:text-slate-950">
     <Header />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
-    <script>
-      if (window.inEditorMode) {
-        import("../scripts/register-components.ts").catch((error) => {
-          console.warn("Failed to load CloudCannon component registration:", error);
-        });
-      }
-    </script>
   </body>
 </html>

@@ -1,0 +1,168 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CompatibilityCheckerComp from "../../components/tools/CompatibilityChecker";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Smartphone Security Compatibility Checker",
+  "operatingSystem": "Web",
+  "applicationCategory": "SecurityApplication",
+  "description": "Verification database for Android Verified Boot 2.0 key injection, ARMv9 Memory Tagging Extension, and hardware attestation specs across mobile devices.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+};
+---
+
+<Layout
+  title="Hardware & OS Compatibility Checker: AVB 2.0, MTE & Titan M2 Specs"
+  description="Search and filter private smartphones by hardware security features: Custom root of trust bootloader locking, ARMv9 MTE hardware support, secure elements, and vendor support lifespans."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Breadcrumbs -->
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/tools/threat-model-quiz" class="text-slate-200">Tools</a>
+      <span>/</span>
+      <span class="text-emerald-400">Compatibility Checker</span>
+    </nav>
+
+    <!-- Header Block -->
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Hardware Verification Matrix
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold font-display text-white mt-3 mb-4">
+        Hardware & Operating System Compatibility Matrix
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+        Installing a hardened custom OS like GrapheneOS or CalyxOS requires specific hardware capabilities. Without custom root-of-trust key injection support in Android Verified Boot (AVB 2.0), relocking the bootloader is impossible—leaving the device permanently vulnerable to physical attacks.
+      </p>
+    </div>
+
+    <!-- React Island -->
+    <CompatibilityCheckerComp client:load />
+
+    <!-- Static Fallback Section -->
+    <section class="mt-16 pt-12 border-t border-slate-800">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <h2 class="text-xl font-bold font-display text-white">Full Hardware Specifications Table (Static Reference)</h2>
+      </div>
+      <p class="text-slate-400 text-sm mb-6">
+        Primary source hardware verification data compiled from vendor security pages, GrapheneOS device support documentation, and AOSP AVB specifications [Dated: Feb 2025].
+      </p>
+
+      <div class="overflow-x-auto border border-slate-800 rounded-lg">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">Device Target</th>
+              <th class="p-3">SoC / Arch</th>
+              <th class="p-3">AVB 2.0 Custom Key</th>
+              <th class="p-3">Secure Element</th>
+              <th class="p-3">ARMv9 MTE</th>
+              <th class="p-3">Patch End Date</th>
+              <th class="p-3">Primary Supported OS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/pixel-9-pro" class="text-sky-400 hover:underline">Google Pixel 9 Pro</a></td>
+              <td class="p-3">Tensor G4 (ARMv9.2)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-emerald-400">Titan M2 Module</td>
+              <td class="p-3 text-emerald-400">Enforced</td>
+              <td class="p-3 text-slate-200">2031 (7 Years)</td>
+              <td class="p-3 text-emerald-300">GrapheneOS / Stock</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/pixel-8a" class="text-sky-400 hover:underline">Google Pixel 8a</a></td>
+              <td class="p-3">Tensor G3 (ARMv9)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-emerald-400">Titan M2 Module</td>
+              <td class="p-3 text-emerald-400">Enforced</td>
+              <td class="p-3 text-slate-200">2031 (7 Years)</td>
+              <td class="p-3 text-emerald-300">GrapheneOS / CalyxOS</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/pixel-8-pro" class="text-sky-400 hover:underline">Google Pixel 8 Pro</a></td>
+              <td class="p-3">Tensor G3 (ARMv9)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-emerald-400">Titan M2 Module</td>
+              <td class="p-3 text-emerald-400">Enforced</td>
+              <td class="p-3 text-slate-200">2030 (7 Years)</td>
+              <td class="p-3 text-emerald-300">GrapheneOS / CalyxOS</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/fairphone-5" class="text-sky-400 hover:underline">Fairphone 5</a></td>
+              <td class="p-3">Qualcomm QCM6490 (ARMv8)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-amber-400">Standard Keystore</td>
+              <td class="p-3 text-rose-400">No Hardware Support</td>
+              <td class="p-3 text-slate-200">2033 (10 Years)</td>
+              <td class="p-3 text-amber-300">/e/OS / CalyxOS</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/pixel-7a" class="text-sky-400 hover:underline">Google Pixel 7a</a></td>
+              <td class="p-3">Tensor G2 (ARMv8)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-emerald-400">Titan M2 Module</td>
+              <td class="p-3 text-rose-400">No Hardware Support</td>
+              <td class="p-3 text-slate-200">2028 (5 Years)</td>
+              <td class="p-3 text-emerald-300">GrapheneOS / CalyxOS</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/shiftphone-shift8" class="text-sky-400 hover:underline">Shiftphone SHIFT8</a></td>
+              <td class="p-3">Qualcomm QCM6490 (ARMv8)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-amber-400">Standard Keystore</td>
+              <td class="p-3 text-rose-400">No Hardware Support</td>
+              <td class="p-3 text-slate-200">2032 (8 Years)</td>
+              <td class="p-3 text-slate-300">ShiftOS-L / /e/OS</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/nitrophone-5" class="text-sky-400 hover:underline">NitroPhone 5</a></td>
+              <td class="p-3">Tensor G3 (ARMv9)</td>
+              <td class="p-3 text-emerald-400">Supported</td>
+              <td class="p-3 text-emerald-400">Titan M2 Module</td>
+              <td class="p-3 text-emerald-400">Enforced</td>
+              <td class="p-3 text-slate-200">2031 (7 Years)</td>
+              <td class="p-3 text-emerald-300">GrapheneOS Pre-installed</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white"><a href="/devices/pinephone-pro" class="text-sky-400 hover:underline">PinePhone Pro</a></td>
+              <td class="p-3">Rockchip RK3399S</td>
+              <td class="p-3 text-rose-400">Unsupported</td>
+              <td class="p-3 text-rose-400">None</td>
+              <td class="p-3 text-rose-400">Unsupported</td>
+              <td class="p-3 text-amber-400">Community Dependent</td>
+              <td class="p-3 text-slate-400">PostmarketOS / Mainline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Technical Deep Dive Cross Links -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
+      <a href="/concepts/memory-tagging" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Deep Dive Technical Guide</span>
+        <strong class="text-white text-sm block mb-2">ARMv9 Memory Tagging Extension (MTE) Explained</strong>
+        <p class="text-slate-400 text-[11px]">How hardware memory tagging mitigates spatial and temporal memory corruption exploits in C/C++ native code.</p>
+      </a>
+      <a href="/concepts/patch-commitments" class="p-4 bg-slate-900 border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block mb-1">Deep Dive Technical Guide</span>
+        <strong class="text-white text-sm block mb-2">Vendor Patch Commitments & Kernel EOL Realities</strong>
+        <p class="text-slate-400 text-[11px]">Why marketing promises of 10-year support often clash with unpatched SoC chipmaker driver vulnerabilities.</p>
+      </a>
+    </div>
+
+  </div>
+</Layout>

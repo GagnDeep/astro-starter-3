@@ -1,8 +1,8 @@
 {
-  "site_title": "Astro Starter",
-  "description": "A starter template for Astro with Editable Regions, for CloudCannon CMS.",
-  "twitter_site": "",
-  "image": "/images/logos/logo-wordmark-blue.png",
-  "image_alt": "CloudCannon logo",
-  "default_author": "CloudCannon"
+  "site_title": "mostprivatephone.com",
+  "site_subtitle": "Technical, Sceptical, Evidence-Led Smartphone Privacy",
+  "description": "Deeply researched reviews and verification matrixes for GrapheneOS, CalyxOS, hardened Android, and de-Googled devices. Hardware attestation, verified boot, and threat model analysis.",
+  "site_url": "https://mostprivatephone.com",
+  "twitter_site": "@mostprivatephone",
+  "default_author": "MostPrivatePhone Research Team"
 }

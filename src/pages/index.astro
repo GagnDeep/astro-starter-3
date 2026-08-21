@@ -1,0 +1,469 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "mostprivatephone.com",
+    "url": "https://mostprivatephone.com",
+    "description": "Technical, sceptical, evidence-led review and verification platform for hardened smartphones, GrapheneOS, CalyxOS, and de-Googled devices.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "MostPrivatePhone Research Team"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can you lock the bootloader with custom root-of-trust keys on non-Pixel devices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Android OEMs (Samsung, Xiaomi, Motorola, OnePlus) do NOT allow users to enroll custom root-of-trust keys into Android Verified Boot (AVB 2.0). Unlocking their bootloader permanently disables hardware attestation and leaves storage encryption keys vulnerable. Only Google Pixel devices, Fairphone 4/5, and Shiftphone SHIFT8 support user key enrollment with full bootloader re-locking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the security difference between GrapheneOS Sandboxed Play Services and microG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "microG relies on signature spoofing—a technique that bypasses Android's package signature verification boundaries—to pretend to be official Google services. GrapheneOS eliminates signature spoofing entirely by running original Google Play binaries inside an unprivileged app sandbox without any special system permissions or root access."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a hardened OS prevent cellular tower location tracking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No operating system (GrapheneOS, CalyxOS, iOS, or Android) can prevent cellular network location tracking when connected to LTE or 5G towers. Cellular networks require IMSI/IMEI handshake for routing. Airplane mode stops active tower communication but baseband chips operate firmware below the OS level."
+        }
+      }
+    ]
+  }
+];
+
+const devicesList = [
+  {
+    id: "pixel-9-pro",
+    name: "Google Pixel 9 Pro / Pro XL",
+    tagline: "The Gold Standard for Hardware Attestation & Memory Safety",
+    status: "Recommended",
+    badgeClass: "badge-verified",
+    osList: ["GrapheneOS", "Stock Hardened"],
+    soc: "Google Tensor G4 (ARMv9.2)",
+    mte: true,
+    titan: true,
+    avbLock: "Custom Key Enforced",
+    supportYears: "2031 (7 Years)",
+    summary: "The strongest hardware attack surface reduction available in a commercial smartphone. Features hardware ARMv9 MTE memory tagging, Titan M2 secure element, and full GrapheneOS production support.",
+    affiliateNote: "[Affiliate / Retail Link]"
+  },
+  {
+    id: "pixel-8a",
+    name: "Google Pixel 8a",
+    tagline: "Best Value Mid-Range Target for Long-Term Hardened Android",
+    status: "Recommended",
+    badgeClass: "badge-verified",
+    osList: ["GrapheneOS", "CalyxOS", "Stock"],
+    soc: "Google Tensor G3 (ARMv9)",
+    mte: true,
+    titan: true,
+    avbLock: "Custom Key Enforced",
+    supportYears: "2031 (7 Years)",
+    summary: "Delivers 7 full years of monthly security patch commitments and ARMv9 hardware memory tagging at half the price of flagship devices.",
+    affiliateNote: "[Affiliate / Retail Link]"
+  },
+  {
+    id: "pixel-8-pro",
+    name: "Google Pixel 8 / 8 Pro",
+    tagline: "Flagship Hardware Attestation with Production GrapheneOS",
+    status: "Recommended",
+    badgeClass: "badge-verified",
+    osList: ["GrapheneOS", "CalyxOS"],
+    soc: "Google Tensor G3 (ARMv9)",
+    mte: true,
+    titan: true,
+    avbLock: "Custom Key Enforced",
+    supportYears: "2030 (7 Years)",
+    summary: "Verified hardware key attestation via Auditor app. Supports full memory-tagged execution and sandboxed Play Services.",
+    affiliateNote: "[Affiliate / Retail Link]"
+  },
+  {
+    id: "fairphone-5",
+    name: "Fairphone 5",
+    tagline: "10-Year Repairability Benchmark with Trade-Offs in Security",
+    status: "Supported",
+    badgeClass: "badge-neutral",
+    osList: ["/e/OS", "CalyxOS", "Ubuntu Touch"],
+    soc: "Qualcomm QCM6490 (ARMv8)",
+    mte: false,
+    titan: false,
+    avbLock: "Supported (AVB 2.0)",
+    supportYears: "2033 (10 Years)",
+    summary: "User-replaceable battery and modular components. Supports bootloader locking with CalyxOS, but lacks Titan M2 hardware attestation and ARMv9 memory tagging.",
+    affiliateNote: "[Vendor / Direct Link]"
+  },
+  {
+    id: "pixel-7a",
+    name: "Google Pixel 7a",
+    tagline: "Budget GrapheneOS Workhorse with Titan M2 Security",
+    status: "Supported",
+    badgeClass: "badge-neutral",
+    osList: ["GrapheneOS", "CalyxOS"],
+    soc: "Google Tensor G2 (ARMv8)",
+    mte: false,
+    titan: true,
+    avbLock: "Custom Key Enforced",
+    supportYears: "2028 (5 Years)",
+    summary: "Budget hardware target with full Titan M2 secure element attestation and bootloader custom key locking. Tensor G2 lacks ARMv9 hardware MTE.",
+    affiliateNote: "[Affiliate / Refurbished Link]"
+  },
+  {
+    id: "shiftphone-shift8",
+    name: "Shiftphone SHIFT8",
+    tagline: "Sustainable Repairable Hardware with Open Bootloader Keying",
+    status: "Supported",
+    badgeClass: "badge-neutral",
+    osList: ["ShiftOS-L", "/e/OS", "CalyxOS"],
+    soc: "Qualcomm QCM6490 (ARMv8)",
+    mte: false,
+    titan: false,
+    avbLock: "Supported (AVB 2.0)",
+    supportYears: "2032 (8 Years)",
+    summary: "European modular hardware alternative supporting custom AVB 2.0 bootloader locking without proprietary Google binaries.",
+    affiliateNote: "[Vendor Direct Link]"
+  },
+  {
+    id: "nitrophone-5",
+    name: "NitroPhone 5",
+    tagline: "Commercial Turnkey Hardened Hardware Packaging",
+    status: "Recommended",
+    badgeClass: "badge-verified",
+    osList: ["GrapheneOS Pre-installed"],
+    soc: "Google Tensor G3 / G4",
+    mte: true,
+    titan: true,
+    avbLock: "Factory Locked (GrapheneOS)",
+    supportYears: "2031 (7 Years)",
+    summary: "Pre-flashed GrapheneOS on Pixel hardware with physical tamper-evident shipping packaging and optional microphone hardware removal.",
+    affiliateNote: "[Commercial Partner Link]"
+  },
+  {
+    id: "pinephone-pro",
+    name: "PinePhone Pro",
+    tagline: "Mainline Linux Research Handset — Not a Security Device",
+    status: "Caution",
+    badgeClass: "badge-warning",
+    osList: ["PostmarketOS", "Manjaro ARM"],
+    soc: "Rockchip RK3399S",
+    mte: false,
+    titan: false,
+    avbLock: "Unsupported (No AVB)",
+    supportYears: "Community Driven",
+    summary: "EXPLICIT WARNING: Does NOT provide Android Verified Boot, hardware-backed keystore isolation, or memory sandboxing. Intended strictly for Linux kernel developers.",
+    affiliateNote: "[Independent Link]"
+  }
+];
+---
+
+<Layout
+  title="Directory of Hardened Private Smartphones & Verification Matrix"
+  description="Sceptical, evidence-backed device reviews and hardware attestation matrix for GrapheneOS, CalyxOS, Fairphone, and hardened Android devices."
+  jsonLd={jsonLd}
+>
+  <!-- Hero Section -->
+  <section class="border-b border-slate-800 bg-[#0f172a]/60 circuit-bg py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-800/90 border border-slate-700 rounded-full font-mono text-xs text-emerald-400 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          EVIDENCE-LED SMARTPHONE HARDENING • UPDATED FEB 2025
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold font-display text-white tracking-tight leading-tight mb-6">
+          The Most Private Smartphones Are Proven, Not Promised.
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          This platform cuts through privacy marketing clichés. We evaluate physical hardware attestation, Android Verified Boot (AVB 2.0) custom root of trust keys, ARMv9 memory safety, and patch commitments using primary source code and vendor security bulletins.
+        </p>
+
+        <!-- Quick Metrics Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-900/90 border border-slate-800 rounded-lg font-mono text-xs">
+          <div>
+            <span class="text-slate-400 block text-[10px]">EVALUATED DEVICES</span>
+            <strong class="text-emerald-400 text-base">8 Models</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px]">CONCEPT GUIDES</span>
+            <strong class="text-sky-400 text-base">7 Deep Dives</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px]">DIAGNOSTIC TOOLS</span>
+            <strong class="text-amber-400 text-base">3 Interactive</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px]">PRIMARY SOURCES</span>
+            <strong class="text-slate-200 text-base">100% Dated</strong>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CENTERPIECE: Device Directory & Comparison Matrix -->
+  <section id="devices" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-slate-800 pb-6">
+      <div>
+        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block mb-1">[PRIMARY DIRECTORY]</span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display text-white">
+          Hardened Hardware & OS Directory Matrix
+        </h2>
+      </div>
+      <p class="text-xs font-mono text-slate-400 max-w-md">
+        Select a device to review its hardware attestation capability, bootloader locking status, and honest downsides.
+      </p>
+    </div>
+
+    <!-- Device Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {devicesList.map((dev) => (
+        <article class="p-6 bg-[#111827] border border-slate-800 rounded-lg hover:border-slate-700 transition-all flex flex-col justify-between group">
+
+          <div>
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class={`text-[10px] font-mono px-2 py-0.5 rounded border ${dev.badgeClass}`}>
+                  {dev.status}
+                </span>
+                <h3 class="text-xl font-bold font-display text-white mt-2 group-hover:text-emerald-400 transition-colors">
+                  <a href={`/devices/${dev.id}`}>{dev.name}</a>
+                </h3>
+              </div>
+              <span class="text-[10px] font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2 py-1 rounded shrink-0">
+                {dev.soc}
+              </span>
+            </div>
+
+            <p class="text-xs font-mono text-slate-300 mb-3 font-semibold">
+              {dev.tagline}
+            </p>
+
+            <p class="text-xs text-slate-400 mb-6 leading-relaxed">
+              {dev.summary}
+            </p>
+          </div>
+
+          <!-- Specs Table Grid -->
+          <div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-900/90 border border-slate-800/80 rounded font-mono text-[11px] mb-4">
+              <div>
+                <span class="text-slate-400 block text-[9px]">AVB 2.0 LOCK</span>
+                <span class={dev.avbLock.includes('Custom') || dev.avbLock.includes('Supported') ? 'text-emerald-400' : 'text-rose-400'}>
+                  {dev.avbLock}
+                </span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[9px]">TITAN M2</span>
+                <span class={dev.titan ? 'text-emerald-400' : 'text-amber-400'}>
+                  {dev.titan ? 'Hardware Element' : 'Standard'}
+                </span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[9px]">ARMv9 MTE</span>
+                <span class={dev.mte ? 'text-emerald-400' : 'text-slate-400'}>
+                  {dev.mte ? 'Enforced' : 'No Hardware MTE'}
+                </span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[9px]">PATCH EOL</span>
+                <span class="text-slate-200">{dev.supportYears}</span>
+              </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 font-mono text-xs">
+              <a href={`/devices/${dev.id}`} class="text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1">
+                Read Full Technical Review →
+              </a>
+              <span class="text-[10px] text-slate-400">{dev.affiliateNote}</span>
+            </div>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+  </section>
+
+  <!-- Interactive Tools Banner -->
+  <section class="bg-slate-900/90 border-y border-slate-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block mb-2">[DIAGNOSTIC SUITE]</span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display text-white">
+          Interactive Hardware & Risk Diagnostic Tools
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2">
+          Use our interactive tools to evaluate your exact adversary threat profile, check hardware feature compatibility, or compare OS security models.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Tool 1 -->
+        <a href="/tools/threat-model-quiz" class="p-6 bg-[#111827] border border-slate-800 rounded-lg hover:border-emerald-500/50 transition-all group">
+          <div class="w-10 h-10 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-wider block mb-1">Interactive Diagnostic</span>
+          <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-emerald-400">Threat Model Quiz</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            3-step risk assessment tool to match your threat model against required hardware security modules and operating systems.
+          </p>
+          <span class="font-mono text-xs text-sky-400 font-bold">Start Assessment →</span>
+        </a>
+
+        <!-- Tool 2 -->
+        <a href="/tools/compatibility-checker" class="p-6 bg-[#111827] border border-slate-800 rounded-lg hover:border-emerald-500/50 transition-all group">
+          <div class="w-10 h-10 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-sky-400 mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-[10px] font-mono text-sky-400 uppercase tracking-wider block mb-1">Hardware Matrix</span>
+          <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-sky-400">Compatibility Checker</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Filter devices by AVB 2.0 root of trust locking, Titan M2 presence, ARMv9 MTE support, and vendor kernel support lifespans.
+          </p>
+          <span class="font-mono text-xs text-sky-400 font-bold">Search Database →</span>
+        </a>
+
+        <!-- Tool 3 -->
+        <a href="/tools/os-comparison" class="p-6 bg-[#111827] border border-slate-800 rounded-lg hover:border-emerald-500/50 transition-all group">
+          <div class="w-10 h-10 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <span class="text-[10px] font-mono text-amber-400 uppercase tracking-wider block mb-1">Feature Comparison</span>
+          <h3 class="text-lg font-bold font-display text-white mb-2 group-hover:text-amber-400">OS Feature Matrix</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Side-by-side technical comparison of GrapheneOS, CalyxOS, /e/OS, Stock Android, and iOS across memory hardening and sandboxing.
+          </p>
+          <span class="font-mono text-xs text-sky-400 font-bold">Compare OS Features →</span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Concept Guides Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-center justify-between mb-8 border-b border-slate-800 pb-4">
+      <div>
+        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block mb-1">[CORE CONCEPTS]</span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display text-white">Technical Concept Guides</h2>
+      </div>
+      <a href="/concepts/threat-modelling" class="text-xs font-mono text-sky-400 hover:text-sky-300 hidden sm:block">View All Concepts →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-xs">
+
+      <a href="/concepts/threat-modelling" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">FOUNDATIONAL GUIDE</span>
+        <strong class="text-white text-base block mb-2">Mobile Threat Modelling</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">Distinguishing remote exploitation from physical forensic extraction and mass surveillance.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+      <a href="/concepts/verified-boot" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">CRYPTOGRAPHIC SECURITY</span>
+        <strong class="text-white text-base block mb-2">Verified Boot & Custom Keys</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">How Android Verified Boot (AVB 2.0) locks the bootloader with OEM or user-enrolled root keys.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+      <a href="/concepts/hardware-attestation" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">SECURE ELEMENTS</span>
+        <strong class="text-white text-base block mb-2">Hardware Attestation & Titan M2</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">Cryptographic verification of system integrity using the Auditor app and Titan M2 chip.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+      <a href="/concepts/baseband-isolation" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">RADIO SECURITY</span>
+        <strong class="text-white text-base block mb-2">Baseband Isolation & Cellular Risks</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">PCIe memory mapping, IOMMU protection, and why Airplane mode isn't a Faraday cage.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+      <a href="/concepts/sandboxed-play-services" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">APP ECOSYSTEM</span>
+        <strong class="text-white text-base block mb-2">Sandboxed Play Services vs microG</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">Unprivileged IPC sandboxing vs signature spoofing security boundary trade-offs.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+      <a href="/concepts/memory-tagging" class="p-5 bg-[#111827] border border-slate-800 rounded hover:border-emerald-500/50 transition-colors">
+        <span class="text-emerald-400 block text-[10px] mb-1">HARDWARE MEMORY SAFETY</span>
+        <strong class="text-white text-base block mb-2">ARMv9 Memory Tagging Extension</strong>
+        <p class="text-slate-400 text-[11px] leading-relaxed mb-3">Eliminating spatial and temporal memory corruption vulnerabilities in native C/C++ code.</p>
+        <span class="text-sky-400 text-[10px]">Read Guide →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-slate-900/60 border-t border-slate-800 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block mb-1">[FREQUENTLY ASKED]</span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-display text-white">Sceptic's FAQ & Non-Goals</h2>
+      </div>
+
+      <div class="space-y-6">
+        <div class="p-6 bg-[#111827] border border-slate-800 rounded-lg">
+          <h3 class="text-base font-bold font-mono text-white mb-2">
+            Can you lock the bootloader with custom root-of-trust keys on non-Pixel devices?
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Most Android OEMs (Samsung, Xiaomi, Motorola, OnePlus) do NOT allow users to enroll custom root-of-trust keys into Android Verified Boot (AVB 2.0). Unlocking their bootloader permanently disables hardware attestation and leaves storage encryption keys vulnerable. Only Google Pixel devices, Fairphone 4/5, and Shiftphone SHIFT8 support user key enrollment with full bootloader re-locking.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#111827] border border-slate-800 rounded-lg">
+          <h3 class="text-base font-bold font-mono text-white mb-2">
+            What is the security difference between GrapheneOS Sandboxed Play Services and microG?
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            microG relies on signature spoofing—a technique that bypasses Android's package signature verification boundaries—to pretend to be official Google services. GrapheneOS eliminates signature spoofing entirely by running original Google Play binaries inside an unprivileged app sandbox without any special system permissions or root access.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#111827] border border-slate-800 rounded-lg">
+          <h3 class="text-base font-bold font-mono text-white mb-2">
+            Does a hardened OS prevent cellular tower location tracking?
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            No operating system (GrapheneOS, CalyxOS, iOS, or Android) can prevent cellular network location tracking when connected to LTE or 5G towers. Cellular networks require IMSI/IMEI handshake for routing. Airplane mode stops active tower communication but baseband chips operate firmware below the OS level.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

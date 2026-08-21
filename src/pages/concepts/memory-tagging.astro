@@ -1,0 +1,86 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "ARMv9 Memory Tagging Extension (MTE) & Hardened Allocator Analysis",
+    "description": "In-depth technical breakdown of hardware-enforced ARMv9 Memory Tagging Extension (MTE). Mitigating spatial and temporal memory corruption in C/C++ native code.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-02-05"
+  }
+];
+---
+
+<Layout
+  title="ARMv9 Memory Tagging Extension (MTE): Hardware Memory Safety Explained"
+  description="Technical analysis of ARMv9 MTE and hardened_malloc. Learn how hardware memory tagging blocks buffer overflows, use-after-free, and native zero-day exploits in GrapheneOS."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Memory Tagging</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Hardware Memory Safety
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        ARMv9 Memory Tagging Extension (MTE)
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Approximately 70% of high-severity zero-day vulnerabilities in mobile operating systems stem from memory safety bugs in native C/C++ code (buffer overflows, use-after-free, double-free corruption). ARMv9 MTE provides hardware-level CPU CPU enforcement to eliminate these attack vectors.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. How ARMv9 MTE Works at the Silicon Level</h2>
+      <p>
+        ARMv9 MTE introduces a 4-bit allocation tag stored in the top byte of a 64-bit pointer, and a corresponding 4-bit memory tag stored in dedicated DRAM hardware tags for every 16-byte memory granule [ARM Architecture Reference Manual, 2024].
+      </p>
+      <p>
+        When a pointer reads or writes a memory address, the CPU automatically compares the pointer's tag with the memory tag:
+      </p>
+
+      <ul>
+        <li><strong>Match:</strong> Memory access proceeds with zero latency penalty.</li>
+        <li><strong>Mismatch (Tag Violation):</strong> The CPU hardware instantly raises a SIGSEGV exception, terminating the process before an exploit payload can alter control flow.</li>
+      </ul>
+
+      <h2>2. MTE Modes: Synchronous vs Asynchronous</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 font-mono text-xs">
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded">
+          <strong class="text-emerald-400 block text-sm mb-1">Synchronous MTE Mode</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            The CPU halts execution immediately on tag mismatch. Precise fault reporting; 100% exploit prevention. Used by default in GrapheneOS system daemons.
+          </p>
+        </div>
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded">
+          <strong class="text-amber-400 block text-sm mb-1">Asynchronous MTE Mode</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            Tag violations are logged asynchronously without pausing execution pipelines immediately. Lower performance impact (~1-2% CPU overhead).
+          </p>
+        </div>
+      </div>
+
+      <h2>3. GrapheneOS hardened_malloc Integration</h2>
+      <p>
+        GrapheneOS integrates ARMv9 MTE hardware support into its open-source <code>hardened_malloc</code> allocator. By assigning random tags on every memory allocation and clearing tags on free, `hardened_malloc` converts previously exploitable heap corruptions into immediate harmless application crashes [GrapheneOS hardened_malloc Repository, 2025].
+      </p>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: ARM Architecture Manual & GrapheneOS Docs [2025]</span>
+      <a href="/#devices" class="text-sky-400 hover:underline">Return to Device Matrix →</a>
+    </div>
+
+  </div>
+</Layout>

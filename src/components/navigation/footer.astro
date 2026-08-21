@@ -2,25 +2,79 @@
 import { footer } from "../../../data/navigation.json";
 ---
 
-<footer class="bg-gray-800 text-white">
-  <div class="mx-auto max-w-6xl px-8 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-8">
-      <a class="flex justify-center sm:justify-start" href={footer.logo_url}>
-        <img class="w-48" src={footer.logo} alt={footer.logo_alt_text} />
+<footer class="bg-[#080c14] border-t border-slate-800 text-slate-400 text-xs mt-20">
+
+  <!-- Visible Affiliate Disclosure Banner -->
+  <div class="bg-slate-900/90 border-b border-slate-800 py-4 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <span class="text-amber-400 font-mono font-bold text-xs shrink-0 mt-0.5">[DISCLOSURE]</span>
+        <p class="text-slate-300 text-xs leading-relaxed max-w-4xl">
+          <strong>Affiliate & Commercial Transparency:</strong> <code>mostprivatephone.com</code> receives affiliate referral fees from selected hardware vendors and refurbished suppliers (e.g., Fairphone, Nitrokey/NitroPhone, Amazon, refurbished hardware platforms) when users click referral links. <strong>GrapheneOS and CalyxOS do not offer affiliate programs.</strong> We never accept sponsored reviews, paid placements, or pre-written vendor copy. Read our full <a href="/affiliate-disclosure" class="text-sky-400 underline hover:text-sky-300">Affiliate & Regulatory Compliance Statement</a> (US FTC 16 CFR § 255, EU UCPD Directive 2005/29/EC, UK ASA CAP Code, DE UWG § 5a).
+        </p>
+      </div>
+      <a href="/affiliate-disclosure" class="shrink-0 px-3 py-1.5 bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono rounded transition-colors">
+        Read Policy →
       </a>
+    </div>
+  </div>
 
-      <ul class="flex gap-6 items-center justify-center">
-        {footer.links.map((link) => (
-          <li>
-            <a class="hover:text-gray-300 transition-colors" href={link.link}>
-              {link.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
 
-      <div class="text-center sm:text-end text-sm text-gray-400">
-        &copy; {new Date().getFullYear()} {footer.copyright}
+      <!-- Col 1: About & Principles -->
+      <div class="md:col-span-2 space-y-4">
+        <div class="font-mono text-sm font-bold text-slate-100 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          MOSTPRIVATEPHONE.COM
+        </div>
+        <p class="text-slate-400 leading-relaxed max-w-md">
+          Technical, sceptical, evidence-led mobile security platform. We evaluate hardware attestation capabilities, Android Verified Boot (AVB 2.0) roots of trust, baseband isolation, and memory safety guarantees without marketing hype.
+        </p>
+        <div class="font-mono text-[11px] text-slate-400 space-y-1">
+          <p><span class="text-emerald-400">✓</span> Zero Third-Party Tracking Scripts</p>
+          <p><span class="text-emerald-400">✓</span> Primary Source Dated Citations (AOSP, GrapheneOS, Vendor Security Bulletins)</p>
+          <p><span class="text-emerald-400">✓</span> Full Static HTML Execution</p>
+        </div>
+      </div>
+
+      <!-- Col 2: Interactive Tools -->
+      <div>
+        <h3 class="font-mono text-xs font-bold text-slate-200 uppercase tracking-wider mb-3">Interactive Tools</h3>
+        <ul class="space-y-2 font-mono text-xs">
+          <li><a href="/tools/threat-model-quiz" class="hover:text-emerald-400 transition-colors">Threat Model Quiz</a></li>
+          <li><a href="/tools/compatibility-checker" class="hover:text-emerald-400 transition-colors">Compatibility Checker</a></li>
+          <li><a href="/tools/os-comparison" class="hover:text-emerald-400 transition-colors">OS Comparison Matrix</a></li>
+          <li><a href="/#devices" class="hover:text-emerald-400 transition-colors">Device Directory</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Editorial & Governance -->
+      <div>
+        <h3 class="font-mono text-xs font-bold text-slate-200 uppercase tracking-wider mb-3">Governance & Policies</h3>
+        <ul class="space-y-2 font-mono text-xs">
+          <li><a href="/methodology" class="hover:text-emerald-400 transition-colors">Testing Methodology</a></li>
+          <li><a href="/affiliate-disclosure" class="hover:text-emerald-400 transition-colors">Affiliate & Regulatory Rules</a></li>
+          <li><a href="/privacy-policy" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="/about" class="hover:text-emerald-400 transition-colors">About & Sceptic's Pledge</a></li>
+          <li><a href="/competitors-analysis" class="hover:text-emerald-400 transition-colors">Market Research & Citations</a></li>
+          <li><a href="/feed.xml" class="hover:text-emerald-400 transition-colors">RSS Feed (feed.xml)</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-400">
+      <div>
+        &copy; {new Date().getFullYear()} {footer.copyright}. Published with strict evidence standards.
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="/sitemap-index.xml" class="hover:text-slate-300">Sitemap</a>
+        <span>•</span>
+        <a href="/feed.xml" class="hover:text-slate-300">RSS</a>
+        <span>•</span>
+        <a href="/privacy-policy" class="hover:text-slate-300">Zero-Tracking Policy</a>
       </div>
     </div>
   </div>

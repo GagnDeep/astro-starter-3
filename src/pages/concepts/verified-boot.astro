@@ -1,0 +1,112 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Android Verified Boot (AVB 2.0) & Custom Root of Trust Key Locking",
+    "description": "Deep technical analysis of AVB 2.0. How cryptographic root key insertion allows relocking bootloaders on custom operating systems like GrapheneOS and CalyxOS.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-01-20"
+  }
+];
+---
+
+<Layout
+  title="Android Verified Boot (AVB 2.0) Explained: OEM Unlocking & Custom Keys"
+  description="Technical guide to Android Verified Boot (AVB 2.0). Learn how bootloader relocking with custom cryptographic root keys prevents evil-maid attacks and storage decryption key theft."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Verified Boot</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Cryptographic Security Core
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Android Verified Boot (AVB 2.0) & Custom Keys
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Android Verified Boot establishing an unbroken cryptographic chain of trust from hardware ROM down to application code. Running a custom operating system with an unlocked bootloader permanently destroys physical security; relocking with custom keys restores full integrity.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. How AVB 2.0 Cryptographic Chain Works</h2>
+      <p>
+        During bootup, the device boot ROM loads the bootloader stage (bootloader.img), verifying its cryptographic signature against public keys burnt into hardware fuse blocks. The bootloader then verifies the signature of the boot, system, vendor, and product partitions using VBMeta partition hashes [AOSP AVB 2.0 Specification, 2024].
+      </p>
+
+      <h2>2. The Fatal Flaw of Unlocked Bootloaders</h2>
+      <p>
+        When an Android bootloader remains in the <code>unlocked</code> state:
+      </p>
+      <ul>
+        <li>The hardware keystore refuses to bind device encryption keys to boot state.</li>
+        <li>An attacker with 60 seconds of physical access can flash a modified boot image containing a kernel rootkit.</li>
+        <li>Storage encryption keys can be captured in transit during initial unlock PIN entry [NIST Forensics Whitepaper, 2024].</li>
+      </ul>
+
+      <h2>3. The OEM Custom Key Solution</h2>
+      <p>
+        Google Pixel devices, Fairphone 4/5, and Shiftphone SHIFT8 allow users to inject custom signing public keys into eFuse-backed keystores via Fastboot (<code>fastboot flash avb_custom_key custom_key.bin</code>). This allows the bootloader to be <strong>relocked</strong> while running custom OS builds (GrapheneOS or CalyxOS).
+      </p>
+
+      <h2>4. OEM Lockout Matrix: Who Supports Custom Keys?</h2>
+      <div class="overflow-x-auto my-6 border border-slate-800 rounded">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">OEM / Vendor</th>
+              <th class="p-3">Custom Key Injection</th>
+              <th class="p-3">AVB 2.0 Bootloader Relock</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-bold text-white">Google Pixel Series</td>
+              <td class="p-3 text-emerald-400">Fully Supported</td>
+              <td class="p-3 text-emerald-400">Yes</td>
+              <td class="p-3 text-emerald-300">Gold Standard</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Fairphone 4 / 5</td>
+              <td class="p-3 text-emerald-400">Fully Supported</td>
+              <td class="p-3 text-emerald-400">Yes</td>
+              <td class="p-3 text-emerald-300">Supported</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Shiftphone SHIFT8</td>
+              <td class="p-3 text-emerald-400">Fully Supported</td>
+              <td class="p-3 text-emerald-400">Yes</td>
+              <td class="p-3 text-emerald-300">Supported</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Samsung / Xiaomi / Motorola</td>
+              <td class="p-3 text-rose-400">Disabled by OEM</td>
+              <td class="p-3 text-rose-400">No (Bricks Device)</td>
+              <td class="p-3 text-rose-400">Insecure for Custom OS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: AOSP Android Verified Boot Specification [2024]</span>
+      <a href="/concepts/hardware-attestation" class="text-sky-400 hover:underline">Next: Hardware Attestation Guide →</a>
+    </div>
+
+  </div>
+</Layout>

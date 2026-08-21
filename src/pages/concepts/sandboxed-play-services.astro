@@ -1,0 +1,111 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sandboxed Google Play Services vs microG: Architecture & Security Comparison",
+    "description": "Technical comparison of GrapheneOS unprivileged sandboxed Google Play vs microG signature spoofing. Security boundaries and app compatibility.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-01-30"
+  }
+];
+---
+
+<Layout
+  title="Sandboxed Google Play vs microG: Security Boundary Comparison"
+  description="Technical evaluation of Sandboxed Google Play Services vs microG signature spoofing. Understand Android IPC permissions, app sandboxing, and Play Integrity APIs."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Sandboxed Play Services</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        App Sandbox Architecture
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Sandboxed Play Services vs microG
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        The most common usability dilemma on de-Googled devices is running essential third-party apps (banking, push notifications, rideshare) without granting Google privileged access to device hardware.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Architecture of microG: Signature Spoofing</h2>
+      <p>
+        microG is an open-source reimplementation of Google Play frameworks used by CalyxOS, /e/OS, and LineageOS. To trick third-party apps into recognizing it as official Google Play Services, microG relies on <strong>signature spoofing</strong>—a patch that allows apps to fake their cryptographic signing identity [microG Documentation, 2024].
+      </p>
+      <p>
+        While microG restricts data transmitted to Google, signature spoofing weakens Android's security model by breaking the core assumption that package signatures uniquely identify app developers.
+      </p>
+
+      <h2>2. The Architecture of GrapheneOS Sandboxed Play Services</h2>
+      <p>
+        GrapheneOS invented an unprivileged compatibility layer that runs original, unmodified Google Play binaries inside standard Android application sandboxes.
+      </p>
+
+      <ul>
+        <li><strong>Zero Privileged Access:</strong> Google Play Services run with standard UID app privileges. They cannot access IMEI, IMSI, serial numbers, or location without explicit user permission prompts.</li>
+        <li><strong>No Signature Spoofing:</strong> The OS kernel enforces original package signatures without patching verification logic [GrapheneOS Sandboxed Play Guide, 2025].</li>
+        <li><strong>Per-App Toggle Control:</strong> Users can strip internet permissions from Google Play Services entirely while keeping push notifications active via local IPC.</li>
+      </ul>
+
+      <h2>3. Technical Comparison Table</h2>
+      <div class="overflow-x-auto my-6 border border-slate-800 rounded">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">Architectural Dimension</th>
+              <th class="p-3">GrapheneOS Sandboxed Play</th>
+              <th class="p-3">microG (CalyxOS / /e/OS)</th>
+              <th class="p-3">Stock Google Play</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-bold text-white">Privilege Level</td>
+              <td class="p-3 text-emerald-400">Unprivileged App Sandbox</td>
+              <td class="p-3 text-amber-300">System App Privileges</td>
+              <td class="p-3 text-rose-400">Privileged System Root</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Signature Spoofing Required?</td>
+              <td class="p-3 text-emerald-400">No (Zero OS Patches)</td>
+              <td class="p-3 text-rose-400">Yes (Requires Spoofing)</td>
+              <td class="p-3 text-slate-400">N/A</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">App Compatibility Rate</td>
+              <td class="p-3 text-emerald-400">~99% Compatibility</td>
+              <td class="p-3 text-amber-300">~80-85% Compatibility</td>
+              <td class="p-3 text-slate-100">100%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Network Permission Revocation</td>
+              <td class="p-3 text-emerald-400">Supported (Per-App Toggle)</td>
+              <td class="p-3 text-amber-300">Datura Firewall Required</td>
+              <td class="p-3 text-rose-400">Not Supported</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: GrapheneOS Compatibility Layer Documentation [2025]</span>
+      <a href="/concepts/patch-commitments" class="text-sky-400 hover:underline">Next: Patch Commitments Guide →</a>
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,102 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Google Pixel 8 Pro",
+    "description": "Production flagship target for GrapheneOS featuring Tensor G3, ARMv9 MTE, Titan M2 secure element, and 12GB RAM.",
+    "brand": { "@type": "Brand", "name": "Google" }
+  }
+];
+---
+
+<Layout
+  title="Google Pixel 8 Pro Review: Flagship Memory Hardening & Attestation"
+  description="Security breakdown of Google Pixel 8 Pro running GrapheneOS. Evaluates Tensor G3, ARMv9 MTE, Titan M2 attestation, and 12GB RAM for memory safety."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/#devices" class="hover:text-emerald-400">Devices</a>
+      <span>/</span>
+      <span class="text-emerald-400">Pixel 8 Pro</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+          Flagship Target
+        </span>
+        <span class="text-xs font-mono text-slate-400">Dated: Feb 2025</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mb-4">
+        Google Pixel 8 Pro: Hardened Production Target
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        The Pixel 8 Pro combines 12GB LPDDR5X RAM with Tensor G3's ARMv9 hardware Memory Tagging Extension (MTE). The additional memory overhead allows GrapheneOS to run aggressive per-app hardened memory allocations without background app eviction.
+      </p>
+    </div>
+
+    <div class="my-8 bg-[#111827] border border-slate-800 rounded-lg p-6 font-mono text-xs">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+        Technical Specifications
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <span class="text-slate-400 block text-[10px]">SOC & MEMORY</span>
+          <strong class="text-slate-100">Google Tensor G3 • 12GB LPDDR5X RAM</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SECURE ELEMENT</span>
+          <strong class="text-emerald-400">Titan M2 Hardware Chip</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">ARMv9 MTE</span>
+          <strong class="text-emerald-400">Enforced Hardware Memory Tagging</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SUPPORT EOL</span>
+          <strong class="text-slate-100">October 2030 (7 Years)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Advantage of 12GB RAM for Memory Hardening</h2>
+      <p>
+        GrapheneOS's <code>hardened_malloc</code> memory allocator introduces randomized memory layout gaps, guard pages, and zero-on-free semantics. On 8GB devices, running multiple memory-tagged processes can cause background memory pressure. The Pixel 8 Pro's 12GB RAM absorbs this overhead effortlessly [GrapheneOS Architecture Whitepaper, 2024].
+      </p>
+
+      <h2>2. Honest Downsides</h2>
+      <ul>
+        <li><strong>Tensor G3 Modem Efficiency:</strong> The Samsung Exynos 5300 modem in Pixel 8 Pro is less energy-efficient on poor 5G cellular coverage than Qualcomm X75 modems.</li>
+        <li><strong>Physical Dimensions:</strong> Large 6.7-inch footprint may not suit users preferring single-handed devices.</li>
+      </ul>
+
+      <div class="my-8 p-6 bg-rose-950/20 border border-rose-500/30 rounded-lg text-xs font-mono">
+        <h3 class="text-rose-400 font-bold text-sm uppercase mb-2">🛑 WHO SHOULD NOT BUY THIS DEVICE</h3>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li>Users looking for compact single-handed form factor phones.</li>
+          <li>Users who spend long hours in weak cellular signal zones (increased battery drain).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-amber-400 font-bold">[COMMERCIAL DISCLOSURE]</span>
+        <p class="text-slate-400 text-[11px] mt-1">Refurbished and retail partner links help fund server infrastructure.</p>
+      </div>
+      <a href="https://store.google.com/product/pixel_8_pro" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded shrink-0 transition-colors">
+        Check Current Pricing →
+      </a>
+    </div>
+
+  </div>
+</Layout>

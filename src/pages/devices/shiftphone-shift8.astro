@@ -1,0 +1,101 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Shiftphone SHIFT8",
+    "description": "European modular repairable smartphone target supporting ShiftOS-L and CalyxOS with custom AVB 2.0 key injection.",
+    "brand": { "@type": "Brand", "name": "Shiftphone" }
+  }
+];
+---
+
+<Layout
+  title="Shiftphone SHIFT8 Security & Repairability Review"
+  description="Technical evaluation of Shiftphone SHIFT8. Analyzes European modular repairability, Qualcomm QCM6490 hardware, ShiftOS-L, and custom AVB 2.0 key support."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/#devices" class="hover:text-emerald-400">Devices</a>
+      <span>/</span>
+      <span class="text-emerald-400">Shiftphone SHIFT8</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="badge-neutral px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+          Modular European Target
+        </span>
+        <span class="text-xs font-mono text-slate-400">Dated: Feb 2025</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mb-4">
+        Shiftphone SHIFT8: Modular Open Bootloader Hardware
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Shiftphone SHIFT8 is a German modular handset engineered for user repairability and custom OS freedom. Unlike mainstream Chinese OEMs, Shiftphone supports custom root-of-trust key injection into Android Verified Boot (AVB 2.0).
+      </p>
+    </div>
+
+    <div class="my-8 bg-[#111827] border border-slate-800 rounded-lg p-6 font-mono text-xs">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+        Specifications
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <span class="text-slate-400 block text-[10px]">SOC</span>
+          <strong class="text-slate-100">Qualcomm QCM6490 (Industrial Long-Life)</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">AVB 2.0 LOCKING</span>
+          <strong class="text-emerald-400">Custom Key Injection Supported</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">PRIMARY OS OPTIONS</span>
+          <strong class="text-slate-100">ShiftOS-L (De-Googled) / CalyxOS</strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">SUPPORT LIFESPAN</span>
+          <strong class="text-slate-100">8 Years Target Support (2032)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. OEM Key Policy Transparency</h2>
+      <p>
+        Shiftphone publishes complete instructions for unlocking the bootloader and enrolling custom root-of-trust keys. This guarantees physical bootloader locking without relying on factory Google or Shiftphone keys [Shiftphone Developer Specs, 2024].
+      </p>
+
+      <h2>2. Honest Security Trade-Offs</h2>
+      <p>
+        Similar to Fairphone, the SHIFT8 lacks a dedicated hardware secure element (Titan M2 equivalent) and ARMv9 hardware memory tagging extension.
+      </p>
+
+      <div class="my-8 p-6 bg-rose-950/20 border border-rose-500/30 rounded-lg text-xs font-mono">
+        <h3 class="text-rose-400 font-bold text-sm uppercase mb-2">🛑 WHO SHOULD NOT BUY THIS DEVICE</h3>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li>North American buyers needing full US cellular band support (SHIFT8 targets European frequencies).</li>
+          <li>Users requiring GrapheneOS production support.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-amber-400 font-bold">[VENDOR DIRECT LINK]</span>
+        <p class="text-slate-400 text-[11px] mt-1">Direct link to official Shiftphone store.</p>
+      </div>
+      <a href="https://www.shiftphones.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded shrink-0 transition-colors">
+        Visit Shiftphone Store →
+      </a>
+    </div>
+
+  </div>
+</Layout>

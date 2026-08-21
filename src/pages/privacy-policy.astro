@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Zero-Tracking Privacy Policy",
+  "description": "Privacy policy for mostprivatephone.com detailing zero third-party analytics, zero tracking cookies, local client execution, and server log retention standards."
+};
+---
+
+<Layout
+  title="Privacy Policy: Zero Tracking, No Cookies, Local Client Execution"
+  description="Privacy policy for mostprivatephone.com. We employ zero third-party tracking scripts, zero advertising cookies, local browser diagnostic execution, and minimal server log retention."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">Privacy Policy</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Zero-Tracking Guarantee
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Privacy Policy
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed">
+        Given who reads <code>mostprivatephone.com</code>, tracking our visitors would be hypocritical. We enforce a zero-tracking policy across our entire static infrastructure.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+
+      <h2>1. Third-Party Analytics & Tracking Scripts</h2>
+      <p>
+        <strong>We run ZERO third-party analytics or telemetry scripts.</strong> We do not use Google Analytics, Meta Pixel, Hotjar, Mixpanel, Cloudflare Web Analytics, or any tracking beacons. Inspecting our HTTP network requests will confirm zero external JavaScript tracking calls.
+      </p>
+
+      <h2>2. Cookie Policy</h2>
+      <p>
+        <strong>We set ZERO tracking cookies.</strong> You will not see a "Cookie Consent Banner" on this site because we do not set persistent identifiers, session cookies, or local storage tracking tokens.
+      </p>
+
+      <h2>3. Interactive Tools & Local Client Processing</h2>
+      <p>
+        All interactive tools on this site (Threat Model Quiz, Compatibility Checker, OS Comparison Matrix) execute 100% locally inside your web browser using client-side JavaScript. Your answers, hardware filters, and risk scores are never transmitted to any remote server.
+      </p>
+
+      <h2>4. Web Server Logs</h2>
+      <p>
+        Static content delivery requires standard HTTP request logging (IP address, User-Agent header, requested URL path, timestamp) for denial-of-service mitigation. These logs are stored temporarily in volatile memory buffers for a maximum of 7 days before automated deletion, and are never correlated with personal identities.
+      </p>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs text-slate-400">
+      Policy Dated: February 15, 2025 • Verified Clean Execution
+    </div>
+
+  </div>
+</Layout>

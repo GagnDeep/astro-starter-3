@@ -2,12 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="404 - Not Found">
-  <section class="flex flex-col items-center justify-center min-h-[60vh] px-8">
-    <img src="/images/404.png" alt="Error illustration" class="max-w-sm mb-8" />
-    <h1 class="text-3xl md:text-4xl font-bold mb-4">Page not found!</h1>
-    <a href="/" class="text-blue-600 hover:text-blue-800 font-medium text-lg">
-      &larr; Back home
-    </a>
-  </section>
+<Layout title="404: Route Not Found — mostprivatephone.com">
+  <div class="max-w-2xl mx-auto py-16 text-center">
+    <div class="inline-block bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-xs px-3 py-1 mb-4 cut-corner-sm">
+      [404 ROUTE NOT FOUND]
+    </div>
+    <h1 class="text-4xl font-display font-bold text-slate-50 mb-4">
+      Target Vector Terminated
+    </h1>
+    <p class="text-slate-300 font-mono text-sm mb-8 leading-relaxed">
+      The requested URL does not exist or has been relocated.
+    </p>
+
+    <div class="flex justify-center gap-4 font-mono text-xs">
+      <a href="/" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 cut-corner-sm transition-colors">
+        Return to Device Matrix
+      </a>
+      <a href="/devices" class="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 px-5 py-2.5 cut-corner-sm transition-colors">
+        Browse Reviews
+      </a>
+    </div>
+  </div>
 </Layout>

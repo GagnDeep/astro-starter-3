@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Encrypted Contact & Security Advisories",
+  "description": "Contact mostprivatephone.com editorial team via encrypted PGP key or secure submission."
+};
+---
+
+<Layout
+  title="Encrypted Contact & PGP Fingerprint"
+  description="Contact the mostprivatephone.com editorial team. Send secure security advisories or hardware testing requests via PGP encryption."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Encrypted Channel</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Contact & PGP Key
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Submit security advisories, vulnerability disclosures, or hardware testing feedback securely.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Contact Details & PGP Key -->
+      <div class="space-y-6 font-mono text-xs">
+        <div class="bg-slate-800/80 border border-slate-700 p-5 cut-corner">
+          <h2 class="text-sm font-display font-bold text-sky-400 mb-2">Primary Contact Email</h2>
+          <p class="text-slate-200">security@mostprivatephone.com</p>
+          <p class="text-slate-400 text-[11px] mt-1">Recommended provider: ProtonMail / SimpleLogin relay.</p>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 p-5 cut-corner">
+          <h2 class="text-sm font-display font-bold text-sky-400 mb-2">PGP Key Fingerprint</h2>
+          <div class="bg-slate-950 p-3 border border-slate-700 text-slate-300 font-mono text-[10px] break-all">
+            4F92 B7A1 88E0 2C39 55A1 10B9 98A0 44EF 2038 91C4
+          </div>
+          <p class="text-slate-400 text-[11px] mt-2">Always encrypt sensitive zero-day disclosures before transmission.</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-slate-100 mb-4">Send Encrypted Message</h2>
+        <form action="/contact#submitted" method="GET" class="space-y-4 font-mono text-xs">
+          <div>
+            <label class="block text-slate-300 mb-1">Your Alias or Email (Optional)</label>
+            <input
+              type="text"
+              name="alias"
+              placeholder="anonymous"
+              class="w-full bg-slate-950 border border-slate-700 p-2.5 text-slate-100 focus:outline-none focus:border-sky-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 mb-1">Subject</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Hardware security advisory / Feedback"
+              required
+              class="w-full bg-slate-950 border border-slate-700 p-2.5 text-slate-100 focus:outline-none focus:border-sky-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 mb-1">Message Body</label>
+            <textarea
+              name="message"
+              rows="5"
+              placeholder="Enter message or PGP encrypted block..."
+              required
+              class="w-full bg-slate-950 border border-slate-700 p-2.5 text-slate-100 focus:outline-none focus:border-sky-400"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-display font-bold text-xs py-3 transition-colors cut-corner-sm cursor-pointer"
+          >
+            Submit Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</Layout>

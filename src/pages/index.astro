@@ -1,0 +1,197 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const devices = await getCollection("devices");
+const posts = await getCollection("posts");
+const concepts = await getCollection("concepts");
+
+// Sort devices by rating descending
+const topDevices = [...devices].sort((a, b) => b.data.rating - a.data.rating);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "mostprivatephone.com",
+  "url": "https://mostprivatephone.com",
+  "description": "Technical reviews and evidence-led security benchmarks for hardened smartphones, GrapheneOS, CalyxOS, and de-Googled devices.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "mostprivatephone.com"
+  }
+};
+---
+
+<Layout
+  title="mostprivatephone.com — Hardened Smartphone Benchmarks & GrapheneOS Intel"
+  description="Technical, evidence-led reviews for the most private smartphones in 2025. Evaluates GrapheneOS, Titan M2 HSM, AOSP sandboxing, hardware attestation, and patch lifecycles."
+  jsonLd={jsonLd}
+>
+  <!-- Hero Header Block -->
+  <section class="py-8 md:py-12 border-b border-slate-800">
+    <div class="max-w-4xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-400 font-mono text-xs mb-4 cut-corner-sm">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        Primary Source Verified • February 2025 Hardware Matrix
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-slate-50 tracking-tight leading-tight mb-4">
+        Evidence-Led Benchmarks for <span class="text-sky-400">Hardened Smartphones</span>
+      </h1>
+      <p class="text-slate-300 font-mono text-sm sm:text-base leading-relaxed mb-6">
+        No marketing fluff. No $2,000 repackaged scams. We evaluate mobile hardware security through AOSP source code, Hardware Security Modules (Titan M2), verified boot relocking, and ARM Memory Tagging Extensions (MTE).
+      </p>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="#device-matrix"
+          class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-display font-bold text-xs px-5 py-3 transition-colors cut-corner-sm"
+        >
+          View Device Matrix ↓
+        </a>
+        <a
+          href="/tools/threat-model-quiz"
+          class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-mono text-xs px-5 py-3 border border-slate-700 transition-colors cut-corner-sm"
+        >
+          Take Threat Model Quiz
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVICE DIRECTORY & COMPARISON MATRIX FIRST -->
+  <section id="device-matrix" class="py-10 border-b border-slate-800">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6">
+      <div>
+        <div class="text-xs font-mono text-sky-400 uppercase tracking-wider mb-1">[DIRECT MATRIX FIRST]</div>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-50">
+          Hardened Hardware & OS Support Matrix
+        </h2>
+        <p class="text-xs font-mono text-slate-400 mt-1">
+          Filtered by hardware attestation, custom key bootloader relocking, and security update lifespan.
+        </p>
+      </div>
+      <a href="/devices" class="text-xs font-mono text-sky-400 hover:underline mt-2 md:mt-0">
+        View All 20 Device Reviews →
+      </a>
+    </div>
+
+    <!-- Matrix Data Table (No-JS / Mobile First Table) -->
+    <div class="overflow-x-auto bg-slate-800/80 border border-slate-700 cut-corner">
+      <table class="w-full text-left font-mono text-xs text-slate-300">
+        <thead class="bg-slate-950 text-sky-400 font-display border-b border-slate-700">
+          <tr>
+            <th class="p-3.5">Device Model</th>
+            <th class="p-3.5">Security Chip</th>
+            <th class="p-3.5">Recommended OS</th>
+            <th class="p-3.5">HW Attestation</th>
+            <th class="p-3.5">MTE</th>
+            <th class="p-3.5">Patch Support End</th>
+            <th class="p-3.5 text-right">Rating</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          {topDevices.slice(0, 8).map((device) => (
+            <tr class="hover:bg-slate-800 transition-colors">
+              <td class="p-3.5 font-bold text-slate-100">
+                <a href={`/devices/${device.id.replace('.md', '')}`} class="hover:text-sky-400 transition-colors">
+                  {device.data.brand} {device.data.model}
+                </a>
+                <span class="block text-[10px] text-slate-400 font-normal">{device.data.price_range}</span>
+              </td>
+              <td class="p-3.5 text-slate-300">{device.data.security_chip}</td>
+              <td class="p-3.5 text-sky-300">{device.data.os_support}</td>
+              <td class="p-3.5">
+                <span class="text-emerald-400">✓ Supported</span>
+              </td>
+              <td class="p-3.5">
+                {device.data.mte_support ? (
+                  <span class="text-emerald-400 font-bold">✓ Active</span>
+                ) : (
+                  <span class="text-slate-400">✗ No MTE</span>
+                )}
+              </td>
+              <td class="p-3.5 text-slate-300">{device.data.guaranteed_patch_end}</td>
+              <td class="p-3.5 text-right font-display font-bold text-amber-400">
+                {device.data.rating} / 10
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Interactive Tools Banner -->
+  <section class="py-10 border-b border-slate-800">
+    <div class="mb-6">
+      <div class="text-xs font-mono text-sky-400 uppercase tracking-wider mb-1">[INTERACTIVE INTELLIGENCE]</div>
+      <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-50">
+        4 Privacy & Compatibility Tools
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="/tools/threat-model-quiz" class="bg-slate-800/80 border border-slate-700 p-5 cut-corner-sm hover:border-sky-400 transition-colors group">
+        <div class="text-sky-400 font-display font-bold text-sm mb-1 group-hover:text-sky-300">01. Threat Model Quiz</div>
+        <p class="text-xs font-mono text-slate-300">Determine your adversary tier and match device requirements.</p>
+      </a>
+
+      <a href="/tools/device-checker" class="bg-slate-800/80 border border-slate-700 p-5 cut-corner-sm hover:border-sky-400 transition-colors group">
+        <div class="text-sky-400 font-display font-bold text-sm mb-1 group-hover:text-sky-300">02. Compatibility Checker</div>
+        <p class="text-xs font-mono text-slate-300">Check if your phone supports GrapheneOS or CalyxOS.</p>
+      </a>
+
+      <a href="/tools/os-matrix" class="bg-slate-800/80 border border-slate-700 p-5 cut-corner-sm hover:border-sky-400 transition-colors group">
+        <div class="text-sky-400 font-display font-bold text-sm mb-1 group-hover:text-sky-300">03. OS Comparison Matrix</div>
+        <p class="text-xs font-mono text-slate-300">Side-by-side feature matrix of GrapheneOS, CalyxOS, and Linux.</p>
+      </a>
+
+      <a href="/tools/app-alternatives" class="bg-slate-800/80 border border-slate-700 p-5 cut-corner-sm hover:border-sky-400 transition-colors group">
+        <div class="text-sky-400 font-display font-bold text-sm mb-1 group-hover:text-sky-300">04. App Alternatives Finder</div>
+        <p class="text-xs font-mono text-slate-300">Find open-source alternatives for everyday Android apps.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Technical Posts & Guides -->
+  <section class="py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Deep-Dive Posts -->
+      <div>
+        <h3 class="text-xl font-display font-bold text-slate-50 mb-4 flex items-center justify-between">
+          <span>Latest Technical Analysis</span>
+          <a href="/posts" class="text-xs font-mono text-sky-400 hover:underline">All Posts →</a>
+        </h3>
+        <div class="space-y-3">
+          {posts.slice(0, 4).map((post) => (
+            <a href={`/posts/${post.id.replace('.md', '')}`} class="block bg-slate-800/60 border border-slate-700/80 p-4 cut-corner-sm hover:border-sky-500/50 transition-colors">
+              <span class="text-[10px] font-mono text-amber-400 block mb-1">{post.data.date} • {post.data.reading_time_min} min read</span>
+              <h4 class="text-sm font-display font-bold text-slate-100 hover:text-sky-400 transition-colors">{post.data.title}</h4>
+              <p class="text-xs font-mono text-slate-400 mt-1 line-clamp-2">{post.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Concepts Library -->
+      <div>
+        <h3 class="text-xl font-display font-bold text-slate-50 mb-4 flex items-center justify-between">
+          <span>Privacy Concepts Library</span>
+          <a href="/concepts" class="text-xs font-mono text-sky-400 hover:underline">All 15 Concepts →</a>
+        </h3>
+        <div class="space-y-3">
+          {concepts.slice(0, 4).map((concept) => (
+            <a href={`/concepts/${concept.id.replace('.md', '')}`} class="block bg-slate-800/60 border border-slate-700/80 p-4 cut-corner-sm hover:border-sky-500/50 transition-colors">
+              <span class="text-[10px] font-mono text-sky-400 uppercase tracking-wider block mb-1">{concept.data.category} • Threat: {concept.data.threat_level}</span>
+              <h4 class="text-sm font-display font-bold text-slate-100 hover:text-sky-400 transition-colors">{concept.data.title}</h4>
+              <p class="text-xs font-mono text-slate-400 mt-1 line-clamp-2">{concept.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

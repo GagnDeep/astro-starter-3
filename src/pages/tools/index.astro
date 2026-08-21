@@ -1,0 +1,82 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Interactive Mobile Security & Compatibility Tools",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Threat Model Quiz", "url": "https://mostprivatephone.com/tools/threat-model-quiz" },
+    { "@type": "ListItem", "position": 2, "name": "Device Compatibility Checker", "url": "https://mostprivatephone.com/tools/device-checker" },
+    { "@type": "ListItem", "position": 3, "name": "OS Comparison Matrix", "url": "https://mostprivatephone.com/tools/os-matrix" },
+    { "@type": "ListItem", "position": 4, "name": "App Alternatives Finder", "url": "https://mostprivatephone.com/tools/app-alternatives" }
+  ]
+};
+---
+
+<Layout
+  title="Interactive Mobile Security Tools Hub"
+  description="Explore 4 interactive client islands with zero-JS static fallbacks: Threat Model Quiz, Device Compatibility Checker, OS Comparison Matrix, and App Alternatives Finder."
+  jsonLd={jsonLd}
+>
+  <div class="py-6 max-w-4xl mx-auto">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Interactive Tools Hub</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Interactive Mobile Security Tools
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Diagnostics, compatibility checkers, and open-source app search engines. Built as zero-tracking client islands with 100% static HTML fallbacks.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-sky-400 block mb-1">TOOL 01</span>
+          <h2 class="text-xl font-display font-bold text-slate-100 mb-2">Threat Model Quiz</h2>
+          <p class="text-xs font-mono text-slate-300 mb-4 leading-relaxed">
+            Answer 3 diagnostic questions regarding your adversary tier and functional needs to receive a tailored hardware and OS recommendation.
+          </p>
+        </div>
+        <a href="/tools/threat-model-quiz" class="text-xs font-mono text-sky-400 font-bold hover:underline">Launch Tool →</a>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-sky-400 block mb-1">TOOL 02</span>
+          <h2 class="text-xl font-display font-bold text-slate-100 mb-2">Device Compatibility Checker</h2>
+          <p class="text-xs font-mono text-slate-300 mb-4 leading-relaxed">
+            Filter and search any smartphone model to verify GrapheneOS, CalyxOS, Titan M2 HSM, MTE, and patch lifecycle support.
+          </p>
+        </div>
+        <a href="/tools/device-checker" class="text-xs font-mono text-sky-400 font-bold hover:underline">Launch Tool →</a>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-sky-400 block mb-1">TOOL 03</span>
+          <h2 class="text-xl font-display font-bold text-slate-100 mb-2">OS Comparison Matrix</h2>
+          <p class="text-xs font-mono text-slate-300 mb-4 leading-relaxed">
+            Side-by-side feature matrix evaluating GrapheneOS, CalyxOS, Mobile Linux, and Stock OEM Android across 10 security boundaries.
+          </p>
+        </div>
+        <a href="/tools/os-matrix" class="text-xs font-mono text-sky-400 font-bold hover:underline">Launch Tool →</a>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-sky-400 block mb-1">TOOL 04</span>
+          <h2 class="text-xl font-display font-bold text-slate-100 mb-2">App Alternatives Finder</h2>
+          <p class="text-xs font-mono text-slate-300 mb-4 leading-relaxed">
+            Find open-source, privacy-respecting alternatives for Google Chrome, WhatsApp, Google Maps, Gmail, and Google Drive.
+          </p>
+        </div>
+        <a href="/tools/app-alternatives" class="text-xs font-mono text-sky-400 font-bold hover:underline">Launch Tool →</a>
+      </div>
+    </div>
+  </div>
+</Layout>

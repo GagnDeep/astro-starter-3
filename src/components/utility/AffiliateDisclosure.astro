@@ -1,0 +1,23 @@
+---
+interface Props {
+  hasAffiliateLinks?: boolean;
+}
+
+const { hasAffiliateLinks = true } = Astro.props;
+---
+
+{hasAffiliateLinks && (
+  <div class="bg-slate-800/90 border-l-4 border-amber-500 p-4 my-4 text-xs font-mono text-slate-300 cut-corner-sm">
+    <div class="flex items-start gap-2">
+      <span class="text-amber-500 font-bold shrink-0 font-display">DISCLOSURE:</span>
+      <div>
+        <p>
+          mostprivatephone.com is reader-supported. When you purchase hardware or subscriptions through links on this page, we may receive an affiliate commission at no extra cost to you.
+        </p>
+        <p class="mt-1 text-slate-400">
+          <strong>Editorial Independence Guarantee:</strong> Our technical verdicts are strictly evidence-based, derived from AOSP source code, hardware attestation capabilities, and verified patch lifecycles. We never promote insecure hardware or unverified custom ROMs for financial gain. (Compliant with US FTC 16 CFR § 255.5, EU UCPD, & UK ASA CAP Code).
+        </p>
+      </div>
+    </div>
+  </div>
+)}

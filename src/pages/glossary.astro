@@ -1,0 +1,222 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const terms = [
+  {
+    term: "Android Verified Boot (AVB 2.0)",
+    category: "Hardware Integrity",
+    def: "A cryptographic tree verification protocol that uses a hardware root of trust (silicon boot ROM) to verify the integrity of system, vendor, and boot partitions prior to execution."
+  },
+  {
+    term: "Hardware Security Module (HSM)",
+    category: "Hardware Integrity",
+    def: "A dedicated physical microchip isolated from the main application processor running its own secure operating system to handle cryptographic key storage and rate-limited authentication."
+  },
+  {
+    term: "Titan M2",
+    category: "Hardware Integrity",
+    def: "Google's proprietary discrete security element running on a custom RISC-V processor, featured in Pixel 6 through Pixel 9 series devices to enforce rate-limited password brute-force defense."
+  },
+  {
+    term: "Keymint / Keymaster (KM4)",
+    category: "Cryptography",
+    def: "The AOSP Hardware Abstraction Layer interface that bridges operating system cryptographic requests with the underlying Hardware Security Module."
+  },
+  {
+    term: "Hardware Remote Attestation",
+    category: "Cryptography",
+    def: "A process where a Hardware Security Module cryptographically signs a payload confirming boot state, OS build hash, and patch level to prove device integrity to an external verifier."
+  },
+  {
+    term: "Auditor App",
+    category: "Software Tools",
+    def: "An open-source verification application developed by GrapheneOS that uses hardware attestation to mathematically prove device integrity from another phone or server."
+  },
+  {
+    term: "Memory Tagging Extension (MTE)",
+    category: "Exploit Mitigation",
+    def: "An ARMv8.5-A hardware feature that assigns 4-bit tags to 16-byte memory blocks to detect and halt zero-day memory corruption bugs (such as Use-After-Free) at execution time."
+  },
+  {
+    term: "Sandboxed Google Play Services",
+    category: "Application Isolation",
+    def: "GrapheneOS compatibility layer that runs official Google Play binaries as standard unprivileged applications without system permissions or access to hardware serial numbers."
+  },
+  {
+    term: "microG",
+    category: "Application Isolation",
+    def: "An open-source re-implementation of Google Play Framework APIs used by CalyxOS and /e/OS to enable location and notification features without proprietary Google code."
+  },
+  {
+    term: "Signature Spoofing",
+    category: "Security Boundaries",
+    def: "A system framework modification allowing third-party apps to impersonate package signatures. Required by microG, but strictly prohibited in GrapheneOS due to security trade-offs."
+  },
+  {
+    term: "Bootloader Relocking",
+    category: "Hardware Integrity",
+    def: "Re-enforcing cryptographic boot checks after flashing custom firmware. Protects phone storage from physical cold-boot and tampering attacks."
+  },
+  {
+    term: "Custom AVB Signing Keys",
+    category: "Hardware Integrity",
+    def: "User-generated cryptographic keys enrolled into Titan M2 / AVB keystore to allow verified boot locking on custom ROMs like GrapheneOS and CalyxOS."
+  },
+  {
+    term: "Baseband Isolation",
+    category: "Network Security",
+    def: "Architectural separation of the cellular modem Real-Time Operating System from system RAM using hardware IOMMU memory access boundaries."
+  },
+  {
+    term: "Input-Output Memory Management Unit (IOMMU)",
+    category: "Hardware Architecture",
+    def: "A hardware component that restricts direct memory access (DMA) from peripherals like cellular modems, Wi-Fi chips, and GPUs to specified RAM buffers."
+  },
+  {
+    term: "MAC Address Randomisation",
+    category: "Network Privacy",
+    def: "Generating randomized physical Media Access Control addresses during network probe broadcasts and active Wi-Fi connections to prevent physical movement tracking."
+  },
+  {
+    term: "Probe Request Frames",
+    category: "Network Privacy",
+    def: "Passive Wi-Fi signals constantly transmitted by smartphones searching for saved Wi-Fi networks, often exploited by commercial surveillance sensors."
+  },
+  {
+    term: "Before First Unlock (BFU)",
+    category: "Data Encryption",
+    def: "The state of a smartphone after rebooting before the user enters their PIN/Passphrase for the first time. All main storage encryption keys remain fully encrypted in RAM."
+  },
+  {
+    term: "After First Unlock (AFU)",
+    category: "Data Encryption",
+    def: "The state of a smartphone after entering the lockscreen PIN once. Main file encryption keys remain present in system memory even when locked."
+  },
+  {
+    term: "Credential Encrypted (CE) Storage",
+    category: "Data Encryption",
+    def: "Android storage partition tied directly to the user's lockscreen passphrase. Completely inaccessible until screen unlock."
+  },
+  {
+    term: "Device Encrypted (DE) Storage",
+    category: "Data Encryption",
+    def: "Android storage partition accessible as soon as the boot process completes, used for alarm clocks and incoming call handlers before unlock."
+  },
+  {
+    term: "Weaver Protocol",
+    category: "Hardware Integrity",
+    def: "A secure storage protocol enforced by Titan M2 that binds user lockscreen tokens to hardware slot keys with exponential delay penalties upon failed attempts."
+  },
+  {
+    term: "eBPF (Extended Berkeley Packet Filter)",
+    category: "Kernel Security",
+    def: "An in-kernel bytecode interpreter. Restricted in hardened Android to prevent local privilege escalation exploits."
+  },
+  {
+    term: "SECCOMP BPF",
+    category: "Exploit Mitigation",
+    def: "System call filtering mechanism in Linux kernel that restricts which system calls unprivileged app sandboxes are allowed to invoke."
+  },
+  {
+    term: "Mandatory Access Control (SELinux)",
+    category: "Kernel Security",
+    def: "A kernel security module enforcing domain access policies on all processes, preventing compromised services from escalating privileges."
+  },
+  {
+    term: "IMSI Catcher (Stingray)",
+    category: "Telecommunications",
+    def: "Fake cell tower surveillance devices used by law enforcement or intelligence agencies to intercept subscriber IMSI identifiers and track devices."
+  },
+  {
+    term: "Silent SMS (Type 0 SMS)",
+    category: "Telecommunications",
+    def: "Special cellular network ping messages that force the device modem to acknowledge reception without displaying any notification on screen."
+  },
+  {
+    term: "Seedvault",
+    category: "Data Privacy",
+    def: "An open-source, client-side encrypted backup application used on CalyxOS and LineageOS, encrypted with a 12-word recovery mnemonic."
+  },
+  {
+    term: "Private DNS (DoT / DoH)",
+    category: "Network Privacy",
+    def: "DNS-over-TLS (Port 853) or DNS-over-HTTPS protocols that encrypt domain name lookup queries to prevent ISP tracking and DNS spoofing."
+  },
+  {
+    term: "Secondary User Profile",
+    category: "Process Isolation",
+    def: "An isolated Android user context running with separate process memory and a distinct Credential Encrypted (CE) storage key."
+  },
+  {
+    term: "Physical Hardware Kill Switch",
+    category: "Hardware Controls",
+    def: "Physical circuit breaker switches on devices like Librem 5 and PinePhone that cut power rails to camera, microphone, Wi-Fi, or modem hardware."
+  }
+];
+
+const categories = [...new Set(terms.map(t => t.category))];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "name": "Smartphone Privacy & Security Technical Glossary",
+  "description": "30 fundamental hardware attestation, AOSP sandboxing, and mobile security terms explained with technical rigor.",
+  "hasDefinedTerm": terms.map(t => ({
+    "@type": "DefinedTerm",
+    "name": t.term,
+    "description": t.def,
+    "inDefinedTermSet": "https://mostprivatephone.com/glossary"
+  }))
+};
+---
+
+<Layout
+  title="30-Term Technical Mobile Security Glossary"
+  description="Comprehensive reference glossary defining Android Verified Boot, Titan M2, Hardware Attestation, MTE, Sandboxed Play, and Baseband Isolation."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Technical Reference</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Smartphone Privacy & Security Glossary
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        30 precise technical definitions covering hardware roots of trust, AOSP process sandboxing, cryptographic remote attestation, and baseband isolation.
+      </p>
+    </div>
+
+    <!-- Category Filter Quick Links -->
+    <div class="flex flex-wrap gap-2 mb-8 bg-slate-800/60 p-4 border border-slate-700 cut-corner-sm">
+      <span class="text-xs font-mono text-slate-400 self-center mr-2">Categories:</span>
+      {categories.map(cat => (
+        <span class="text-xs font-mono bg-slate-900 text-sky-400 px-2.5 py-1 border border-slate-700">
+          {cat}
+        </span>
+      ))}
+    </div>
+
+    <!-- Glossary Term List -->
+    <div class="space-y-6">
+      {terms.map((item, index) => (
+        <div class="bg-slate-800/80 border border-slate-700/80 p-5 cut-corner-sm hover:border-sky-500/50 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h2 class="text-lg font-display font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-sky-400 text-xs font-mono">[{String(index + 1).padStart(2, '0')}]</span>
+              {item.term}
+            </h2>
+            <span class="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 border border-amber-500/30 w-fit">
+              {item.category}
+            </span>
+          </div>
+          <p class="text-sm font-mono text-slate-300 leading-relaxed">
+            {item.def}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

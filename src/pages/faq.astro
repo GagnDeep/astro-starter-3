@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const faqs = [
+  {
+    q: "Why does GrapheneOS only support Google Pixel hardware?",
+    a: "GrapheneOS maintainers strictly require hardware security features that Google Pixel devices pioneer: Titan M2 discrete Hardware Security Modules (HSMs), custom AVB key bootloader relocking, ARM Memory Tagging Extensions (MTE), and guaranteed 7-year monthly vendor patch delivery. Other OEMs (like Samsung or Xiaomi) trip physical eFuses, lock custom keys, or delay kernel updates."
+  },
+  {
+    q: "Can I run banking apps and Google Maps on GrapheneOS?",
+    a: "Yes. GrapheneOS's Sandboxed Google Play Services allows official Google Play binaries to run as standard unprivileged applications. 99%+ of banking, ride-share, and navigation apps work seamlessly without giving Google system access or IMEI permissions."
+  },
+  {
+    q: "Is CalyxOS better than GrapheneOS for beginners?",
+    a: "CalyxOS offers microG out of the box and supports devices like the Fairphone 5 and SHIFT6mq. However, CalyxOS relies on signature spoofing for microG and lacks GrapheneOS's hardened memory allocator. If you use Pixel hardware, GrapheneOS offers superior security with equal usability."
+  },
+  {
+    q: "What is an unlocked bootloader and why is it dangerous?",
+    a: "An unlocked bootloader disables Android Verified Boot (AVB). If your phone is stolen or briefly accessed physically while running an unlocked bootloader, an attacker can flash malicious boot images and bypass lockscreen PIN encryption."
+  },
+  {
+    q: "Does wrapping my phone in foil or a Faraday bag stop carrier tracking?",
+    a: "A Faraday bag blocks RF signals while the phone is inside it. However, as soon as you remove the phone and connect to a cell tower, the modem immediately transmits your IMSI and logs nearby cell towers, restoring location tracking."
+  },
+  {
+    q: "What is ARM Memory Tagging Extension (MTE)?",
+    a: "MTE is a hardware CPU feature on ARMv8.5-A chips (Tensor G3/G4 on Pixel 8 and Pixel 9) that tags 16-byte memory blocks. It detects and halts zero-day memory corruption exploits (like Use-After-Free) at execution time with < 2% CPU overhead."
+  }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.a
+    }
+  }))
+};
+---
+
+<Layout
+  title="Frequently Asked Questions (FAQ) — Mobile Security & GrapheneOS"
+  description="Answers to common questions about GrapheneOS, CalyxOS, banking app compatibility, Titan M2 HSMs, bootloader relocking, and Faraday bags."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Mobile Security FAQ</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Technical answers to common questions about hardened smartphones, custom ROM compatibility, and threat modeling.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {faqs.map((faq, index) => (
+        <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+          <h2 class="text-lg font-display font-bold text-sky-400 mb-2 flex items-start gap-2">
+            <span class="text-xs font-mono text-slate-400 shrink-0">Q{index + 1}.</span>
+            <span>{faq.q}</span>
+          </h2>
+          <p class="text-sm font-mono text-slate-300 leading-relaxed pl-6">
+            {faq.a}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

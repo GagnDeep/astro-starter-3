@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import OsMatrix from "../../components/tools/OsMatrix.jsx";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OS Comparison Matrix Tool",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All"
+};
+---
+
+<Layout
+  title="Mobile OS Security Comparison Matrix Tool"
+  description="Interactive comparison matrix evaluating GrapheneOS, CalyxOS, Mobile Linux, and Stock Android across 10 core security boundaries."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-6">
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/tools" class="hover:text-sky-400">Tools</a>
+      <span>/</span>
+      <span class="text-slate-200">OS Matrix</span>
+    </nav>
+
+    <OsMatrix client:visible />
+
+    <ThreatCaptureCallout variant="inline" />
+  </div>
+</Layout>

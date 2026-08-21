@@ -1,87 +1,80 @@
 ---
-import path from "node:path";
-import "../styles/main.css";
-import site from "../../data/site.json";
 import Header from "../components/navigation/header.astro";
 import Footer from "../components/navigation/footer.astro";
-import { SEO } from "astro-seo";
+import AffiliateDisclosure from "../components/utility/AffiliateDisclosure.astro";
+import "../styles/main.css";
 
-export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
-}
-
-export interface Props {
+interface Props {
   title: string;
-  seo?: SEOProps;
+  description?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  hasAffiliateLinks?: boolean;
+  jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
+const {
+  title,
+  description = "Independent technical reviews and evidence-led security benchmarks for hardened smartphones, GrapheneOS, CalyxOS, and de-Googled devices.",
+  canonicalUrl,
+  ogImage = "/og-default.png",
+  hasAffiliateLinks = false,
+  jsonLd,
+} = Astro.props;
 
-let pageTitle = "";
-if (!title) {
-  pageTitle = site.site_title;
-} else if (Astro.url.pathname === "/") {
-  pageTitle = title;
-} else {
-  pageTitle = `${title} | ${site.site_title}`;
-}
-
-const description = seo?.page_description ?? site.description;
-const image = seo?.featured_image ?? site.image;
-const imagePath = path.join(baseUrl, image);
-const imageAlt = seo?.featured_image_alt ?? site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+const siteName = "mostprivatephone.com";
+const pageTitle = title.includes("mostprivatephone.com") ? title : `${title} | ${siteName}`;
+const currentCanonical = canonicalUrl || Astro.url.href;
 ---
 
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="bg-slate-900 text-slate-100">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={currentCanonical} />
 
-    <SEO
-      noindex={seo?.no_index || false}
-      title={pageTitle}
-      description={description}
-      canonical={canonicalURL.toString()}
-      openGraph={{
-        basic: {
-          title: pageTitle,
-          url: baseUrl?.toString(),
-          type: seo?.open_graph_type || "website",
-          image: imagePath,
-        },
-        optional: { description },
-        image: { url: imagePath, alt: imageAlt },
-      }}
-      twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
-        card: "summary_large_image",
-      }}
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={currentCanonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts: Space Grotesk + JetBrains Mono via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
     />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="mostprivatephone.com RSS Feed" href="/rss.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="min-h-screen flex flex-col bg-slate-900 text-slate-100 font-mono antialiased">
     <Header />
-    <main class="flex-1">
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {hasAffiliateLinks && <AffiliateDisclosure hasAffiliateLinks={true} />}
       <slot />
     </main>
+
     <Footer />
-    <script>
-      if (window.inEditorMode) {
-        import("../scripts/register-components.ts").catch((error) => {
-          console.warn("Failed to load CloudCannon component registration:", error);
-        });
-      }
-    </script>
   </body>
 </html>

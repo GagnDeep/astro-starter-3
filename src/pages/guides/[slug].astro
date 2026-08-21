@@ -1,0 +1,76 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThreatCaptureCallout from "../../components/utility/ThreatCaptureCallout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((guide) => ({
+    params: { slug: guide.id.replace('.md', '') },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": guide.data.title,
+  "description": guide.data.summary,
+  "totalTime": `PT${guide.data.time_minutes}M`
+};
+---
+
+<Layout
+  title={`${guide.data.title}`}
+  description={guide.data.summary}
+  jsonLd={jsonLd}
+>
+  <article class="max-w-4xl mx-auto py-6">
+    <nav class="text-xs font-mono text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-sky-400">Home</a>
+      <span>/</span>
+      <a href="/guides" class="hover:text-sky-400">Guides</a>
+      <span>/</span>
+      <span class="text-slate-200">{guide.data.title}</span>
+    </nav>
+
+    <header class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-mono text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 cut-corner-sm">
+          {guide.data.target_os}
+        </span>
+        <span class="text-xs font-mono text-slate-300 border border-slate-700 px-2.5 py-1">
+          Difficulty: {guide.data.difficulty} • {guide.data.time_minutes} mins
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-slate-50 mb-4">
+        {guide.data.title}
+      </h1>
+
+      <p class="text-slate-300 font-mono text-sm leading-relaxed mb-6">
+        {guide.data.summary}
+      </p>
+
+      {guide.data.prerequisites && guide.data.prerequisites.length > 0 && (
+        <div class="bg-slate-800/80 border border-slate-700 p-4 cut-corner-sm font-mono text-xs text-slate-300">
+          <strong class="text-amber-400 block mb-1">Prerequisites Checklist:</strong>
+          <ul class="list-disc list-inside space-y-1">
+            {guide.data.prerequisites.map((req) => (
+              <li>{req}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-slate max-w-none">
+      <Content />
+    </div>
+
+    <ThreatCaptureCallout variant="inline" />
+  </article>
+</Layout>

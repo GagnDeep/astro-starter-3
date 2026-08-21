@@ -1,5 +1,66 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About mostprivatephone.com & Technical Methodology",
+  "description": "Editorial philosophy, testing methodology, primary source verification, and independence statement."
+};
 ---
 
-<AboutPage />
+<Layout
+  title="About mostprivatephone.com & Technical Editorial Philosophy"
+  description="Independent, evidence-led benchmark for hardened smartphones. Learn about our primary source verification methodology, testing lab, and strict affiliate ethics."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Editorial Philosophy</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        About mostprivatephone.com
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Technical, skeptical, evidence-led mobile security intelligence. Built for individuals who recognize marketing hype instantly.
+      </p>
+    </div>
+
+    <div class="space-y-8 font-mono text-sm text-slate-300 leading-relaxed">
+
+      <section class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-xl font-display font-bold text-slate-50 mb-3 text-sky-400">Why This Site Exists</h2>
+        <p class="mb-3">
+          The mobile security market is saturated with misleading claims. Legacy affiliate websites promote $2,000 "crypto privacy phones" running outdated, unpatched Android forks with unlocked bootloaders. Generic consumer tech blogs rate smartphones based on camera zoom and display refresh rates while ignoring hardware attestation, baseband IOMMU barriers, and memory tagging extensions (MTE).
+        </p>
+        <p>
+          <strong>mostprivatephone.com</strong> was established to provide an uncompromising, primary-source-backed benchmark for hardened mobile security.
+        </p>
+      </section>
+
+      <section class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-xl font-display font-bold text-slate-50 mb-3 text-sky-400">Our 5 Editorial Guarantees</h2>
+        <ol class="list-decimal list-inside space-y-2">
+          <li><strong>Zero Marketing Fluff</strong>: We evaluate devices based on AOSP source code, hardware keystores, and verified boot capabilities.</li>
+          <li><strong>Honest Downsides First</strong>: Every review explicitly details what the device is bad at and who should NOT buy it.</li>
+          <li><strong>Primary Source Sourced with Dates</strong>: Every security claim cites official vendor documentation (GrapheneOS docs, AOSP bulletins, Pixel bulletins) with exact verification dates.</li>
+          <li><strong>Uncertainty Marking</strong>: Unconfirmed claims or unverified vendor statements are marked <code>[NEEDS CONFIRMATION]</code>.</li>
+          <li><strong>Zero Tracking Cookies</strong>: We do not run Google Analytics, Meta pixels, or third-party behavioral tracking.</li>
+        </ol>
+      </section>
+
+      <section class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-xl font-display font-bold text-slate-50 mb-3 text-sky-400">Affiliate Disclosure & Financial Independence</h2>
+        <p class="mb-3">
+          This site is reader-supported. When you purchase hardware through links on our site, we may earn an affiliate commission at no additional cost to you.
+        </p>
+        <p>
+          Our technical verdicts are completely independent. We frequently advise against buying expensive devices (or recommend buying cheaper refurbished Pixel hardware) regardless of affiliate payouts.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</Layout>

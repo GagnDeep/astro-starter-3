@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Legal & Affiliate Disclosures",
+  "description": "FTC, EU UCPD, and UK ASA regulatory affiliate disclosures for mostprivatephone.com."
+};
+---
+
+<Layout
+  title="Legal & FTC / EU Affiliate Disclosures"
+  description="Regulatory affiliate disclosure policy for mostprivatephone.com. Fully compliant with US FTC 16 CFR § 255.5, EU UCPD, and UK ASA regulations."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto py-8">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Regulatory Compliance</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Legal & Affiliate Disclosures
+      </h1>
+      <p class="text-slate-300 font-mono text-sm leading-relaxed">
+        Full compliance with international consumer protection standards and affiliate disclosure mandates.
+      </p>
+    </div>
+
+    <div class="space-y-6 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed">
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-amber-400 mb-2">1. US Federal Trade Commission (FTC 16 CFR § 255.5)</h2>
+        <p class="mb-2">
+          In compliance with the FTC guidelines concerning the use of endorsements and testimonials in advertising:
+        </p>
+        <p>
+          mostprivatephone.com maintains affiliate relationships with retailers (including Amazon Associates, Nitrokey Shop, and Fairphone). When visitors click purchase links on our pages and complete a transaction, we may earn a small referral commission. This occurs at no extra cost to the buyer.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-amber-400 mb-2">2. EU Unfair Commercial Practices Directive (Directive 2005/29/EC)</h2>
+        <p>
+          European Union consumers are informed that commercial links on this platform are clearly labeled prior to interaction. Technical verdicts and device scoring are strictly based on objective AOSP and hardware security benchmarks, independent of commercial partnerships.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-amber-400 mb-2">3. UK ASA CAP Code (Rule 3.30)</h2>
+        <p>
+          United Kingdom visitors are advised that all monetized links function as affiliate marketing material.
+        </p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 p-6 cut-corner">
+        <h2 class="text-lg font-display font-bold text-sky-400 mb-2">4. Editorial Independence Guarantee</h2>
+        <p>
+          We do not accept paid product placement, sponsored reviews, or pre-written editorial text from hardware manufacturers. Devices that fail basic security requirements (e.g. missing verified boot or lack of security patches) receive negative ratings regardless of potential affiliate revenue.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</Layout>

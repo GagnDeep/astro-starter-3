@@ -1,0 +1,73 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const guides = await getCollection("guides");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Smartphone Hardening & Setup Guides",
+  "itemListElement": guides.map((g, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": g.data.title,
+    "url": `https://mostprivatephone.com/guides/${g.id.replace('.md', '')}`
+  }))
+};
+---
+
+<Layout
+  title="Smartphone Hardening & Setup Guides (12 Step-by-Step Tutorials)"
+  description="Step-by-step technical installation and hardening guides for GrapheneOS, CalyxOS, Sandboxed Play Services, Secondary User Profiles, and Seedvault backups."
+  jsonLd={jsonLd}
+>
+  <div class="py-6">
+    <div class="border-b border-slate-800 pb-6 mb-8">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Step-by-Step Tutorials</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-50 mb-3">
+        Smartphone Hardening & Setup Guides (12 Guides)
+      </h1>
+      <p class="text-slate-300 font-mono text-sm max-w-3xl leading-relaxed">
+        Step-by-step instructions for flashing custom firmware, configuring unprivileged sandboxing, isolating network permissions, and enforcing device duress wipes.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {guides.map((guide) => (
+        <div class="bg-slate-800/80 border border-slate-700 p-5 cut-corner flex flex-col justify-between hover:border-sky-500/60 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 border border-sky-500/30">
+                Target: {guide.data.target_os}
+              </span>
+              <span class="text-[10px] font-mono text-slate-300 border border-slate-600 px-2 py-0.5">
+                ⏱ {guide.data.time_minutes} mins • {guide.data.difficulty}
+              </span>
+            </div>
+
+            <h2 class="text-lg font-display font-bold text-slate-100 mb-2">
+              <a href={`/guides/${guide.id.replace('.md', '')}`} class="hover:text-sky-400 transition-colors">
+                {guide.data.title}
+              </a>
+            </h2>
+
+            <p class="text-xs font-mono text-slate-300 line-clamp-3 mb-4 leading-relaxed">
+              {guide.data.summary}
+            </p>
+          </div>
+
+          <a
+            href={`/guides/${guide.id.replace('.md', '')}`}
+            class="text-xs font-mono text-sky-400 font-semibold hover:underline pt-3 border-t border-slate-700/60"
+          >
+            Start Setup Guide →
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

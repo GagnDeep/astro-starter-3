@@ -1,0 +1,306 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { InteractiveReadinessPlanner } from "../components/homepage/InteractiveReadinessPlanner.tsx";
+import { LeadCaptureMatchForm } from "../components/lead-capture/LeadCaptureMatchForm.tsx";
+import { TAX_YEAR_DATA, SITE_GOVERNANCE } from "../data/financialRules";
+
+const coreGuides = [
+  {
+    title: "2025 401(k), 403(b) & SECURE 2.0 Contribution & Catch-Up Limits",
+    slug: "/guides/401k-contribution-limits-2025",
+    category: "Contribution & Tax Limits",
+    summary: "Detailed breakdown of the $23,500 standard limit, $7,500 catch-up, and the new SECURE 2.0 special $11,250 catch-up for ages 60–63 under IRS Notice 2024-80."
+  },
+  {
+    title: "Backdoor & Mega-Backdoor Roth IRA Master Rules & Pro-Rata Pitfalls",
+    slug: "/guides/backdoor-roth-ira-guide",
+    category: "Roth Conversion Strategies",
+    summary: "Step-by-step mechanical guide to high-income Roth conversions, Form 8606 reporting, aggregate IRA pro-rata tax traps, and employer plan mega-backdoor setups."
+  },
+  {
+    title: "Social Security Spousal, Survivor & Restricted Application Rules",
+    slug: "/guides/social-security-spousal-survivor-benefits",
+    category: "Social Security Optimization",
+    summary: "How spousal benefits interact with individual earnings records, the 50% max cap, survivor benefit step-ups, and 2025 COLA adjustments."
+  },
+  {
+    title: "Medicare IRMAA Brackets 2025: Income Thresholds & Surcharge Avoidance",
+    slug: "/guides/medicare-irmaa-brackets-tax-strategies",
+    category: "Medicare & Healthcare Tax",
+    summary: "Complete 2025 Medicare Part B and Part D surcharge tables based on 2023 MAGI tiering, line-item tax planning, and Form SSA-44 appeals."
+  },
+  {
+    title: "SECURE 2.0 RMD Age Timelines (73 to 75), Penalties & QCD Rules",
+    slug: "/guides/secure-2-rmd-rules-age-73-75",
+    category: "Required Minimum Distributions",
+    summary: "Understanding your exact RMD start age based on birth cohort, reduced 15% missed RMD penalties, and utilizing Qualified Charitable Distributions (QCDs) up to $108,000."
+  },
+  {
+    title: "HSA Triple-Tax Advantage: The Stealth IRA in Retirement",
+    slug: "/guides/hsa-triple-tax-advantage-retirement",
+    category: "Healthcare & Savings",
+    summary: "Utilizing Health Savings Accounts ($4,300 single / $8,550 family limit in 2025) as a tax-free medical expense fund and post-65 penalty-free IRA supplement."
+  },
+  {
+    title: "Sequence of Returns Risk: Dynamic Withdrawal Guardrails",
+    slug: "/guides/sequence-of-returns-risk-guardrails",
+    category: "Decumulation Strategy",
+    summary: "Protecting portfolio longevity during early-retirement bear markets using Guyton-Klinger dynamic guardrails and cash/bond buffer allocation buckets."
+  },
+  {
+    title: "Pension Lump Sum vs. Monthly Lifetime Annuity Decision Framework",
+    slug: "/guides/pension-lump-sum-vs-annuity",
+    category: "Pensions & Fixed Income",
+    summary: "Evaluating single-life vs joint survivor annuities against IRA lump-sum rollovers, corporate discount rates, inflation erosion, and PBGC guarantee caps."
+  }
+];
+
+const homeFaqs = [
+  {
+    question: "What makes the Institute of Retirement different from traditional financial portals?",
+    answer: "We are an independent educational publisher and fiduciary match portal. We do not sell financial products, receive commissions for mutual fund placements, or deploy aggressive sales calls. All content is strictly dated, cited against official tax publications, and built around plain-spoken mathematical realities."
+  },
+  {
+    question: "How does the Fiduciary Advisor Matching network operate?",
+    answer: "Our network connects consumers with independent SEC-registered Investment Advisers (RIAs) or state-registered fiduciaries. Matched advisors are legally bound to act as fiduciaries in your best interest. You receive full Form ADV Part 2A disclosure documents prior to any consultation."
+  },
+  {
+    question: "Are the figures and tax thresholds on this site updated for Tax Year 2025?",
+    answer: "Yes. Every contribution limit, tax threshold, Social Security COLA percentage (2.5%), and Medicare IRMAA bracket on our site is verified against official 2024 and 2025 government releases including IRS Notice 2024-80 and SSA Fact Sheets."
+  }
+];
+---
+
+<Layout
+  title="Institute of Retirement | Independent Tax-Aware Retirement Hub"
+  description="Publication-grade retirement planning content hub, precision calculators, and vetted fee-only fiduciary advisor matching network."
+  faqItems={homeFaqs}
+>
+
+  <!-- Hero / Centerpiece Section -->
+  <section class="bg-slate-900 text-white pt-12 pb-16 border-b-4 border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Headline & Subtitle -->
+      <div class="max-w-3xl mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Independent Educational Publisher & Fiduciary Network</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-4">
+          Calm, Credible, Plain-Spoken Retirement Science.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
+          Navigating decumulation, Social Security claiming strategies, Medicare IRMAA surcharges, and tax-bracket optimization without product sales pitches or fear-based hype.
+        </p>
+      </div>
+
+      <!-- Centerpiece Interactive Planner Widget -->
+      <InteractiveReadinessPlanner client:idle />
+
+      <!-- Official Data Bar -->
+      <div class="mt-8 pt-6 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-sans text-slate-300">
+        <div class="p-3 bg-slate-950/60 rounded border border-slate-800">
+          <span class="text-slate-400 block mb-0.5">2025 401(k) Limit</span>
+          <span class="font-mono text-base font-bold text-emerald-400">${TAX_YEAR_DATA.contribution401k.standardLimit.toLocaleString()}</span>
+          <span class="text-[10px] text-slate-400 block mt-0.5">IRS Notice 2024-80</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded border border-slate-800">
+          <span class="text-slate-400 block mb-0.5">2025 IRA Limit</span>
+          <span class="font-mono text-base font-bold text-emerald-400">${TAX_YEAR_DATA.ira.standardLimit.toLocaleString()}</span>
+          <span class="text-[10px] text-slate-400 block mt-0.5">+$1,000 Catch-up (50+)</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded border border-slate-800">
+          <span class="text-slate-400 block mb-0.5">2025 SSA COLA</span>
+          <span class="font-mono text-base font-bold text-emerald-400">+{TAX_YEAR_DATA.socialSecurity.colaPercentage}%</span>
+          <span class="text-[10px] text-slate-400 block mt-0.5">SSA 2025 Release</span>
+        </div>
+        <div class="p-3 bg-slate-950/60 rounded border border-slate-800">
+          <span class="text-slate-400 block mb-0.5">SECURE 2.0 RMD Age</span>
+          <span class="font-mono text-base font-bold text-emerald-400">73 / 75</span>
+          <span class="text-[10px] text-slate-400 block mt-0.5">Based on Birth Year</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Financial Calculators Section -->
+  <section class="py-16 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-widest font-bold text-emerald-800">Precision Analytical Engines</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Built-in Financial Calculators
+        </h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Every tool features cited tax constants, transparent assumptions, edge-case warnings, plain-English result breakdowns, and accessible no-JS table fallbacks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Calculator 1 -->
+        <div class="bg-white rounded-lg border border-slate-200 p-6 flex flex-col justify-between shadow-2xs hover:border-slate-300 transition-all">
+          <div>
+            <div class="w-10 h-10 rounded bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold text-lg mb-4">
+              1
+            </div>
+            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">
+              Safe Withdrawal Rate & Guardrails Engine
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Compare the classic 4% rule against dynamic Guyton-Klinger guardrails, accounting for sequence-of-returns risk, inflation, and portfolio management fees.
+            </p>
+          </div>
+          <a
+            href="/calculators/retirement-income-withdrawal"
+            className="block text-center py-2 px-4 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-xs uppercase tracking-wide transition-colors"
+          >
+            Launch Withdrawal Model →
+          </a>
+        </div>
+
+        <!-- Calculator 2 -->
+        <div class="bg-white rounded-lg border border-slate-200 p-6 flex flex-col justify-between shadow-2xs hover:border-slate-300 transition-all">
+          <div>
+            <div class="w-10 h-10 rounded bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold text-lg mb-4">
+              2
+            </div>
+            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">
+              Roth Conversion Tax Bracket & IRMAA Analyzer
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Calculate optimal annual Roth conversion amounts to fill low marginal tax brackets while preventing accidental Medicare Part B & D surcharge cliffs.
+            </p>
+          </div>
+          <a
+            href="/calculators/roth-conversion-tax-analyzer"
+            className="block text-center py-2 px-4 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-xs uppercase tracking-wide transition-colors"
+          >
+            Launch Roth Analyzer →
+          </a>
+        </div>
+
+        <!-- Calculator 3 -->
+        <div class="bg-white rounded-lg border border-slate-200 p-6 flex flex-col justify-between shadow-2xs hover:border-slate-300 transition-all">
+          <div>
+            <div class="w-10 h-10 rounded bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold text-lg mb-4">
+              3
+            </div>
+            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">
+              Social Security Claiming Age Optimizer
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Compare cumulative lifetime benefits claiming at 62, Full Retirement Age (67), or 70 with 8% delayed credits, 2.5% COLA, and spousal protection rules.
+            </p>
+          </div>
+          <a
+            href="/calculators/social-security-claiming-strategy"
+            className="block text-center py-2 px-4 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-xs uppercase tracking-wide transition-colors"
+          >
+            Launch Social Security Model →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Essential Guides Directory Section -->
+  <section id="guides" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b-2 double-line-bottom">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-emerald-800">Publication Library</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Essential Tax-Aware Planning Guides
+        </h2>
+      </div>
+      <p class="text-xs text-slate-500 max-w-md mt-2 md:mt-0 font-sans">
+        Every guide is structured with direct answers, official 2024–2025 citations, worked examples, common mistakes, and zero filler text.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {coreGuides.map((guide) => (
+        <a
+          href={guide.slug}
+          class="group bg-white p-6 rounded-lg border border-slate-200 hover:border-emerald-700 shadow-2xs transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wider block mb-2">
+              {guide.category}
+            </span>
+            <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition-colors mb-2 leading-snug">
+              {guide.title}
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed font-sans mb-4">
+              {guide.summary}
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-800 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            Read Comprehensive Guide →
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 p-6 bg-slate-100 rounded-lg border border-slate-200 text-center">
+      <h3 class="font-serif text-lg font-bold text-slate-900 mb-1">Looking for more specific decumulation topics?</h3>
+      <p class="text-xs text-slate-600 mb-4">
+        Explore our complete series covering Rule 72(t) SEPP, Net Unrealized Appreciation (NUA), State Relocation Tax Situs, and Inherited IRA 10-Year Rules.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 text-xs font-medium">
+        <a href="/guides/tax-efficient-drawdown-order" class="px-3 py-1.5 bg-white border border-slate-300 rounded text-slate-800 hover:border-emerald-700">Tax-Efficient Drawdown Order</a>
+        <a href="/guides/net-unrealized-appreciation-nua" class="px-3 py-1.5 bg-white border border-slate-300 rounded text-slate-800 hover:border-emerald-700">NUA Strategy</a>
+        <a href="/guides/72t-sepp-early-retirement-withdrawals" class="px-3 py-1.5 bg-white border border-slate-300 rounded text-slate-800 hover:border-emerald-700">72(t) SEPP Withdrawals</a>
+        <a href="/guides/inherited-ira-10-year-rule" class="px-3 py-1.5 bg-white border border-slate-300 rounded text-slate-800 hover:border-emerald-700">Inherited IRA Rules</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Capture Banner Section -->
+  <section class="py-12 bg-slate-900 border-y-4 border-emerald-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <LeadCaptureMatchForm
+        client:visible
+        variant="banner"
+        title="Get Matched With a Vetted Fee-Only Fiduciary Advisor"
+        subtitle="Match based on your ZIP code, net worth bracket, and primary planning objectives. Receive transparent Form ADV Part 2A files without high-pressure sales calls."
+      />
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions & FAQ Schema Section -->
+  <section class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs uppercase tracking-widest font-bold text-emerald-800">Transparency & Methodology</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="space-y-4">
+      {homeFaqs.map((faq) => (
+        <details class="group bg-white rounded-lg border border-slate-200 p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+          <summary class="flex items-center justify-between font-serif font-bold text-base text-slate-900 cursor-pointer list-none focus:outline-none">
+            <span>{faq.question}</span>
+            <span class="ml-4 transition group-open:-rotate-180 text-emerald-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+</Layout>

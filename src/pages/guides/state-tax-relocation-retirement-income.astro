@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What is the 183-day rule for state residency?",
+    "answer": "Most states apply a physical presence test where spending 183 days or more in the state creates statutory tax residency."
+  },
+  {
+    "question": "Can my former state tax my 401(k) or IRA distributions after I move?",
+    "answer": "Under federal law (4 U.S.C. Section 114), states are prohibited from taxing qualified retirement plan distributions of former residents."
+  }
+];
+const mistakes = [
+  {
+    "title": "Maintaining Primary Homestead Exemption in Former State",
+    "pitfall": "Failing to move primary domicile documentation, resulting in residency audit tax assessments by former state.",
+    "solution": "Relinquish primary homestead exemptions, exchange driver's license, and register to vote in new state."
+  },
+  {
+    "title": "Assuming State Tax-Free Applies to Local Property and Sales Tax",
+    "pitfall": "Overlooking high local property and sales taxes in zero-income-tax states.",
+    "solution": "Model total tax burden including property, sales, and municipal assessments."
+  }
+];
+---
+
+<Layout
+  title="Tax-Friendly State Relocation & Tax Situs Principles | Institute of Retirement"
+  description="State tax relocation involves establishing bona fide legal domicile in zero-income-tax states (such as Florida, Texas, Nevada, or Tennessee) while terminating tax residency in high-tax jurisdictions."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Tax-Friendly State Relocation & Tax Situs Principles"
+    questionAnswered="State tax relocation involves establishing bona fide legal domicile in zero-income-tax states (such as Florida, Texas, Nevada, or Tennessee) while terminating tax residency in high-tax jurisdictions."
+    category="State Tax"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>State Income Tax Rates & Federal Protections</h2>
+      <p>Federal law protects 401(k), IRA, and pension income from source-state taxation once legal domicile is established in a new state.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

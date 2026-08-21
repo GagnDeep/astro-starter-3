@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "Why draw from taxable accounts first?",
+    "answer": "Taxable brokerage assets benefit from favorable long-term capital gains tax rates (0%, 15%, or 20%) and stepped-up basis at death."
+  },
+  {
+    "question": "What is proportional drawdown?",
+    "answer": "Taking withdrawals proportionally across taxable, deferred, and Roth accounts each year to smooth marginal tax brackets across decades."
+  }
+];
+const mistakes = [
+  {
+    "title": "Draining Taxable Cash/Brokerage to $0 First",
+    "pitfall": "Exhausting all taxable assets early leaves zero flexibility to manage future income spikes or IRMAA thresholds.",
+    "solution": "Maintain a blend of taxable reserves alongside tactical IRA withdrawals."
+  },
+  {
+    "title": "Ignoring the 0% Long-Term Capital Gains Tax Bracket",
+    "pitfall": "Failing to harvest capital gains when taxable income falls inside the 0% LTCG threshold ($96,700 MFJ in 2025).",
+    "solution": "Harvest gains systematically up to the 0% cap."
+  }
+];
+---
+
+<Layout
+  title="Tax-Efficient Asset Drawdown Order (Taxable, Deferred, Tax-Free) | Institute of Retirement"
+  description="The standard tax-efficient decumulation sequence draws from Taxable Brokerage accounts first, Tax-Deferred accounts (401k/IRA) second, and Tax-Free accounts (Roth IRA/HSA) last to maximize long-term wealth compounding."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Tax-Efficient Asset Drawdown Order (Taxable, Deferred, Tax-Free)"
+    questionAnswered="The standard tax-efficient decumulation sequence draws from Taxable Brokerage accounts first, Tax-Deferred accounts (401k/IRA) second, and Tax-Free accounts (Roth IRA/HSA) last to maximize long-term wealth compounding."
+    category="Tax Strategy"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>The Three Bucket Decumulation Framework</h2>
+      <p>Managing withdrawals across Taxable, Tax-Deferred, and Tax-Free buckets optimizes lifetime tax exposure and prevents sudden RMD bracket creep.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

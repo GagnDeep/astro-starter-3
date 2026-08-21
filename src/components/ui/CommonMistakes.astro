@@ -1,0 +1,49 @@
+---
+export interface MistakeItem {
+  title: string;
+  pitfall: string;
+  solution: string;
+}
+
+export interface Props {
+  mistakes: MistakeItem[];
+}
+
+const { mistakes } = Astro.props;
+---
+
+<section class="my-10 p-6 bg-amber-50/60 rounded-lg border border-amber-200/80">
+  <div class="flex items-center gap-2 mb-6 pb-2 border-b border-amber-200">
+    <div class="w-8 h-8 rounded-full bg-amber-800 text-amber-100 flex items-center justify-center font-bold text-sm">
+      !
+    </div>
+    <div>
+      <h2 class="font-serif text-xl font-bold text-amber-950">Common Planning Mistakes & Pitfalls</h2>
+      <p class="text-xs text-amber-900 font-sans">Costly misunderstandings documented in practice and how to avoid them.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4">
+    {mistakes.map((item, index) => (
+      <div class="p-4 bg-white rounded border border-amber-200/60 shadow-xs">
+        <h3 class="font-serif text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <span class="text-amber-800 text-xs px-2 py-0.5 rounded bg-amber-100 font-sans border border-amber-300">
+            Mistake #{index + 1}
+          </span>
+          <span>{item.title}</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm mt-3 font-sans">
+          <div class="p-3 bg-red-50/70 rounded border border-red-100 text-red-900">
+            <span class="font-bold text-red-950 block mb-1">❌ The Costly Pitfall:</span>
+            <p>{item.pitfall}</p>
+          </div>
+          <div class="p-3 bg-emerald-50/70 rounded border border-emerald-100 text-emerald-900">
+            <span class="font-bold text-emerald-950 block mb-1">✅ The Fiduciary Corrective Action:</span>
+            <p>{item.solution}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

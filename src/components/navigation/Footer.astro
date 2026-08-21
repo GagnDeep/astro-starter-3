@@ -1,0 +1,117 @@
+---
+import { SITE_GOVERNANCE, TAX_YEAR_DATA } from "../../data/financialRules";
+---
+
+<footer class="bg-slate-900 text-slate-300 border-t-4 border-emerald-900 mt-20 pt-12 pb-16 font-sans">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+
+      <!-- Col 1: Institutional Vision -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded bg-emerald-800 flex items-center justify-center text-emerald-100 font-serif font-bold text-lg border border-emerald-600/50">
+            R
+          </div>
+          <span class="font-serif text-lg font-semibold text-white">Institute of Retirement</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Independent educational content hub generating qualified, privacy-protected connections with fee-only fiduciary financial planners. Calm, credible, plain-spoken guidance.
+        </p>
+        <div class="text-xs text-slate-500 space-y-1">
+          <p><strong class="text-slate-400">Jurisdiction:</strong> {SITE_GOVERNANCE.jurisdiction}</p>
+          <p><strong class="text-slate-400">Network Model:</strong> {SITE_GOVERNANCE.advisorNetworkType}</p>
+        </div>
+      </div>
+
+      <!-- Col 2: Interactive Tools -->
+      <div>
+        <h3 class="font-serif text-sm font-semibold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+          Interactive Calculators
+        </h3>
+        <ul class="space-y-2.5 text-xs">
+          <li>
+            <a href="/calculators/retirement-income-withdrawal" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>Safe Withdrawal Rate Model</span>
+            </a>
+          </li>
+          <li>
+            <a href="/calculators/roth-conversion-tax-analyzer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>Roth Conversion Tax Bracket Analyzer</span>
+            </a>
+          </li>
+          <li>
+            <a href="/calculators/social-security-claiming-strategy" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>Social Security Claiming Age Optimizer</span>
+            </a>
+          </li>
+          <li>
+            <a href="/advisor-matching" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+              <span>Fiduciary Advisor Assessment</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Core Planning Guides -->
+      <div>
+        <h3 class="font-serif text-sm font-semibold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+          Essential Guides
+        </h3>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/guides/401k-contribution-limits-2025" class="hover:text-emerald-400 transition-colors">2025 401(k) & SECURE 2.0 Rules</a></li>
+          <li><a href="/guides/backdoor-roth-ira-guide" class="hover:text-emerald-400 transition-colors">Backdoor & Mega-Backdoor Roth IRA</a></li>
+          <li><a href="/guides/medicare-irmaa-brackets-tax-strategies" class="hover:text-emerald-400 transition-colors">Medicare IRMAA Brackets 2025</a></li>
+          <li><a href="/guides/secure-2-rmd-rules-age-73-75" class="hover:text-emerald-400 transition-colors">SECURE 2.0 RMD Age Timeline</a></li>
+          <li><a href="/guides/sequence-of-returns-risk-guardrails" class="hover:text-emerald-400 transition-colors">Sequence of Returns Guardrails</a></li>
+          <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:text-emerald-400 transition-colors">Fiduciary Vetting Checklist</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Governance & Transparency -->
+      <div>
+        <h3 class="font-serif text-sm font-semibold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
+          Institutional Governance
+        </h3>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="/about" class="hover:text-emerald-400 transition-colors">About Our Editorial Mission</a></li>
+          <li><a href="/methodology" class="hover:text-emerald-400 transition-colors">Calculation Engine Methodology</a></li>
+          <li><a href="/disclosures" class="hover:text-emerald-400 transition-colors">Legal & Compliance Disclosures</a></li>
+          <li><a href="/rss.xml" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+            </svg>
+            <span>RSS Content Feed</span>
+          </a></li>
+          <li><a href="/sitemap-index.xml" class="hover:text-emerald-400 transition-colors">XML Sitemap Index</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Mandatory Educational & Fiduciary Disclosures Section -->
+    <div class="pt-8 text-xs text-slate-400 space-y-4">
+      <div class="p-4 bg-slate-950 rounded border border-slate-800 text-slate-400 leading-relaxed space-y-2">
+        <p>
+          <strong class="text-slate-200">Education-Not-Advice Disclaimer:</strong> {SITE_GOVERNANCE.mandatoryDisclosures.educationalDisclaimer}
+        </p>
+        <p>
+          <strong class="text-slate-200">Fiduciary Network Notice:</strong> {SITE_GOVERNANCE.mandatoryDisclosures.fiduciaryNotice}
+        </p>
+        <p class="text-slate-500">
+          Last regulatory review cycle: {TAX_YEAR_DATA.lastReviewedDate} against official IRS Notice 2024-80, SSA 2025 Fact Sheet, and CMS Medicare 2025 bulletins.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-slate-500 pt-4 border-t border-slate-800/60 text-center sm:text-left gap-2">
+        <p>© {new Date().getFullYear()} Institute of Retirement. All rights reserved.</p>
+        <div class="flex items-center space-x-4">
+          <a href="/disclosures#privacy" class="hover:underline">Privacy Policy</a>
+          <span>•</span>
+          <a href="/disclosures#terms" class="hover:underline">Terms of Use</a>
+          <span>•</span>
+          <a href="/disclosures#security" class="hover:underline">Data Protection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { RothConversionCalc } from "../../components/calculators/RothConversionCalc";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const rothFaqs = [
+  {
+    question: "When is a Roth conversion most advantageous?",
+    answer: "A Roth conversion is most advantageous when your current marginal income tax rate is lower than your anticipated future marginal tax rate in retirement (such as after RMDs or Social Security taxability kick in), or during market pullbacks when converting depressed asset values allows tax-free recovery."
+  },
+  {
+    question: "How does a Roth conversion trigger Medicare IRMAA surcharges?",
+    answer: "Roth conversions increase Modified Adjusted Gross Income (MAGI). Because Medicare Part B and Part D premiums use a 2-year lookback period, a large conversion at age 63 can trigger significant IRMAA premium surcharges at age 65."
+  }
+];
+
+const rothMistakes = [
+  {
+    title: "Paying Conversion Taxes Out of the IRA Account",
+    pitfall: "Withholding taxes directly from the converted IRA amount, incurring early withdrawal penalties (if under 59.5) and reducing compound growth capacity.",
+    solution: "Always pay Roth conversion taxes using outside taxable cash or liquid brokerage reserves."
+  },
+  {
+    title: "Converting Across Multiple Tax Bracket Boundaries",
+    pitfall: "Converting a massive lump sum in a single tax year, pushing income into the 32%+ federal bracket and triggering Medicare IRMAA cliffs.",
+    solution: "Multi-year bracket stuffing: convert precise annual amounts up to the top of your current 12% or 22% bracket."
+  }
+];
+---
+
+<Layout
+  title="Roth Conversion Tax Bracket & IRMAA Analyzer | Institute of Retirement"
+  description="Precision Roth conversion tax analyzer. Calculate upfront taxes, future tax-free growth, and Medicare IRMAA surcharge impact."
+  faqItems={rothFaqs}
+>
+  <ArticleHeader
+    title="Roth Conversion Tax Bracket & IRMAA Surcharge Analyzer"
+    questionAnswered="A Roth conversion shifts pre-tax Traditional IRA assets into a tax-free Roth IRA by paying income tax on the converted amount today. The primary strategy is to convert up to the top of low marginal tax brackets (12% or 22%) before RMDs begin at age 73–75."
+    category="Interactive Calculator"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <RothConversionCalc client:load />
+
+    <CommonMistakes mistakes={rothMistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Tax Strategies</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/backdoor-roth-ira-guide" class="hover:underline text-emerald-800">→ Backdoor & Mega-Backdoor Roth IRA Guide</a></li>
+        <li><a href="/guides/medicare-irmaa-brackets-tax-strategies" class="hover:underline text-emerald-800">→ Medicare IRMAA Surcharge Brackets 2025</a></li>
+        <li><a href="/guides/secure-2-rmd-rules-age-73-75" class="hover:underline text-emerald-800">→ SECURE 2.0 RMD Timelines & QCD Rules</a></li>
+        <li><a href="/calculators/social-security-claiming-strategy" class="hover:underline text-emerald-800">→ Social Security Claiming Age Optimizer</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={rothFaqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

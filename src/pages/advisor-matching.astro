@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ArticleHeader from "../components/ui/ArticleHeader.astro";
+import { LeadCaptureMatchForm } from "../components/lead-capture/LeadCaptureMatchForm";
+import FaqSection from "../components/ui/FaqSection.astro";
+
+const matchFaqs = [
+  {
+    question: "How does the Institute of Retirement screen matched advisors?",
+    answer: "Every advisor in our network must operate as an independent Registered Investment Adviser (RIA) or state-registered fiduciary. They are legally bound under the Investment Advisers Act of 1940 to act in your best interest. We verify SEC Form ADV Part 2A filings and require fee transparency."
+  },
+  {
+    question: "Is there any cost or obligation to request an advisor match?",
+    answer: "No. The assessment and match process is 100% free to consumers. You receive detailed Form ADV Part 2A disclosures and introduction profiles prior to scheduling any consultation."
+  }
+];
+---
+
+<Layout
+  title="Fiduciary Advisor Matching Network | Institute of Retirement"
+  description="Connect with independent, SEC-registered fee-only fiduciary advisors matched to your ZIP code, net worth, and tax planning goals."
+  faqItems={matchFaqs}
+>
+  <ArticleHeader
+    title="SEC-Registered Fiduciary Advisor Matching Network"
+    questionAnswered="Our network pairs consumers with vetted, independent fee-only fiduciary financial planners. Matched advisers operate under legal fiduciary obligations, providing transparent Form ADV disclosures with zero sales commissions or automated robocalls."
+    category="Advisor Network"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <div class="mb-10">
+      <LeadCaptureMatchForm client:load variant="card" />
+    </div>
+
+    <article class="prose-editorial">
+      <h2>Why Work With a Fee-Only Fiduciary?</h2>
+      <p>
+        Not all financial professionals are bound by the same standards. Traditional brokers and commission-based salespeople operate under the less stringent "suitability" or Reg BI standards, permitting them to sell financial products that pay higher sales commissions even if lower-cost alternatives exist.
+      </p>
+      <p>
+        In contrast, fiduciaries registered with the SEC or state securities regulators must adhere to a strict legal standard: they must place your financial interests above their own at all times, eliminate or disclose conflicts of interest, and maintain transparent fee schedules.
+      </p>
+    </article>
+
+    <FaqSection faqs={matchFaqs} />
+  </div>
+</Layout>

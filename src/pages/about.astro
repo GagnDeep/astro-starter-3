@@ -1,5 +1,29 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from "../layouts/Layout.astro";
+import ArticleHeader from "../components/ui/ArticleHeader.astro";
+
 ---
 
-<AboutPage />
+<Layout
+  title="About Our Editorial Mission & Fiduciary Standards | Institute of Retirement"
+  description="Learn about the Institute of Retirement: an independent educational publication committed to plain-spoken, tax-aware retirement planning."
+>
+  <ArticleHeader
+    title="About Our Editorial Mission & Standards"
+    questionAnswered="The Institute of Retirement is an independent educational publisher dedicated to delivering calm, credible, plain-spoken retirement guidance based on verified 2024 and 2025 IRS, SSA, and CMS statutory figures."
+    category="About the Institute"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+      <h2>Our Core Pillars</h2>
+      <ul>
+        <li><strong>Calm, Credible, Plain-Spoken:</strong> No fear-mongering headlines, hype, or emotional sales pitches.</li>
+        <li><strong>Zero Specific Investment Recommendations:</strong> We do not sell mutual funds, proprietary annuity contracts, or individual stock recommendations.</li>
+        <li><strong>Verified Government Data:</strong> Every contribution limit, tax threshold, and pension formula is explicitly cited with dates and tax-year labels directly from official sources (IRS Notice 2024-80, SSA Fact Sheets, CMS Medicare Bulletins).</li>
+        <li><strong>Strict Fiduciary Match Integrity:</strong> We connect consumers with independent fee-only RIAs. We never resell consumer contact data or allow automated sales robocalls.</li>
+      </ul>
+    </article>
+  </div>
+</Layout>

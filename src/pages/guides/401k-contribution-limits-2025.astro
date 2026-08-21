@@ -1,0 +1,121 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+import { TAX_YEAR_DATA } from "../../data/financialRules";
+
+const faqs = [
+  {
+    question: "What is the 2025 401(k) employee deferral limit?",
+    answer: `Under IRS Notice 2024-80, the standard employee elective deferral limit for 401(k), 403(b), and 457(b) plans is $23,500 for Tax Year 2025 (up from $23,000 in 2024).`
+  },
+  {
+    question: "How does the new SECURE 2.0 special catch-up limit work for ages 60–63?",
+    answer: "Beginning in 2025 under SECURE 2.0 Act Section 109, employees aged 60, 61, 62, and 63 qualify for a higher catch-up contribution limit of $11,250 (or 150% of the standard catch-up limit), replacing the standard $7,500 catch-up for those specific ages."
+  }
+];
+
+const mistakes = [
+  {
+    title: "Front-Loading Deferrals and Losing Employer Matching Contributions",
+    pitfall: "Maxing out the $23,500 limit by June without a true-up provision in the workplace plan, causing the employer to stop matching for the second half of the year.",
+    solution: "Spread contributions evenly across all 24 or 26 annual paychecks, or verify that your employer plan features an automated annual True-Up match."
+  },
+  {
+    title: "Confusing Employee Elective Deferrals with Combined Defined Contribution Limits",
+    pitfall: "Believing total workplace contributions cannot exceed $23,500.",
+    solution: "The overall Section 415(c) limit for employee + employer contributions in 2025 is $70,000 (plus applicable age catch-ups)."
+  }
+];
+---
+
+<Layout
+  title="2025 401(k), 403(b) & SECURE 2.0 Catch-Up Rules | Institute of Retirement"
+  description="Verified 2025 401(k) contribution limits ($23,500 deferral, $7,500 catch-up, $11,250 SECURE 2.0 special catch-up for ages 60-63). Cited IRS Notice 2024-80."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="2025 401(k), 403(b) & SECURE 2.0 Contribution & Catch-Up Rules"
+    questionAnswered="For Tax Year 2025, the IRS standard employee elective deferral limit for 401(k), 403(b), and 457(b) plans is $23,500. Standard catch-up for age 50+ is $7,500, while the SECURE 2.0 Act introduces a special $11,250 catch-up for participants aged 60 to 63."
+    category="Contribution Limits"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+
+    <article class="prose-editorial">
+      <h2>Official IRS Contribution Limits for Tax Year 2025</h2>
+      <p>
+        On November 1, 2024, the Internal Revenue Service issued <strong>IRS Notice 2024-80</strong>, announcing cost-of-living adjustments for retirement-related items. The elective deferral threshold for employees participating in 401(k), 403(b), most 457 plans, and the federal Thrift Savings Plan (TSP) increased from $23,000 to <strong>$23,500</strong>.
+      </p>
+
+      <!-- Stat Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8 not-prose">
+        <div class="p-4 bg-white rounded border border-slate-200 shadow-2xs">
+          <span class="text-xs text-slate-500 uppercase block font-semibold">Standard Deferral</span>
+          <span class="font-serif text-2xl font-bold text-slate-900">${TAX_YEAR_DATA.contribution401k.standardLimit.toLocaleString()}</span>
+          <span class="text-[11px] text-emerald-800 block mt-1">IRS Notice 2024-80</span>
+        </div>
+        <div class="p-4 bg-white rounded border border-slate-200 shadow-2xs">
+          <span class="text-xs text-slate-500 uppercase block font-semibold">Standard Catch-Up (50+)</span>
+          <span class="font-serif text-2xl font-bold text-slate-900">${TAX_YEAR_DATA.contribution401k.catchUpStandard.toLocaleString()}</span>
+          <span class="text-[11px] text-emerald-800 block mt-1">Total: $31,000 for age 50-59</span>
+        </div>
+        <div class="p-4 bg-white rounded border border-slate-200 shadow-2xs">
+          <span class="text-xs text-slate-500 uppercase block font-semibold">SECURE 2.0 Catch-Up (60-63)</span>
+          <span class="font-serif text-2xl font-bold text-emerald-800">${TAX_YEAR_DATA.contribution401k.catchUpSpecialSecure2.toLocaleString()}</span>
+          <span class="text-[11px] text-emerald-800 block mt-1">Total: $34,750 for age 60-63</span>
+        </div>
+      </div>
+
+      <h2>The SECURE 2.0 Age 60–63 Special Catch-Up Tier</h2>
+      <p>
+        A key provision of the SECURE 2.0 Act taking effect in 2025 is Section 109. Under this rule, individuals who attain ages 60, 61, 62, or 63 during the tax year receive an elevated catch-up limit equal to the greater of $10,000 or 150% of the standard catch-up amount. For 2025, 150% of $7,500 yields a special catch-up limit of <strong>$11,250</strong>.
+      </p>
+
+      <h2>Total Defined Contribution Limits (Section 415(c))</h2>
+      <p>
+        The overall limitation for defined contribution plans under IRC Section 415(c)(1)(A)—combining employee elective deferrals, voluntary after-tax contributions, and employer matching/profit-sharing contributions—increases to <strong>$70,000</strong> in 2025 (up from $69,000 in 2024). For employees aged 60 to 63 utilizing the maximum special catch-up, the absolute contribution ceiling reaches <strong>$81,250</strong>.
+      </p>
+
+      <!-- Worked Example -->
+      <div class="p-5 bg-slate-100 rounded-lg border border-slate-300 my-8 not-prose">
+        <h3 class="font-serif text-base font-bold text-slate-900 mb-2">Worked Example: Age 61 Executive Maximizing Workplace Savings</h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+          Consider Sarah, age 61, earning $220,000 per year with a 401(k) offering a 5% dollar-for-dollar employer match and mega-backdoor after-tax contributions:
+        </p>
+        <ul class="text-xs font-mono space-y-1.5 text-slate-800 border-t border-slate-200 pt-3">
+          <li class="flex justify-between"><span>Employee Standard Deferral:</span><span>$23,500</span></li>
+          <li class="flex justify-between"><span>SECURE 2.0 Special Catch-Up (Age 61):</span><span>+$11,250</span></li>
+          <li class="flex justify-between"><span>Employer 5% Match:</span><span>+$11,000</span></li>
+          <li class="flex justify-between"><span>Permissible After-Tax (Mega-Backdoor) Cap:</span><span>+$35,500</span></li>
+          <li class="flex justify-between font-bold text-emerald-900 border-t border-slate-300 pt-1">
+            <span>Total 2025 Plan Deposit Potential:</span><span>$81,250</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <!-- Internal Linking Hub -->
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Recommended Next Steps & Internal Links</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/backdoor-roth-ira-guide" class="hover:underline text-emerald-800">→ Backdoor & Mega-Backdoor Roth IRA Master Rules</a></li>
+        <li><a href="/guides/hsa-triple-tax-advantage-retirement" class="hover:underline text-emerald-800">→ HSA Triple-Tax Advantage as a Stealth IRA</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket & IRMAA Analyzer</a></li>
+        <li><a href="/guides/tax-efficient-drawdown-order" class="hover:underline text-emerald-800">→ Tax-Efficient Asset Drawdown Order</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+
+  </div>
+</Layout>

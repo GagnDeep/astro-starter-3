@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What is the RMD start age for my birth year?",
+    "answer": "Born before 1951: age 70.5 or 72. Born 1951-1959: age 73. Born 1960 or later: age 75."
+  },
+  {
+    "question": "How much can I donate via Qualified Charitable Distributions (QCDs)?",
+    "answer": "For 2025, individuals aged 70.5 or older can donate up to $108,000 directly from an IRA to a qualified charity tax-free, satisfying RMD requirements."
+  }
+];
+const mistakes = [
+  {
+    "title": "Waiting Until Age 73 to Plan RMD Distributions",
+    "pitfall": "Surprise massive RMDs forced into high tax brackets alongside Social Security.",
+    "solution": "Execute partial Roth conversions between retirement age and age 73 to reduce pre-tax IRA balances."
+  },
+  {
+    "title": "Taking a QCD from a Roth IRA",
+    "pitfall": "Donating tax-free Roth assets instead of pre-tax IRA assets.",
+    "solution": "Always execute QCDs exclusively from Traditional or Rollover IRAs."
+  }
+];
+---
+
+<Layout
+  title="SECURE 2.0 RMD Age Timelines (73 to 75), Penalties & QCD Rules | Institute of Retirement"
+  description="The SECURE 2.0 Act adjusted Required Minimum Distribution (RMD) ages to age 73 for those turning 72 after 2022, and age 75 for those born in 1960 or later. Missed RMD penalties dropped from 50% to 25% (and 15% if corrected timely)."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="SECURE 2.0 RMD Age Timelines (73 to 75), Penalties & QCD Rules"
+    questionAnswered="The SECURE 2.0 Act adjusted Required Minimum Distribution (RMD) ages to age 73 for those turning 72 after 2022, and age 75 for those born in 1960 or later. Missed RMD penalties dropped from 50% to 25% (and 15% if corrected timely)."
+    category="RMD Planning"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>SECURE 2.0 Statutory Timeline Summary</h2>
+      <p>Under SECURE 2.0, RMD mandates start at age 73 or 75 depending on your birth year. The penalty for failing to take a full RMD is reduced to 25% (down from 50%), with a further reduction to 15% if corrected within the 2-year correction window on Form 5329.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

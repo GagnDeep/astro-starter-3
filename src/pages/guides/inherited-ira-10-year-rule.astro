@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "Who qualifies as an Eligible Designated Beneficiary (EDB)?",
+    "answer": "Surviving spouses, minor children of the deceased (until age 21), disabled or chronically ill individuals, and beneficiaries not more than 10 years younger than the deceased."
+  },
+  {
+    "question": "Do Roth Inherited IRAs require annual withdrawals during the 10 years?",
+    "answer": "No. Inherited Roth IRAs must be fully emptied by December 31 of the 10th year following death, but require zero annual withdrawals during years 1 through 9."
+  }
+];
+const mistakes = [
+  {
+    "title": "Taking Zero Withdrawals Until Year 10 on Pre-Tax Inherited IRAs",
+    "pitfall": "Liquidating a $1M pre-tax IRA all in Year 10, pushing the beneficiary into the 37% top federal tax bracket.",
+    "solution": "Smooth pre-tax distributions evenly across the 10-year period to optimize annual tax brackets."
+  },
+  {
+    "title": "Surviving Spouse Rolling Inherited IRA into Own Account Incorrectly",
+    "pitfall": "Spouse under 59.5 rolling into own IRA and incurring 10% penalty on emergency withdrawals.",
+    "solution": "Maintain as an Inherited IRA until age 59.5 to allow penalty-free access."
+  }
+];
+---
+
+<Layout
+  title="Inherited IRA 10-Year Rule & Beneficiary Distribution Rules | Institute of Retirement"
+  description="Under the SECURE Act, non-spouse beneficiaries inheriting an IRA after December 31, 2019 must withdraw the entire balance within 10 years. Final IRS regulations dictate annual RMDs during years 1–9 if the original owner died on or after their RMD required beginning date."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Inherited IRA 10-Year Rule & Beneficiary Distribution Rules"
+    questionAnswered="Under the SECURE Act, non-spouse beneficiaries inheriting an IRA after December 31, 2019 must withdraw the entire balance within 10 years. Final IRS regulations dictate annual RMDs during years 1–9 if the original owner died on or after their RMD required beginning date."
+    category="Estate Planning"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Final IRS Regulations on the 10-Year Rule</h2>
+      <p>The IRS issued final regulations in 2024 confirming that if the deceased owner had already reached RMD age, non-spouse beneficiaries must take annual RMDs in years 1–9 in addition to fully clearing the account by year 10.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

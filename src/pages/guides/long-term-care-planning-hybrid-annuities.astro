@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "How does Section 1035 exchange benefit LTC planning?",
+    "answer": "Section 1035 allows exchanging non-qualified annuity growth into a qualified hybrid LTC annuity, converting taxable annuity gains into tax-free LTC payouts."
+  },
+  {
+    "question": "What is the average cost of long-term care in 2025?",
+    "answer": "In 2025, private room nursing home care averages over $108,000/year nationally, while home health aide care averages $65,000/year."
+  }
+];
+const mistakes = [
+  {
+    "title": "Relying on Medicare to Cover Extended Long-Term Care",
+    "pitfall": "Believing Medicare pays for custodial long-term care beyond 100 days of skilled nursing.",
+    "solution": "Medicare covers short-term rehab only; private assets, hybrid policies, or Medicaid fund extended custodial care."
+  },
+  {
+    "title": "Waiting Until Health Declines to Purchase Hybrid Coverage",
+    "pitfall": "Incurring medical underwriting declination at age 72.",
+    "solution": "Structure hybrid coverage between ages 50 and 65 while health status is strong."
+  }
+];
+---
+
+<Layout
+  title="Long-Term Care Cost Protection & Hybrid Annuity/Insurance Rules | Institute of Retirement"
+  description="Hybrid Long-Term Care (LTC) annuities and life insurance policies combine asset growth with tax-free LTC benefit multipliers under Section 1035 tax-free exchange rules."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Long-Term Care Cost Protection & Hybrid Annuity/Insurance Rules"
+    questionAnswered="Hybrid Long-Term Care (LTC) annuities and life insurance policies combine asset growth with tax-free LTC benefit multipliers under Section 1035 tax-free exchange rules."
+    category="Healthcare Risk"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Custodial Care Cost Realities in 2025</h2>
+      <p>Planning for long-term care protects family wealth from catastrophic nursing home expenses.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

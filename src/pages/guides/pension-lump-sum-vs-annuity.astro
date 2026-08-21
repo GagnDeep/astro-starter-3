@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "How do interest rates affect pension lump sum buyout offers?",
+    "answer": "When interest rates rise, corporate pension lump-sum buyout amounts decrease. When interest rates fall, lump-sum values rise."
+  },
+  {
+    "question": "What is PBGC insurance protection?",
+    "answer": "The Pension Benefit Guaranty Corporation insures single-employer private defined benefit pensions up to statutory annual caps if the company becomes insolvent."
+  }
+];
+const mistakes = [
+  {
+    "title": "Selecting Single-Life Annuity Without Spousal Consent Considerations",
+    "pitfall": "Selecting max monthly payout that terminates upon retiree death, leaving the surviving spouse with zero income.",
+    "solution": "Select Joint & 100% Survivor option or verify spousal protection."
+  },
+  {
+    "title": "Ignoring Pension Inflation Erosion",
+    "pitfall": "Assuming a fixed $3,000/month pension maintains purchasing power over 25 years.",
+    "solution": "Factor in 2.5% compounding annual inflation cutting real purchasing power in half over 25 years."
+  }
+];
+---
+
+<Layout
+  title="Pension Lump Sum vs. Monthly Lifetime Annuity Decision Framework | Institute of Retirement"
+  description="Evaluating a pension requires comparing a guaranteed lifetime monthly payout against taking a single lump-sum rollover into an IRA. Factors include corporate discount rates, PBGC protection limits, and inflation risks."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Pension Lump Sum vs. Monthly Lifetime Annuity Decision Framework"
+    questionAnswered="Evaluating a pension requires comparing a guaranteed lifetime monthly payout against taking a single lump-sum rollover into an IRA. Factors include corporate discount rates, PBGC protection limits, and inflation risks."
+    category="Pensions"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>The Discount Rate Impact on Pension Lump Sums</h2>
+      <p>Corporate pensions calculate lump sum offers using IRS segment interest rates. Higher prevailing interest rates lead to smaller lump sum distributions.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

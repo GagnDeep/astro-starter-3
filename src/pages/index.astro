@@ -1,0 +1,98 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const tools = [
+  { title: "Token Counter", description: "Estimate token count for various LLM inputs.", slug: "token-counter" },
+  { title: "Context Calculator", description: "Calculate remaining context window size.", slug: "context-calculator" },
+  { title: "Temperature Demo", description: "Visualize how temperature affects probability distributions.", slug: "temperature-demo" },
+  { title: "Penalty Visualizer", description: "Understand frequency and presence penalties.", slug: "penalty-visualizer" }
+];
+
+const topics = await getCollection("topics");
+const recentPosts = await getCollection("blog").then(posts =>
+  posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()).slice(0, 3)
+);
+---
+
+<Layout title="World AI School - Directory & Tools">
+  <div class="mb-16">
+    <div class="max-w-4xl mx-auto text-center border-b border-[var(--color-border-subtle)] pb-12 mb-12">
+      <h1 class="text-5xl md:text-6xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Master Practical AI.</h1>
+      <p class="text-xl text-[var(--color-secondary)] max-w-2xl mx-auto mb-8">
+        Stop relying on generic chat interfaces. Learn the mechanics, mathematics, and architecture behind modern Large Language Models through interactive tools and rigorous documentation.
+      </p>
+
+      <!-- Required Hero Capture Form -->
+      <div class="max-w-md mx-auto bg-white dark:bg-gray-800 p-6 border border-[var(--color-border-subtle)]">
+        <h3 class="text-lg font-display font-medium mb-4">Get our weekly technical deep dives</h3>
+        <form name="hero-newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="flex gap-2">
+          <input type="hidden" name="form-name" value="hero-newsletter" />
+          <p class="hidden"><label>Don’t fill this out if you're human: <input name="bot-field" /></label></p>
+          <input type="email" name="email" placeholder="Email address" required class="flex-1 border border-[var(--color-border-subtle)] p-2 focus:outline-none focus:border-[var(--color-primary)] bg-transparent" />
+          <button type="submit" class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-12 gap-12 max-w-6xl mx-auto">
+    <!-- Left Column: Tools (Tool-First Directory Format) -->
+    <div class="md:col-span-8 space-y-12">
+      <section>
+        <div class="flex justify-between items-end mb-6 border-b border-[var(--color-border-subtle)] pb-2">
+          <h2 class="text-3xl font-display font-medium text-[var(--color-base-text)]">Interactive Tools</h2>
+          <a href="/tools" class="text-sm font-medium text-[var(--color-primary)] hover:underline">View all &rarr;</a>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-6">
+          {tools.map(tool => (
+            <a href={`/tools/${tool.slug}`} class="block group no-underline border border-[var(--color-border-subtle)] p-6 hover:border-[var(--color-primary)] transition-colors h-full">
+              <h3 class="text-xl font-display font-medium mb-2 group-hover:text-[var(--color-primary)] transition-colors">{tool.title}</h3>
+              <p class="text-sm text-[var(--color-secondary)]">{tool.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div class="flex justify-between items-end mb-6 border-b border-[var(--color-border-subtle)] pb-2">
+          <h2 class="text-3xl font-display font-medium text-[var(--color-base-text)]">Latest Deep Dives</h2>
+          <a href="/blog" class="text-sm font-medium text-[var(--color-primary)] hover:underline">Read blog &rarr;</a>
+        </div>
+        <div class="space-y-6">
+          {recentPosts.map(post => (
+            <article class="border border-[var(--color-border-subtle)] p-6 hover:border-[var(--color-primary)] transition-colors">
+              <time datetime={new Date(post.data.date).toISOString()} class="text-xs text-[var(--color-secondary)] uppercase tracking-wider mb-2 block">
+                {new Date(post.data.date).toLocaleDateString()}
+              </time>
+              <h3 class="text-xl font-display font-medium mb-2">
+                <a href={`/blog/${post.id}`} class="text-[var(--color-base-text)] hover:text-[var(--color-primary)] no-underline">{post.data.title}</a>
+              </h3>
+              <p class="text-sm text-[var(--color-secondary)]">{post.data.seo?.page_description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Taxonomy Directory -->
+    <div class="md:col-span-4">
+      <div class="sticky top-8">
+        <h2 class="text-2xl font-display font-medium mb-6 border-b border-[var(--color-border-subtle)] pb-2 text-[var(--color-base-text)]">Browse by Topic</h2>
+        <ul class="space-y-3">
+          {topics.slice(0, 10).map(topic => (
+            <li>
+              <a href={`/topics/${topic.id}`} class="flex items-center justify-between group no-underline">
+                <span class="text-sm font-medium group-hover:text-[var(--color-primary)] transition-colors">{topic.data.title}</span>
+                <span class="text-[var(--color-border-subtle)] group-hover:text-[var(--color-primary)] transition-colors">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 pt-6 border-t border-[var(--color-border-subtle)]">
+          <a href="/topics" class="btn w-full text-center">Explore All Topics</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

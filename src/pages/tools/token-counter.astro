@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Token Counter Tool">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Token Counter</h1>
+    <p class="mb-8 text-lg">Estimate how many tokens your text will consume. (Uses a simple 1 token ≈ 4 characters rule of thumb for English text, as cited by OpenAI).</p>
+
+    <noscript>
+      <div class="bg-[var(--color-error)] text-[var(--color-base-bg)] p-4 mb-8">
+        <strong>JavaScript Required:</strong> This tool requires JavaScript to calculate tokens in real-time. Please enable JavaScript to use this feature.
+      </div>
+    </noscript>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2">
+        <label for="text-input" class="block font-medium mb-2">Input Text</label>
+        <textarea id="text-input" rows="12" class="w-full border border-[var(--color-border-subtle)] p-4 focus:outline-none focus:border-[var(--color-primary)] bg-transparent font-body" placeholder="Paste your prompt or text here..."></textarea>
+      </div>
+
+      <div class="border border-[var(--color-border-subtle)] p-6 bg-white dark:bg-gray-800">
+        <h3 class="text-xl font-display font-medium mb-4">Results</h3>
+        <div class="mb-6">
+          <p class="text-sm text-[var(--color-secondary)] uppercase tracking-wider mb-1">Estimated Tokens</p>
+          <p id="token-count" class="text-4xl font-display font-medium text-[var(--color-primary)]">0</p>
+        </div>
+        <div>
+          <p class="text-sm text-[var(--color-secondary)] uppercase tracking-wider mb-1">Character Count</p>
+          <p id="char-count" class="text-2xl font-display">0</p>
+        </div>
+        <div class="mt-6 pt-6 border-t border-[var(--color-border-subtle)] text-sm text-[var(--color-secondary)]">
+          <p>Rule of thumb: 1 token is roughly 4 characters in standard English text.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('text-input') as HTMLTextAreaElement;
+    const tokenDisplay = document.getElementById('token-count');
+    const charDisplay = document.getElementById('char-count');
+
+    if (input && tokenDisplay && charDisplay) {
+      input.addEventListener('input', () => {
+        const text = input.value;
+        const charCount = text.length;
+        // Edge case: empty text
+        if (charCount === 0) {
+          tokenDisplay.textContent = '0';
+          charDisplay.textContent = '0';
+          return;
+        }
+
+        // Simple heuristic: 4 chars per token
+        const tokens = Math.ceil(charCount / 4);
+
+        tokenDisplay.textContent = tokens.toLocaleString();
+        charDisplay.textContent = charCount.toLocaleString();
+      });
+    }
+  </script>
+</Layout>

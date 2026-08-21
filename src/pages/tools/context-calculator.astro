@@ -1,0 +1,134 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Context Calculator Tool">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Context Window Calculator</h1>
+    <p class="mb-8 text-lg">Calculate how much of the context window is used by your system prompt, user prompt, and conversation history.</p>
+
+    <noscript>
+      <div class="bg-[var(--color-error)] text-[var(--color-base-bg)] p-4 mb-8">
+        <strong>JavaScript Required:</strong> This interactive calculator requires JavaScript.
+      </div>
+    </noscript>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="space-y-6">
+        <div>
+          <label for="model-select" class="block font-medium mb-2">Select Model</label>
+          <select id="model-select" class="w-full border border-[var(--color-border-subtle)] p-3 bg-transparent">
+            <option value="8192">GPT-4 (8k context)</option>
+            <option value="32768">GPT-4 (32k context)</option>
+            <option value="128000">GPT-4 Turbo (128k context)</option>
+            <option value="4096">Claude 2 (100k context) - 100000</option>
+            <option value="200000">Claude 3 (200k context)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="system-prompt" class="block font-medium mb-2">System Prompt Tokens</label>
+          <input type="number" id="system-prompt" min="0" value="150" class="w-full border border-[var(--color-border-subtle)] p-3 bg-transparent" />
+        </div>
+
+        <div>
+          <label for="history" class="block font-medium mb-2">Conversation History Tokens</label>
+          <input type="number" id="history" min="0" value="1200" class="w-full border border-[var(--color-border-subtle)] p-3 bg-transparent" />
+        </div>
+
+        <div>
+          <label for="user-prompt" class="block font-medium mb-2">New User Prompt Tokens</label>
+          <input type="number" id="user-prompt" min="0" value="300" class="w-full border border-[var(--color-border-subtle)] p-3 bg-transparent" />
+        </div>
+      </div>
+
+      <div class="bg-[var(--color-base-bg)] border border-[var(--color-border-subtle)] p-8">
+        <h3 class="text-xl font-display font-medium mb-6">Available Context</h3>
+
+        <div class="mb-8">
+          <div class="w-full bg-[var(--color-border-subtle)] h-6 rounded-sm overflow-hidden flex">
+            <div id="bar-system" class="h-full bg-[var(--color-secondary)] transition-all" style="width: 0%"></div>
+            <div id="bar-history" class="h-full bg-blue-500 transition-all" style="width: 0%"></div>
+            <div id="bar-user" class="h-full bg-[var(--color-accent)] transition-all" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-xs mt-2 text-[var(--color-secondary)]">
+            <span>0</span>
+            <span id="max-context-label">8,192</span>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-lg">
+          <div class="flex justify-between border-b border-[var(--color-border-subtle)] pb-2">
+            <span>Total Used:</span>
+            <span id="total-used" class="font-bold">0</span>
+          </div>
+          <div class="flex justify-between border-b border-[var(--color-border-subtle)] pb-2">
+            <span>Remaining for Output:</span>
+            <span id="remaining" class="font-bold text-[var(--color-primary)]">0</span>
+          </div>
+        </div>
+        <p id="error-msg" class="text-[var(--color-error)] mt-4 hidden text-sm font-medium">Warning: Context window exceeded!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modelSelect = document.getElementById('model-select') as HTMLSelectElement;
+    const sysInput = document.getElementById('system-prompt') as HTMLInputElement;
+    const histInput = document.getElementById('history') as HTMLInputElement;
+    const userInput = document.getElementById('user-prompt') as HTMLInputElement;
+
+    const maxLabel = document.getElementById('max-context-label');
+    const totalLabel = document.getElementById('total-used');
+    const remainingLabel = document.getElementById('remaining');
+    const errorMsg = document.getElementById('error-msg');
+
+    const barSys = document.getElementById('bar-system');
+    const barHist = document.getElementById('bar-history');
+    const barUser = document.getElementById('bar-user');
+
+    function calculate() {
+      if(!modelSelect || !sysInput) return;
+
+      const maxContext = parseInt(modelSelect.value) || 8192;
+      // Handle edge cases: negative numbers or NaN
+      const sysTokens = Math.max(0, parseInt(sysInput.value) || 0);
+      const histTokens = Math.max(0, parseInt(histInput.value) || 0);
+      const userTokens = Math.max(0, parseInt(userInput.value) || 0);
+
+      const totalUsed = sysTokens + histTokens + userTokens;
+      const remaining = maxContext - totalUsed;
+
+      if(maxLabel) maxLabel.textContent = maxContext.toLocaleString();
+      if(totalLabel) totalLabel.textContent = totalUsed.toLocaleString();
+
+      if(remainingLabel) {
+        remainingLabel.textContent = remaining.toLocaleString();
+        if(remaining < 0) {
+          remainingLabel.style.color = 'var(--color-error)';
+          if(errorMsg) errorMsg.classList.remove('hidden');
+        } else {
+          remainingLabel.style.color = 'var(--color-primary)';
+          if(errorMsg) errorMsg.classList.add('hidden');
+        }
+      }
+
+      if(barSys && barHist && barUser) {
+        const sysPct = Math.min(100, (sysTokens / maxContext) * 100);
+        const histPct = Math.min(100 - sysPct, (histTokens / maxContext) * 100);
+        const userPct = Math.min(100 - sysPct - histPct, (userTokens / maxContext) * 100);
+
+        barSys.style.width = `${sysPct}%`;
+        barHist.style.width = `${histPct}%`;
+        barUser.style.width = `${userPct}%`;
+      }
+    }
+
+    [modelSelect, sysInput, histInput, userInput].forEach(el => {
+      if(el) el.addEventListener('input', calculate);
+    });
+
+    // Initial calculation
+    calculate();
+  </script>
+</Layout>

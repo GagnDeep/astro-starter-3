@@ -1,0 +1,42 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("blog");
+// Sort by date descending
+posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+---
+
+<Layout title="Blog - World AI School">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Blog</h1>
+    <p class="text-lg text-[var(--color-secondary)] mb-12">Insights, tutorials, and deep dives into practical AI applications.</p>
+
+    <div class="space-y-12">
+      {posts.map(post => (
+        <article class="border-b border-[var(--color-border-subtle)] pb-8">
+          <header class="mb-4">
+            <time datetime={new Date(post.data.date).toISOString()} class="text-sm text-[var(--color-secondary)] uppercase tracking-wider mb-2 block">
+              {new Date(post.data.date).toLocaleDateString()}
+            </time>
+            <h2 class="text-3xl font-display font-medium">
+              <a href={`/blog/${post.id}`} class="text-[var(--color-base-text)] hover:text-[var(--color-primary)] transition-colors no-underline">
+                {post.data.title}
+              </a>
+            </h2>
+            {post.data.tags && post.data.tags.length > 0 && (
+              <div class="flex gap-2 mt-3">
+                {post.data.tags.map(tag => (
+                  <span class="text-xs bg-[var(--color-border-subtle)] px-2 py-1 text-[var(--color-secondary)]">{tag}</span>
+                ))}
+              </div>
+            )}
+          </header>
+          <div class="mt-4">
+            <a href={`/blog/${post.id}`} class="text-[var(--color-primary)] font-medium hover:underline">Read Post &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>

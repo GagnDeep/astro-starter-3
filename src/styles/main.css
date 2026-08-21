@@ -1,123 +1,118 @@
 @import "tailwindcss";
 
+@theme {
+  --color-base-bg: var(--base-bg);
+  --color-base-text: var(--base-text);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-border-subtle: var(--border-subtle);
+  --color-error: var(--error);
+
+  --font-display: 'Lora', serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  :root {
+    --base-bg: #fcf9f5;
+    --base-text: #1a1919;
+    --primary: #8c2a2a;
+    --secondary: #4a5d4e;
+    --accent: #d4a373;
+    --border-subtle: #e6e2db;
+    --error: #b91c1c;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --base-bg: #121212;
+      --base-text: #f0f0f0;
+      --primary: #e66565;
+      --secondary: #8da693;
+      --accent: #f2cc96;
+      --border-subtle: #2a2a2a;
+      --error: #f87171;
+    }
   }
 
   html {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
+    background-color: var(--color-base-bg);
+    color: var(--color-base-text);
+    scroll-behavior: smooth;
   }
 
-  main {
-    min-height: 100vh;
+  body {
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
   }
 
-  img {
-    object-fit: cover;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 }
 
 @layer components {
-  .prose h1,
-  .prose h2,
-  .prose h3,
-  .prose h4 {
+  .motif {
+    position: relative;
+    padding-left: 1rem;
+  }
+  .motif::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-primary);
+  }
+  .motif::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: calc(0.4em + 6px);
+    width: 2px;
+    height: calc(100% - 0.4em - 6px);
+    background-color: var(--color-border-subtle);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-base-bg);
+    text-decoration: none;
     font-weight: 500;
-    margin-bottom: 0.5rem;
-    text-wrap: balance;
-    line-height: 1.2;
-    max-width: 72ch;
+    border: 1px solid var(--color-primary);
+    transition: all 0.2s;
   }
-  .prose h1 { font-size: 2rem; }
-  .prose h2 { font-size: 1.75rem; }
-  .prose h3 { font-size: 1.5rem; }
-  .prose h4 { font-size: 1.25rem; }
+  .btn:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+  .btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-base-bg);
+  }
 
-  .prose p,
-  .prose a,
-  .prose ol li,
-  .prose ul li {
-    line-height: 1.75;
-    max-width: 72ch;
-    text-wrap: pretty;
-  }
-  .prose p,
-  .prose ol,
-  .prose ul {
-    margin-bottom: 1.5rem;
-  }
-  .prose li p {
-    margin-bottom: 0.125rem;
-  }
-  .prose li {
-    margin-bottom: 0.25rem;
-    max-width: fit-content;
-  }
-  .prose blockquote {
-    font-style: italic;
-    border-left: 5px solid #000;
-    padding-inline: 1rem;
-    margin-inline: 0;
-    margin-block: 1rem;
-  }
-  .prose ul li {
-    margin-inline: 1rem;
-    padding-block: 0.125rem;
-    list-style: disc;
-  }
-  .prose ol li {
-    list-style-type: decimal;
-    padding-block: 0.125rem;
-    margin-inline: 1rem;
-  }
-  .prose a {
-    color: #034ad8;
-    text-decoration: underline;
-    text-underline-offset: 0.1rem;
-    cursor: pointer;
-  }
-  .prose sup { vertical-align: super; font-size: smaller; }
-  .prose sub { vertical-align: sub; font-size: smaller; }
-  .prose table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1.5rem;
-  }
-  .prose table p { margin-bottom: 0; padding-block: 0.5rem; }
-  .prose th,
-  .prose td {
-    border: 1px solid #e5e5e5;
-    padding: 0.5rem;
-  }
-  .prose thead { background-color: #f5f5f5; }
-  .prose img {
-    max-width: 100%;
-    height: auto;
-    margin: 1rem auto;
-  }
-  .prose hr {
-    border: 0;
-    border-top: 1px solid #d4d4d4;
-    margin: 1.5rem 0;
-  }
-  .prose pre {
-    margin-block: 1.5rem;
-    padding: 1rem;
-  }
-  .prose p > code,
-  .prose li > code {
-    background-color: #f5f5f5;
-    color: inherit;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
-  }
+  /* Prose styles */
+  .prose h1, .prose h2, .prose h3, .prose h4 { margin-top: 2rem; margin-bottom: 1rem; }
+  .prose p { margin-bottom: 1.5rem; max-width: 65ch; }
+  .prose a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+  .prose ul { list-style-type: square; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .prose li { margin-bottom: 0.5rem; }
+  .prose blockquote { border-left: 4px solid var(--color-primary); padding-left: 1rem; font-style: italic; margin-bottom: 1.5rem; color: var(--color-secondary); }
+  .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .prose th, .prose td { border: 1px solid var(--color-border-subtle); padding: 0.75rem; text-align: left; }
+  .prose th { background-color: var(--color-border-subtle); font-family: var(--font-display); }
 }
-
-/* CloudCannon content editor alignment classes */
-.align-left { text-align: left; }
-.align-center { text-align: center; }
-.align-right { text-align: right; }
-.align-justify { text-align: justify; }

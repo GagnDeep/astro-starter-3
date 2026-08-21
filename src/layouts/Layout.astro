@@ -2,33 +2,32 @@
 import path from "node:path";
 import "../styles/main.css";
 import site from "../../data/site.json";
-import Header from "../components/navigation/header.astro";
-import Footer from "../components/navigation/footer.astro";
 import { SEO } from "astro-seo";
 
 export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
+  page_description?: string | null;
+  featured_image?: string | null;
+  featured_image_alt?: string | null;
+  canonical_url?: string | null;
+  no_index?: boolean | null;
+  open_graph_type?: string | null;
+  author_twitter_handle?: string | null;
 }
 
 export interface Props {
   title: string;
   seo?: SEOProps;
+  schemaType?: "WebSite" | "Article" | "FAQPage" | "Course";
 }
 
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
+const { seo, title, schemaType = "WebSite" } = Astro.props;
+const baseUrl = Astro.site?.toString() ?? "https://worldaischool.com";
 
 let pageTitle = "";
 if (!title) {
   pageTitle = site.site_title;
 } else if (Astro.url.pathname === "/") {
-  pageTitle = title;
+  pageTitle = `${title} | ${site.site_title}`;
 } else {
   pageTitle = `${title} | ${site.site_title}`;
 }
@@ -38,6 +37,30 @@ const image = seo?.featured_image ?? site.image;
 const imagePath = path.join(baseUrl, image);
 const imageAlt = seo?.featured_image_alt ?? site.image_alt;
 const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": schemaType,
+  "name": pageTitle,
+  "url": canonicalURL.toString(),
+  "description": description,
+  ...(schemaType === "Article" && {
+    "headline": title,
+    "image": imagePath,
+    "author": {
+      "@type": "Organization",
+      "name": "World AI School"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "World AI School",
+      "logo": {
+        "@type": "ImageObject",
+        "url": path.join(baseUrl, "/favicon.svg")
+      }
+    }
+  })
+};
 ---
 
 <!doctype html>
@@ -46,7 +69,15 @@ const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="World AI School Blog RSS" href="/feed.xml" />
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
 
     <SEO
       noindex={seo?.no_index || false}
@@ -71,11 +102,75 @@ const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
     />
   </head>
   <body class="flex flex-col min-h-screen">
-    <Header />
-    <main class="flex-1">
+    <header class="border-b border-[var(--color-border-subtle)] py-4 px-6 sm:px-8 lg:px-12 flex justify-between items-center">
+      <a href="/" class="text-xl font-display font-medium text-[var(--color-primary)] no-underline">
+        World AI School
+      </a>
+      <nav class="hidden md:flex gap-6 items-center font-body text-sm">
+        <a href="/library" class="hover:text-[var(--color-primary)] transition-colors">Library</a>
+        <a href="/topics" class="hover:text-[var(--color-primary)] transition-colors">Topics</a>
+        <a href="/tools" class="hover:text-[var(--color-primary)] transition-colors">Tools</a>
+        <a href="/glossary" class="hover:text-[var(--color-primary)] transition-colors">Glossary</a>
+        <a href="/blog" class="hover:text-[var(--color-primary)] transition-colors">Blog</a>
+      </nav>
+      <!-- Mobile menu button could go here, omitting for JS-free simplicity unless needed -->
+    </header>
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 md:py-12">
       <slot />
     </main>
-    <Footer />
+    <footer class="border-t border-[var(--color-border-subtle)] mt-12 py-12 px-6 sm:px-8 lg:px-12 text-sm text-[var(--color-secondary)]">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="font-display font-medium text-lg text-[var(--color-base-text)] mb-4">World AI School</h3>
+          <p class="mb-4">Practical AI skills for students worldwide.</p>
+          <!-- Footer Capture Form -->
+          <form name="footer-capture" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="flex flex-col gap-2">
+            <input type="hidden" name="form-name" value="footer-capture" />
+            <p class="hidden"><label>Don’t fill this out if you're human: <input name="bot-field" /></label></p>
+            <input type="hidden" name="utm_source" id="utm_source" value="" />
+            <input type="hidden" name="utm_medium" id="utm_medium" value="" />
+            <input type="hidden" name="utm_campaign" id="utm_campaign" value="" />
+            <input type="email" name="email" placeholder="Join our newsletter" required class="border border-[var(--color-border-subtle)] p-2 focus:outline-none focus:border-[var(--color-primary)] bg-transparent w-full text-sm" />
+            <button type="submit" class="btn text-sm w-full">Subscribe</button>
+          </form>
+           <script>
+             const params = new URLSearchParams(window.location.search);
+             const srcEl = document.getElementById('utm_source') as HTMLInputElement;
+             const medEl = document.getElementById('utm_medium') as HTMLInputElement;
+             const campEl = document.getElementById('utm_campaign') as HTMLInputElement;
+             if(srcEl) srcEl.value = params.get('utm_source') || '';
+             if(medEl) medEl.value = params.get('utm_medium') || '';
+             if(campEl) campEl.value = params.get('utm_campaign') || '';
+           </script>
+        </div>
+        <div>
+          <h4 class="font-medium text-[var(--color-base-text)] mb-3">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="/library" class="hover:text-[var(--color-primary)]">Reference Library</a></li>
+            <li><a href="/tools" class="hover:text-[var(--color-primary)]">Tools</a></li>
+            <li><a href="/glossary" class="hover:text-[var(--color-primary)]">Glossary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium text-[var(--color-base-text)] mb-3">Company</h4>
+          <ul class="space-y-2">
+            <li><a href="/about" class="hover:text-[var(--color-primary)]">About</a></li>
+            <li><a href="/contact" class="hover:text-[var(--color-primary)]">Contact</a></li>
+            <li><a href="/pricing" class="hover:text-[var(--color-primary)]">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium text-[var(--color-base-text)] mb-3">Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="/legal/privacy" class="hover:text-[var(--color-primary)]">Privacy Policy</a></li>
+            <li><a href="/legal/terms" class="hover:text-[var(--color-primary)]">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-[var(--color-border-subtle)] flex justify-between items-center flex-wrap gap-4">
+        <p>&copy; {new Date().getFullYear()} World AI School. All rights reserved.</p>
+      </div>
+    </footer>
     <script>
       if (window.inEditorMode) {
         import("../scripts/register-components.ts").catch((error) => {

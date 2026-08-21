@@ -1,0 +1,99 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Temperature Visualizer Tool">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Temperature Visualizer</h1>
+    <p class="mb-8 text-lg">See how the <code>temperature</code> parameter flattens or sharpens the probability distribution of next tokens.</p>
+
+    <noscript>
+      <div class="bg-[var(--color-error)] text-[var(--color-base-bg)] p-4 mb-8">
+        <strong>JavaScript Required:</strong> This interactive visualization requires JavaScript.
+      </div>
+    </noscript>
+
+    <div class="border border-[var(--color-border-subtle)] p-8">
+      <div class="mb-8">
+        <label for="temp-slider" class="block font-medium mb-4 text-xl">
+          Temperature: <span id="temp-value" class="text-[var(--color-primary)] font-bold">1.0</span>
+        </label>
+        <input type="range" id="temp-slider" min="0.1" max="2.0" step="0.1" value="1.0" class="w-full accent-[var(--color-primary)]" />
+        <div class="flex justify-between text-sm text-[var(--color-secondary)] mt-2">
+          <span>0.1 (Focused / Deterministic)</span>
+          <span>1.0 (Default)</span>
+          <span>2.0 (Random / Creative)</span>
+        </div>
+      </div>
+
+      <h3 class="font-display text-xl mb-4">Probability Distribution (Next Token)</h3>
+      <div id="chart-container" class="h-64 flex items-end gap-2 border-b border-[var(--color-border-subtle)] pb-2 relative">
+        <!-- Bars injected via JS -->
+      </div>
+      <div class="flex justify-between text-xs mt-2 px-4" id="labels-container">
+        <!-- Labels injected via JS -->
+      </div>
+
+      <div class="mt-8 p-4 bg-[var(--color-border-subtle)] text-sm">
+        <p><strong>Note:</strong> This uses a simplified softmax function with temperature scaling: <code>exp(logit / temperature) / sum(exp(logits / temperature))</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('temp-slider') as HTMLInputElement;
+    const valDisplay = document.getElementById('temp-value');
+    const chart = document.getElementById('chart-container');
+    const labels = document.getElementById('labels-container');
+
+    // Base logits (raw scores before softmax)
+    const baseLogits = [2.5, 1.8, 1.2, 0.5, 0.1, -0.5, -1.0];
+    const tokens = ['apple', 'banana', 'orange', 'pear', 'grape', 'kiwi', 'plum'];
+
+    function softmax(logits, temp) {
+      // Prevent division by zero
+      const t = Math.max(0.01, temp);
+      const expLogits = logits.map(l => Math.exp(l / t));
+      const sumExp = expLogits.reduce((a, b) => a + b, 0);
+      return expLogits.map(e => e / sumExp);
+    }
+
+    function renderChart() {
+      if(!slider || !chart || !labels) return;
+
+      const temp = parseFloat(slider.value);
+      if(valDisplay) valDisplay.textContent = temp.toFixed(1);
+
+      const probs = softmax(baseLogits, temp);
+
+      chart.innerHTML = '';
+      labels.innerHTML = '';
+
+      probs.forEach((p, i) => {
+        const height = Math.max(1, p * 100);
+
+        const bar = document.createElement('div');
+        bar.className = 'flex-1 bg-[var(--color-primary)] transition-all duration-300 rounded-t-sm opacity-80 hover:opacity-100 relative group';
+        bar.style.height = `${height}%`;
+
+        // Tooltip
+        const tooltip = document.createElement('div');
+        tooltip.className = 'absolute -top-8 left-1/2 transform -translate-x-1/2 bg-[var(--color-base-text)] text-[var(--color-base-bg)] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10';
+        tooltip.textContent = `${(p * 100).toFixed(1)}%`;
+        bar.appendChild(tooltip);
+
+        chart.appendChild(bar);
+
+        const label = document.createElement('div');
+        label.className = 'flex-1 text-center truncate';
+        label.textContent = tokens[i];
+        labels.appendChild(label);
+      });
+    }
+
+    if(slider) {
+      slider.addEventListener('input', renderChart);
+      renderChart();
+    }
+  </script>
+</Layout>

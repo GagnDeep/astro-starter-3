@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Penalty Visualizer Tool">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Penalty Visualizer</h1>
+    <p class="mb-8 text-lg">Understand the difference between <code>presence_penalty</code> (punishes any appearance) and <code>frequency_penalty</code> (punishes repeated appearances).</p>
+
+    <noscript>
+      <div class="bg-[var(--color-error)] text-[var(--color-base-bg)] p-4 mb-8">
+        <strong>JavaScript Required:</strong> This interactive visualization requires JavaScript.
+      </div>
+    </noscript>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div class="border border-[var(--color-border-subtle)] p-6">
+        <label for="presence" class="block font-medium mb-4">
+          Presence Penalty: <span id="pres-val" class="text-[var(--color-primary)]">0.0</span>
+        </label>
+        <input type="range" id="presence" min="-2.0" max="2.0" step="0.1" value="0.0" class="w-full accent-[var(--color-primary)]" />
+        <p class="text-sm text-[var(--color-secondary)] mt-2">Applies a flat penalty if the token has appeared at least once.</p>
+      </div>
+
+      <div class="border border-[var(--color-border-subtle)] p-6">
+        <label for="frequency" class="block font-medium mb-4">
+          Frequency Penalty: <span id="freq-val" class="text-[var(--color-primary)]">0.0</span>
+        </label>
+        <input type="range" id="frequency" min="-2.0" max="2.0" step="0.1" value="0.0" class="w-full accent-[var(--color-primary)]" />
+        <p class="text-sm text-[var(--color-secondary)] mt-2">Applies a growing penalty for each time the token has appeared.</p>
+      </div>
+    </div>
+
+    <div class="border border-[var(--color-border-subtle)] p-6 bg-white dark:bg-gray-800">
+      <h3 class="font-display text-xl mb-4">Logit Modification for Token 'X'</h3>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr>
+            <th class="p-3 border-b border-[var(--color-border-subtle)]">Times 'X' Appeared</th>
+            <th class="p-3 border-b border-[var(--color-border-subtle)]">Base Logit</th>
+            <th class="p-3 border-b border-[var(--color-border-subtle)]">Presence Deduction</th>
+            <th class="p-3 border-b border-[var(--color-border-subtle)]">Frequency Deduction</th>
+            <th class="p-3 border-b border-[var(--color-border-subtle)] font-bold">Final Logit</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Injected via JS -->
+        </tbody>
+      </table>
+      <div class="mt-4 text-sm text-[var(--color-secondary)]">
+        Formula: <code>Final Logit = Base Logit - (Presence Penalty * [1 if count > 0 else 0]) - (Frequency Penalty * count)</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const presSlider = document.getElementById('presence') as HTMLInputElement;
+    const freqSlider = document.getElementById('frequency') as HTMLInputElement;
+    const presVal = document.getElementById('pres-val');
+    const freqVal = document.getElementById('freq-val');
+    const tbody = document.getElementById('table-body');
+
+    const baseLogit = 5.0; // Arbitrary constant
+
+    function updateTable() {
+      if(!presSlider || !freqSlider || !tbody) return;
+
+      const pres = parseFloat(presSlider.value);
+      const freq = parseFloat(freqSlider.value);
+
+      if(presVal) presVal.textContent = pres.toFixed(1);
+      if(freqVal) freqVal.textContent = freq.toFixed(1);
+
+      tbody.innerHTML = '';
+
+      for(let count = 0; count <= 5; count++) {
+        // Formula per OpenAI docs
+        const presDeduction = count > 0 ? pres : 0;
+        const freqDeduction = freq * count;
+        const finalLogit = baseLogit - presDeduction - freqDeduction;
+
+        const tr = document.createElement('tr');
+        if (count % 2 === 1) tr.className = 'bg-gray-50 dark:bg-gray-900';
+
+        tr.innerHTML = `
+          <td class="p-3 border-b border-[var(--color-border-subtle)]">${count}</td>
+          <td class="p-3 border-b border-[var(--color-border-subtle)]">${baseLogit.toFixed(1)}</td>
+          <td class="p-3 border-b border-[var(--color-border-subtle)] text-[var(--color-error)]">-${presDeduction.toFixed(1)}</td>
+          <td class="p-3 border-b border-[var(--color-border-subtle)] text-[var(--color-error)]">-${freqDeduction.toFixed(1)}</td>
+          <td class="p-3 border-b border-[var(--color-border-subtle)] font-bold ${finalLogit < 0 ? 'text-[var(--color-error)]' : 'text-[var(--color-primary)]'}">${finalLogit.toFixed(1)}</td>
+        `;
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    if(presSlider && freqSlider) {
+      presSlider.addEventListener('input', updateTable);
+      freqSlider.addEventListener('input', updateTable);
+      updateTable();
+    }
+  </script>
+</Layout>

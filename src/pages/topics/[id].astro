@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("topics");
+  return topics.map(topic => ({
+    params: { id: topic.id },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const { Content } = await render(topic);
+
+const allReferences = await getCollection("library");
+const topicReferences = allReferences.filter(ref => ref.data.topic === topic.data.title);
+---
+
+<Layout title={`${topic.data.title} - Topic`} seo={topic.data.seo}>
+  <div class="max-w-4xl mx-auto">
+    <a href="/topics" class="text-sm font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] no-underline">&larr; All Topics</a>
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mt-4 mb-8 motif">{topic.data.title}</h1>
+
+    <div class="prose max-w-none mb-12 border-b border-[var(--color-border-subtle)] pb-8">
+      <Content />
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-display font-medium mb-6">References in {topic.data.title}</h2>
+      {topicReferences.length > 0 ? (
+        <ul class="space-y-4">
+          {topicReferences.map(ref => (
+            <li>
+              <a href={`/library/${ref.id}`} class="text-lg font-medium text-[var(--color-primary)] hover:underline">{ref.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-[var(--color-secondary)]">No specific references for this topic yet. Check back soon!</p>
+      )}
+    </div>
+  </div>
+</Layout>

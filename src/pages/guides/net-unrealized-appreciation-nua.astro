@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What qualifies for NUA treatment?",
+    "answer": "You must distribute the entire 401(k) balance within a single tax year following a qualifying triggering event (separation from service, age 59.5, disability, or death)."
+  },
+  {
+    "question": "What portion is taxed immediately upon distribution?",
+    "answer": "You pay ordinary income tax immediately on the cost basis of the company stock, while the appreciation (NUA) is deferred until sold and taxed as long-term capital gains."
+  }
+];
+const mistakes = [
+  {
+    "title": "Rolling Company Stock directly into a Traditional IRA",
+    "pitfall": "Executing a standard IRA rollover permanently destroys the NUA tax election capability.",
+    "solution": "Transfer company stock in-kind directly to a taxable brokerage account."
+  },
+  {
+    "title": "Using NUA on Stock with Low Appreciation",
+    "pitfall": "Triggering ordinary income tax on cost basis when appreciation is minimal.",
+    "solution": "Apply NUA strictly to highly appreciated stock shares."
+  }
+];
+---
+
+<Layout
+  title="Net Unrealized Appreciation (NUA) Strategy for Company Stock | Institute of Retirement"
+  description="Net Unrealized Appreciation (NUA) allows distributed employer company stock from a 401(k) to be taxed at favorable long-term capital gains rates rather than higher ordinary income tax rates upon sale."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Net Unrealized Appreciation (NUA) Strategy for Company Stock"
+    questionAnswered="Net Unrealized Appreciation (NUA) allows distributed employer company stock from a 401(k) to be taxed at favorable long-term capital gains rates rather than higher ordinary income tax rates upon sale."
+    category="Corporate Benefits"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>NUA Tax Differential Example</h2>
+      <p>Comparing ordinary income rates (up to 37%) against long-term capital gains rates (up to 20% + 3.8% NIIT) reveals massive tax savings on highly appreciated employer stock.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

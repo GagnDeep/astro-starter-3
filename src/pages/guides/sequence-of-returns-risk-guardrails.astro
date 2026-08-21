@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "How do Guyton-Klinger withdrawal guardrails work?",
+    "answer": "If market drops push your current withdrawal rate 20% above your initial target rate, you reduce annual distributions by 10%. If market gains drop your withdrawal rate 20% below target, you increase distributions."
+  },
+  {
+    "question": "What is a cash cushion strategy?",
+    "answer": "Holding 2 to 3 years of net living expenses in high-yield cash or short-term Treasuries prevents liquidating stocks during equity drawdowns."
+  }
+];
+const mistakes = [
+  {
+    "title": "Fixed 4% Withdrawals During a Bear Market",
+    "pitfall": "Liquidating equities down 25% to fund living expenses.",
+    "solution": "Draw spending from cash buffers and skip annual inflation raises during bear market years."
+  },
+  {
+    "title": "Over-allocating to Long-Term Bonds as \"Safe Cash\"",
+    "pitfall": "Loss of principal in bond funds due to rising interest rates.",
+    "solution": "Use short-duration Treasury bills or FDIC insured cash for short-term liquidity."
+  }
+];
+---
+
+<Layout
+  title="Sequence of Returns Risk: Dynamic Withdrawal Guardrails | Institute of Retirement"
+  description="Sequence of Returns Risk is the risk that negative market returns in early retirement severely deplete portfolio principal when forced withdrawals are taken. Dynamic guardrails adjust spending dynamically to preserve capital."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Sequence of Returns Risk: Dynamic Withdrawal Guardrails"
+    questionAnswered="Sequence of Returns Risk is the risk that negative market returns in early retirement severely deplete portfolio principal when forced withdrawals are taken. Dynamic guardrails adjust spending dynamically to preserve capital."
+    category="Portfolio Decumulation"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Understanding Sequence of Returns Risk</h2>
+      <p>Two portfolios averaging the exact same 7% annual return over 30 years can yield vastly different results depending on whether negative return years occur in Year 1-3 vs Year 25-27.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

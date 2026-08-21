@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ArticleHeader from "../components/ui/ArticleHeader.astro";
+import { SITE_GOVERNANCE } from "../data/financialRules";
+
+---
+
+<Layout
+  title="Legal & Compliance Disclosures | Institute of Retirement"
+  description="Legal disclosures, education-not-advice disclaimers, privacy policy, and fiduciary network transparency statements."
+>
+  <ArticleHeader
+    title="Legal & Compliance Disclosures"
+    questionAnswered="The Institute of Retirement is an educational publisher and match platform. We do not render personalized legal, tax, or investment advice. Review our full governance and data protection policies."
+    category="Compliance"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+      <h2 id="education">Education-Not-Advice Disclaimer</h2>
+      <p>{SITE_GOVERNANCE.mandatoryDisclosures.educationalDisclaimer}</p>
+
+      <h2 id="fiduciary">Fiduciary Network & Referral Disclosures</h2>
+      <p>{SITE_GOVERNANCE.mandatoryDisclosures.fiduciaryNotice}</p>
+
+      <h2 id="privacy">Privacy Policy & Data Security</h2>
+      <p>
+        We take data privacy with extreme seriousness. Information submitted through our advisor matching form is encrypted using 256-bit SSL protocols and transmitted exclusively to vetted independent RIAs matched to your criteria. We strictly prohibit the resale of personal contact details, cold calling, or automated sales robocalls.
+      </p>
+
+      <h2 id="terms">Terms of Use</h2>
+      <p>
+        By accessing instituteofretirement.com, you acknowledge that all mathematical output, calculator results, and educational articles represent simplified illustrations based on default or user-entered parameters and do not substitute for a direct consultation with a qualified Certified Financial Planner (CFP®) or Certified Public Accountant (CPA).
+      </p>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "How long must 72(t) SEPP payments continue?",
+    "answer": "Payments must continue for 5 full years or until reaching age 59.5, whichever period is longer."
+  },
+  {
+    "question": "What happens if I modify a 72(t) schedule early?",
+    "answer": "Any unauthorized modification triggers a retroactive 10% penalty plus interest on all prior distributions."
+  }
+];
+const mistakes = [
+  {
+    "title": "Making an Extra Contribution or Withdrawal to the 72(t) IRA",
+    "pitfall": "Adding $1 or taking $1 outside the schedule bust the entire 72(t) plan retroactively.",
+    "solution": "Isolate the 72(t) balance in a dedicated IRA account and touch nothing else."
+  },
+  {
+    "title": "Miscalculating Interest Rate Cap",
+    "pitfall": "Using an interest rate higher than 120% of the Applicable Federal Midterm Rate (AFR) or 5.0%.",
+    "solution": "Verify official IRS AFR tables prior to setting amortization."
+  }
+];
+---
+
+<Layout
+  title="IRS Rule 72(t) SEPP Early Retirement Income Stream Rules | Institute of Retirement"
+  description="IRS Rule 72(t) Substantially Equal Periodic Payments (SEPP) allow penalty-free withdrawals from a Traditional IRA prior to age 59.5 under strict IRS amortization methods."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="IRS Rule 72(t) SEPP Early Retirement Income Stream Rules"
+    questionAnswered="IRS Rule 72(t) Substantially Equal Periodic Payments (SEPP) allow penalty-free withdrawals from a Traditional IRA prior to age 59.5 under strict IRS amortization methods."
+    category="Early Retirement"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Calculating 72(t) Distribution Methods</h2>
+      <p>The IRS permits three calculation methods: Required Minimum Distribution method, Amortization method, or Annuitization method.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

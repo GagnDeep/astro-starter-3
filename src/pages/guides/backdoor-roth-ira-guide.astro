@@ -1,0 +1,76 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What is the aggregate IRA Pro-Rata Rule?",
+    "answer": "IRS Code Section 408(d)(2) dictates that when you convert IRA funds, the IRS views all your Traditional, SEP, and SIMPLE IRAs as a single pool. You cannot convert only non-deductible basis tax-free if you hold pre-tax IRA balances."
+  },
+  {
+    "question": "How can I eliminate the Pro-Rata Rule tax trap?",
+    "answer": "Roll over existing pre-tax IRA balances into an active employer 401(k) or 403(b) plan before December 31st of the conversion year, leaving zero pre-tax traditional IRA balances."
+  }
+];
+const mistakes = [
+  {
+    "title": "Leaving Pre-Tax IRA Balances on December 31",
+    "pitfall": "Executing a conversion expecting zero tax, while holding $100,000 in a Rollover IRA.",
+    "solution": "Execute a reverse rollover of pre-tax IRA balances into an active workplace 401(k) plan."
+  },
+  {
+    "title": "Failing to File Form 8606",
+    "pitfall": "Omitting Form 8606 on your federal tax return.",
+    "solution": "Report non-deductible basis explicitly on Part I of Form 8606 to establish non-taxable basis."
+  }
+];
+---
+
+<Layout
+  title="Backdoor & Mega-Backdoor Roth IRA Master Rules & Pro-Rata Pitfalls | Institute of Retirement"
+  description="A Backdoor Roth IRA allows high earners exceeding direct income limits ($150k Single / $236k MFJ in 2025) to make non-deductible Traditional IRA contributions and convert them to a Roth. The Pro-Rata Rule aggregates all pre-tax IRAs on Form 8606, requiring careful handling."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Backdoor & Mega-Backdoor Roth IRA Master Rules & Pro-Rata Pitfalls"
+    questionAnswered="A Backdoor Roth IRA allows high earners exceeding direct income limits ($150k Single / $236k MFJ in 2025) to make non-deductible Traditional IRA contributions and convert them to a Roth. The Pro-Rata Rule aggregates all pre-tax IRAs on Form 8606, requiring careful handling."
+    category="Roth Strategies"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>2025 Direct Income Caps & The Backdoor Workaround</h2>
+      <p>For Tax Year 2025 under IRS Notice 2024-80, direct Roth IRA contributions begin phasing out at MAGI of $150,000 for single filers and $236,000 for married couples filing jointly. The Backdoor Roth technique circumvents these income caps through a two-step process: contributing up to $7,000 ($8,000 if 50+) as a non-deductible Traditional IRA contribution, then executing a Roth conversion.</p>
+
+      <h2>Form 8606 Mechanics & Pro-Rata Formula</h2>
+      <p>When executing a conversion, the IRS calculates the tax-free percentage based on your total pre-tax IRA balances across all Traditional, SEP, and SIMPLE IRAs as of December 31st of the calendar year:</p>
+      <blockquote class="not-prose my-4 p-4 bg-slate-100 rounded border-l-4 border-emerald-800 text-xs font-mono">
+        Tax-Free Ratio = Total Non-Deductible Basis / Total Balance of All Non-Roth IRAs
+      </blockquote>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

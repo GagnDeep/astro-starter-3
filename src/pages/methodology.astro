@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ArticleHeader from "../components/ui/ArticleHeader.astro";
+import { TAX_YEAR_DATA } from "../data/financialRules";
+
+---
+
+<Layout
+  title="Calculation Engine Methodology & Sourcing Principles | Institute of Retirement"
+  description="Detailed calculation methodology, stated assumptions, and statutory data sources powering Institute of Retirement calculators."
+>
+  <ArticleHeader
+    title="Calculation Engine Methodology & Data Sourcing Principles"
+    questionAnswered="All interactive calculators on the Institute of Retirement platform rely on deterministic statutory formulas, cited IRS/SSA tax constants, and transparent mathematical assumptions disclosed inline."
+    category="Methodology"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+      <h2>Primary Statutory Data Sources (Tax Year 2025)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Regulatory Domain</th>
+            <th>Primary Government Source Document</th>
+            <th>Active 2025 Constants</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>401(k) / 403(b) Limits</td>
+            <td>IRS Notice 2024-80</td>
+            <td>$23,500 Deferral | $7,500 Catch-up | $11,250 Special (60-63)</td>
+          </tr>
+          <tr>
+            <td>IRA Limits</td>
+            <td>IRS Notice 2024-80</td>
+            <td>$7,000 Deferral | $1,000 Catch-up (50+)</td>
+          </tr>
+          <tr>
+            <td>Social Security COLA</td>
+            <td>SSA 2025 COLA Release</td>
+            <td>+2.5% COLA | $176,100 Wage Base Cap</td>
+          </tr>
+          <tr>
+            <td>Medicare IRMAA</td>
+            <td>CMS 2025 Medicare Bulletin</td>
+            <td>$106k Single / $212k MFJ Tier 1 Tiering</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Mathematical Modeling Assumptions</h2>
+      <p>
+        Our engines utilize deterministic mathematical modeling rather than stochastic Monte Carlo simulations to ensure absolute transparency and reproducibility for users. All inflation, return rate, and advisory fee variables are fully adjustable by the user.
+      </p>
+    </article>
+  </div>
+</Layout>

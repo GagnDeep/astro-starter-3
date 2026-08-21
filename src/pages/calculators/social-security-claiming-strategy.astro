@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SocialSecurityCalc } from "../../components/calculators/SocialSecurityCalc";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const ssFaqs = [
+  {
+    question: "What is Full Retirement Age (FRA)?",
+    answer: "For anyone born in 1960 or later, Full Retirement Age (FRA) is statutory age 67. Claiming before age 67 results in a permanent benefit reduction of up to 30%, while claiming after age 67 earns 8% per year in Delayed Retirement Credits up to age 70."
+  },
+  {
+    question: "How does the Social Security Earnings Test work if I work while claiming before FRA?",
+    answer: "In 2025, if you claim before FRA and earn more than $23,400 from employment, $1 in benefits is withheld for every $2 earned above the limit. Once you reach FRA, the earnings limit disappears entirely."
+  }
+];
+
+const ssMistakes = [
+  {
+    title: "Claiming Early at 62 While Continuing High-Earned Income",
+    pitfall: "Claiming early at 62 while earning over $23,400, resulting in heavy earnings test benefit withholdings and permanently reduced base benefits.",
+    solution: "Delay claiming until FRA (67) or stopping work to prevent income offsets."
+  },
+  {
+    title: "Ignoring Survivor Benefit Protection for Lower-Earning Spouse",
+    pitfall: "Higher-earning spouse claiming at 62, permanently capping the maximum survivor benefit available to the surviving spouse.",
+    solution: "Higher earner delays to age 70 to maximize the 124% benefit baseline that transfers to the surviving spouse."
+  }
+];
+---
+
+<Layout
+  title="Social Security Claiming Strategy & Break-Even Calculator | Institute of Retirement"
+  description="Interactive Social Security claiming age optimizer. Compare lifetime cumulative cash flow claiming at 62, 67, or 70 with 2025 COLA figures."
+  faqItems={ssFaqs}
+>
+  <ArticleHeader
+    title="Social Security Claiming Strategy & Break-Even Calculator"
+    questionAnswered="Claiming Social Security at age 62 provides immediate income but reduces monthly benefits by 30% compared to FRA (age 67). Delaying to age 70 increases monthly checks by 24% over FRA. The break-even age for delaying until age 70 is approximately age 80.5."
+    category="Interactive Calculator"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <SocialSecurityCalc client:load />
+
+    <CommonMistakes mistakes={ssMistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Optimization Guides</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/social-security-spousal-survivor-benefits" class="hover:underline text-emerald-800">→ Social Security Spousal & Survivor Rules</a></li>
+        <li><a href="/guides/medicare-irmaa-brackets-tax-strategies" class="hover:underline text-emerald-800">→ Medicare IRMAA Surcharge Brackets 2025</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/guides/pension-lump-sum-vs-annuity" class="hover:underline text-emerald-800">→ Pension Lump Sum vs. Monthly Annuity</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={ssFaqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

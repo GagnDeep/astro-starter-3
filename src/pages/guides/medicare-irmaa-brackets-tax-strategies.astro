@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What is the 2-year lookback rule for IRMAA?",
+    "answer": "Medicare premiums for 2025 are determined using MAGI reported on your 2023 federal income tax return."
+  },
+  {
+    "question": "Can I appeal an IRMAA surcharge if my income drops after retirement?",
+    "answer": "Yes. File Form SSA-44 citing a Life-Changing Event (such as work stoppage, reduction, divorce, or loss of income-producing property) to request calculation based on current estimated income."
+  }
+];
+const mistakes = [
+  {
+    "title": "Triggering an IRMAA Cliff by $1",
+    "pitfall": "Crossing a MAGI threshold by a single dollar subjects the entire annual premium to the next surcharge tier.",
+    "solution": "Monitor MAGI closely near thresholds ($212,000 MFJ / $106,000 Single in 2025) and use QCDs or municipal bond management to stay under."
+  },
+  {
+    "title": "Forgetting Municipal Bond Interest in IRMAA MAGI",
+    "pitfall": "Excluding tax-exempt municipal bond interest from IRMAA calculations.",
+    "solution": "IRMAA MAGI explicitly adds tax-exempt interest back to AGI."
+  }
+];
+---
+
+<Layout
+  title="Medicare IRMAA Brackets 2025: Surcharge Avoidance & Tax Planning | Institute of Retirement"
+  description="Income-Related Monthly Adjustment Amount (IRMAA) is a mandatory surcharge added to Medicare Part B and Part D premiums for higher-income beneficiaries based on Modified Adjusted Gross Income (MAGI) from two years prior."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Medicare IRMAA Brackets 2025: Surcharge Avoidance & Tax Planning"
+    questionAnswered="Income-Related Monthly Adjustment Amount (IRMAA) is a mandatory surcharge added to Medicare Part B and Part D premiums for higher-income beneficiaries based on Modified Adjusted Gross Income (MAGI) from two years prior."
+    category="Medicare Tax"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>2025 IRMAA Bracket Thresholds</h2>
+      <p>In 2025, standard Medicare Part B monthly premiums are $185.00. High earners pay an additional monthly surcharge ranging from +$74.00 to +$443.90 per person.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

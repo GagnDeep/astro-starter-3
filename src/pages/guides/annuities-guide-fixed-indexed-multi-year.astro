@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "How do MYGAs compare to bank CDs?",
+    "answer": "MYGAs offer fixed guaranteed yield over 3 to 7 years with tax-deferred interest accumulation, whereas CD interest is taxable annually."
+  },
+  {
+    "question": "What are surrender charges?",
+    "answer": "Penalties assessed by insurance companies if you withdraw more than the annual free withdrawal limit (typically 10%) during the contract surrender period."
+  }
+];
+const mistakes = [
+  {
+    "title": "Purchasing Variable Annuities inside a Tax-Deferred IRA",
+    "pitfall": "Paying high fee annuity contract expenses inside an IRA that is already tax-deferred.",
+    "solution": "Use low-cost index funds inside IRAs; use MYGAs or FIAs for specific principal protection or lifetime income guarantees."
+  },
+  {
+    "title": "Ignoring Participation Caps and Spread Fees in Fixed Index Annuities",
+    "pitfall": "Expecting full stock market returns without realizing caps limit upside to 6%–8%.",
+    "solution": "Evaluate FIA contracts as bond substitutes with principal guarantees, not equity replacements."
+  }
+];
+---
+
+<Layout
+  title="Fixed, Multi-Year (MYGA) & Fixed Index Annuities Decoded | Institute of Retirement"
+  description="Annuities are insurance contracts offering guaranteed interest rates or lifetime income. Multi-Year Guaranteed Annuities (MYGAs) function like high-yield insurance CDs, while Fixed Index Annuities (FIAs) offer principal protection tied to equity index returns."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Fixed, Multi-Year (MYGA) & Fixed Index Annuities Decoded"
+    questionAnswered="Annuities are insurance contracts offering guaranteed interest rates or lifetime income. Multi-Year Guaranteed Annuities (MYGAs) function like high-yield insurance CDs, while Fixed Index Annuities (FIAs) offer principal protection tied to equity index returns."
+    category="Annuities"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Annuity Types & Fee Structures Comparison</h2>
+      <p>Understanding the mathematical differences between MYGAs, FIAs, SPIAs, and DIAs ensures proper asset allocation without high commission traps.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

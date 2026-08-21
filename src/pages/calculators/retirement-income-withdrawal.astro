@@ -1,0 +1,111 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { RetirementWithdrawalCalc } from "../../components/calculators/RetirementWithdrawalCalc";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const withdrawalFaqs = [
+  {
+    question: "Is the 4% rule still valid in 2025?",
+    answer: "The 4% rule remains a useful historical baseline derived from Bengen's Trinity Study analysis. However, modern financial planning uses dynamic guardrails (such as Guyton-Klinger rules) that adjust spending down during bear markets and up during bull markets rather than assuming rigid inflation increases regardless of portfolio performance."
+  },
+  {
+    question: "How do advisory fees affect my safe withdrawal rate?",
+    answer: "A 1.00% annual wealth management fee reduces your effective investment return by a full percentage point. On a $1,000,000 portfolio, a 1% fee combined with a 4.5% withdrawal rate significantly accelerates depletion risk in down market cycles compared to low-fee index structures."
+  }
+];
+
+const withdrawalMistakes = [
+  {
+    title: "Ignoring Sequence of Returns Risk in Years 1–5",
+    pitfall: "Taking fixed high withdrawals immediately following retirement during an market downturn, permanently impairing portfolio recovery.",
+    solution: "Maintain 2–3 years of planned cash distributions in high-yield short-term Treasuries or money market buffers to avoid selling equities at depressed valuations."
+  },
+  {
+    title: "Treating the 4% Rule as an Unchangeable Law",
+    pitfall: "Refusing to adjust spending downwards after major equity market contractions.",
+    solution: "Implement dynamic guardrail rules: if withdrawal rate spikes above 5.5% due to portfolio drops, skip or reduce annual inflation adjustments."
+  }
+];
+---
+
+<Layout
+  title="Safe Withdrawal Rate & Longevity Simulator | Institute of Retirement"
+  description="Interactive retirement income withdrawal calculator modeled with 2025 tax constants, dynamic guardrail thresholds, inflation drag, and fee impact."
+  faqItems={withdrawalFaqs}
+>
+  <ArticleHeader
+    title="Safe Withdrawal Rate & Portfolio Longevity Simulator"
+    questionAnswered="A safe withdrawal rate is the percentage of your initial portfolio withdrawn in Year 1 (and adjusted for inflation annually) that allows the nest egg to survive 30+ years without depletion. For 2025, a baseline of 3.8% to 4.2% remains sustainable when combined with dynamic guardrails."
+    category="Interactive Calculator"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <!-- Interactive React Component -->
+    <RetirementWithdrawalCalc client:load />
+
+    <!-- No-JS Fallback HTML Table -->
+    <noscript>
+      <div class="my-8 p-6 bg-slate-100 rounded-lg border border-slate-300">
+        <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">
+          Static Reference Table: Safe Withdrawal Schedule ($1,000,000 Portfolio)
+        </h3>
+        <p class="text-xs text-slate-600 mb-4">
+          Enable JavaScript in your browser to interactively model custom portfolio sizes and return assumptions.
+        </p>
+        <table class="w-full text-xs text-left border-collapse border border-slate-300">
+          <thead>
+            <tr class="bg-slate-200 text-slate-900 font-bold">
+              <th class="p-2 border border-slate-300">Initial Rate</th>
+              <th class="p-2 border border-slate-300">Year 1 Withdrawal</th>
+              <th class="p-2 border border-slate-300">30-Year Depletion Risk</th>
+              <th class="p-2 border border-slate-300">Historical Survival Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2 border border-slate-300">3.50%</td>
+              <td class="p-2 border border-slate-300">$35,000</td>
+              <td class="p-2 border border-slate-300">Very Low</td>
+              <td class="p-2 border border-slate-300">100%</td>
+            </tr>
+            <tr>
+              <td class="p-2 border border-slate-300">4.00%</td>
+              <td class="p-2 border border-slate-300">$40,000</td>
+              <td class="p-2 border border-slate-300">Low / Baseline</td>
+              <td class="p-2 border border-slate-300">95%</td>
+            </tr>
+            <tr>
+              <td class="p-2 border border-slate-300">5.00%</td>
+              <td class="p-2 border border-slate-300">$50,000</td>
+              <td class="p-2 border border-slate-300">Moderate / Guardrails Req.</td>
+              <td class="p-2 border border-slate-300">76%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </noscript>
+
+    <CommonMistakes mistakes={withdrawalMistakes} />
+
+    <!-- Internal Linking Section -->
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Decumulation Resources</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/sequence-of-returns-risk-guardrails" class="hover:underline text-emerald-800">→ Sequence of Returns Risk & Guardrails Guide</a></li>
+        <li><a href="/guides/tax-efficient-drawdown-order" class="hover:underline text-emerald-800">→ Tax-Efficient Asset Drawdown Order</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={withdrawalFaqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

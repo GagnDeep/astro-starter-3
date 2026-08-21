@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What is the difference between Fee-Only and Fee-Based advisers?",
+    "answer": "Fee-Only advisers are compensated exclusively by client fees and receive zero commissions or third-party product kickbacks. Fee-Based advisers can collect both client fees and product sales commissions."
+  },
+  {
+    "question": "Where can I inspect an adviser's official SEC disclosures?",
+    "answer": "Search the SEC Investment Adviser Public Disclosure (IAPD) database at adviserinfo.sec.gov to review Form ADV Part 2A brochures and Part 3 (Form CRS)."
+  }
+];
+const mistakes = [
+  {
+    "title": "Confusing the Suitability Standard with the Fiduciary Duty",
+    "pitfall": "Working with a broker bound only by suitability or Reg BI, allowing them to recommend higher-commission products.",
+    "solution": "Insist on a signed written Fiduciary Oath and hire independent Fee-Only Registered Investment Advisers (RIAs)."
+  },
+  {
+    "title": "Failing to Read Form ADV Part 2A Item 10 & 12",
+    "pitfall": "Missing hidden conflicts of interest, custodian revenue sharing, or proprietary fund mandates.",
+    "solution": "Inspect Item 10 (Other Financial Activities) and Item 12 (Brokerage Practices) on Form ADV Part 2A."
+  }
+];
+---
+
+<Layout
+  title="How to Vet a Financial Advisor: Fiduciary Duty, Form ADV & Fee Models | Institute of Retirement"
+  description="A true fiduciary is legally obligated under the Investment Advisers Act of 1940 to act in your best interest at all times. Vetting requires checking SEC Form ADV Part 2A disclosures, fee structures (fee-only vs fee-based), and disciplinary history on FINRA BrokerCheck or SEC IAPD."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="How to Vet a Financial Advisor: Fiduciary Duty, Form ADV & Fee Models"
+    questionAnswered="A true fiduciary is legally obligated under the Investment Advisers Act of 1940 to act in your best interest at all times. Vetting requires checking SEC Form ADV Part 2A disclosures, fee structures (fee-only vs fee-based), and disciplinary history on FINRA BrokerCheck or SEC IAPD."
+    category="Advisor Selection"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>10-Point Fiduciary Vetting Checklist</h2>
+      <p>Follow this 10-step protocol to verify advisor independence, fee transparency, and regulatory compliance before signing an agreement.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

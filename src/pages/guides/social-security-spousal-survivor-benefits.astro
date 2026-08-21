@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "Can I collect a spousal benefit while letting my own benefit grow?",
+    "answer": "Under the Bipartisan Budget Act of 2015, deeming rules apply to anyone born after January 2, 1954. Filing for spousal benefits automatically deems you to have filed for your own retirement benefit."
+  },
+  {
+    "question": "What is the maximum spousal benefit percentage at FRA?",
+    "answer": "At Full Retirement Age (age 67 for born 1960+), the maximum spousal benefit is exactly 50% of the primary earner's PIA. Spousal benefits do not earn Delayed Retirement Credits past FRA."
+  }
+];
+const mistakes = [
+  {
+    "title": "Assuming Spousal Benefits Increase Past FRA",
+    "pitfall": "Delaying spousal benefit claims to age 70 expecting an 8% annual credit.",
+    "solution": "Claim spousal benefits immediately upon reaching Full Retirement Age (FRA)."
+  },
+  {
+    "title": "Higher Earner Claiming Early at 62",
+    "pitfall": "Permanently reducing the maximum survivor benefit baseline available to the surviving spouse.",
+    "solution": "Higher earner delays until age 70 to lock in the 124% benefit cap for the survivor."
+  }
+];
+---
+
+<Layout
+  title="Social Security Spousal, Survivor & Restricted Application Rules | Institute of Retirement"
+  description="Spousal benefits allow a husband or wife to receive up to 50% of their spouse's Full Retirement Age (FRA) Primary Insurance Amount (PIA). Survivor benefits allow a widowed spouse to step into 100% of the deceased spouse's actual benefit check."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="Social Security Spousal, Survivor & Restricted Application Rules"
+    questionAnswered="Spousal benefits allow a husband or wife to receive up to 50% of their spouse's Full Retirement Age (FRA) Primary Insurance Amount (PIA). Survivor benefits allow a widowed spouse to step into 100% of the deceased spouse's actual benefit check."
+    category="Social Security"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>Spousal Benefit Mechanics & Earnings Test (2025)</h2>
+      <p>To qualify for spousal benefits, the primary worker must have already filed for their own retirement benefits. The maximum spousal payout is capped at 50% of the primary worker's PIA. If claimed prior to FRA, the spousal payout is reduced to as low as 32.5% at age 62.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

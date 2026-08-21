@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleHeader from "../../components/ui/ArticleHeader.astro";
+import CommonMistakes from "../../components/ui/CommonMistakes.astro";
+import FaqSection from "../../components/ui/FaqSection.astro";
+import { LeadCaptureMatchForm } from "../../components/lead-capture/LeadCaptureMatchForm";
+
+const faqs = [
+  {
+    "question": "What happens to HSA funds at age 65?",
+    "answer": "After age 65, non-medical HSA withdrawals can be made penalty-free (subject to ordinary income tax), mimicking a Traditional IRA while medical withdrawals remain 100% tax-free."
+  },
+  {
+    "question": "Can I contribute to an HSA while enrolled in Medicare?",
+    "answer": "No. Once enrolled in any part of Medicare (including Part A), your HSA contribution limit drops to $0."
+  }
+];
+const mistakes = [
+  {
+    "title": "Paying Out-of-Pocket Medical Costs with HSA Debit Card Immediately",
+    "pitfall": "Spending HSA cash now instead of letting funds compound tax-free in equity index investments.",
+    "solution": "Pay medical costs out of taxable cash, save itemized receipts, and reimburse yourself tax-free years or decades later."
+  },
+  {
+    "title": "Contributing to an HSA During Medicare Retroactive Period",
+    "pitfall": "Enrolling in Medicare Part A past age 65 triggers up to 6 months of retroactive coverage, invalidating recent HSA contributions.",
+    "solution": "Cease HSA contributions 6 months prior to applying for Medicare Part A if past age 65."
+  }
+];
+---
+
+<Layout
+  title="HSA Triple-Tax Advantage: The Stealth IRA in Retirement | Institute of Retirement"
+  description="Health Savings Accounts (HSAs) offer triple tax advantages: tax-deductible contributions ($4,300 single / $8,550 family in 2025), tax-free growth, and tax-free withdrawals for qualified medical expenses."
+  faqItems={faqs}
+>
+  <ArticleHeader
+    title="HSA Triple-Tax Advantage: The Stealth IRA in Retirement"
+    questionAnswered="Health Savings Accounts (HSAs) offer triple tax advantages: tax-deductible contributions ($4,300 single / $8,550 family in 2025), tax-free growth, and tax-free withdrawals for qualified medical expenses."
+    category="Healthcare & Savings"
+    lastReviewedDate="2025-01-15"
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 font-sans">
+    <article class="prose-editorial">
+
+      <h2>2025 HSA Statutory Contribution Limits</h2>
+      <p>For Tax Year 2025 under IRS Notice 2024-80, HSA limit is $4,300 for single coverage and $8,550 for family coverage, plus a $1,000 catch-up for individuals age 55+.</p>
+
+    </article>
+
+    <CommonMistakes mistakes={mistakes} />
+
+    <div class="my-10 p-6 bg-emerald-50/60 rounded-lg border border-emerald-200">
+      <h3 class="font-serif text-base font-bold text-emerald-950 mb-3">Related Planning Guides & Tools</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-emerald-900">
+        <li><a href="/guides/401k-contribution-limits-2025" class="hover:underline text-emerald-800">→ 2025 401(k) & SECURE 2.0 Limits</a></li>
+        <li><a href="/calculators/retirement-income-withdrawal" class="hover:underline text-emerald-800">→ Safe Withdrawal Rate Simulator</a></li>
+        <li><a href="/calculators/roth-conversion-tax-analyzer" class="hover:underline text-emerald-800">→ Roth Conversion Tax Bracket Analyzer</a></li>
+        <li><a href="/guides/fiduciary-advisor-vetting-checklist" class="hover:underline text-emerald-800">→ Fiduciary Advisor Vetting Checklist</a></li>
+      </ul>
+    </div>
+
+    <FaqSection faqs={faqs} />
+
+    <div class="mt-12">
+      <LeadCaptureMatchForm client:visible variant="card" />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Health Data Security & HIPAA/GDPR Compliance",
+    "provider": { "@type": "Organization", "name": "BuildFitnessApp" },
+    "description": "AES-256 local encrypted SQLite storage via SQLCipher, Secure Enclave keychain integration, HIPAA compliant AWS/GCP pipelines, and zero third-party telemetry leak."
+  }
+];
+---
+
+<Layout
+  title="Health Data Security & HIPAA Compliance Engineering | BuildFitnessApp"
+  description="Engineering guide on securing biometric health data: SQLCipher AES-256 encryption, Apple Secure Enclave, HIPAA Business Associate Agreements (BAA), and GDPR consent controls."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">CAPABILITY_04</span>
+        <span class="text-xs font-mono text-slate-400">SECURITY & COMPLIANCE</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        Health Data Security, SQLCipher Encryption & HIPAA Compliance
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        Handling heart rate variability, medical blood glucose data, or body composition metrics requires stringent security protocols. We build end-to-end encrypted storage architectures that comply with Apple HealthKit rules, HIPAA, and GDPR.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      <div class="p-6 bg-slate-900 rounded-lg border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">Local Secure Storage (SQLCipher + Keychain)</h2>
+        <ul class="space-y-2 text-xs font-mono text-slate-300">
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>256-bit AES page-level database encryption</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>Encryption keys derived & stored inside Apple Secure Enclave / Android Keystore</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>Zero unencrypted SQLite cached files in temporary directories</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-lg border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">Cloud Pipeline & BAA Compliance</h2>
+        <ul class="space-y-2 text-xs font-mono text-slate-300">
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>AWS HealthLake / GCP Healthcare API zero-knowledge endpoints</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>Sanitized analytics: Zero biometric data sent to Mixpanel or Amplitude</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="text-emerald-400">✔</span>
+            <span>Explicit user consent modal complying with Apple Guideline 5.1.1</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Layout>

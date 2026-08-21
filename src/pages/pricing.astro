@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "PriceSpecification",
+    "name": "BuildFitnessApp Engineering Pricing Models",
+    "description": "Transparent pricing for mobile fitness development: Fixed Scope Sprints ($45,000 - $180,000) and Dedicated Engineering Pods ($35,000 / month)."
+  }
+];
+---
+
+<Layout
+  title="Pricing Models & Sprint Bands | BuildFitnessApp"
+  description="Transparent agency pricing models: Fixed Scope Architecture Sprints ($45k-$180k) and Dedicated Engineering Pods ($35k/mo). No hidden discovery fees."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">TRANSPARENT_PRICING</span>
+        <span class="text-xs font-mono text-slate-400">NO SALES DISCOVERY FEES</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        Transparent Engineering Pricing Models
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        We sell senior engineering competence and fixed technical deliverables. Choose the engagement structure that aligns with your capital plan.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+
+      <!-- Option 1 -->
+      <div class="p-8 bg-slate-900 rounded-lg border border-cyan-500/30 flex flex-col justify-between">
+        <div>
+          <span class="hud-tag mb-4 inline-block">ENGAGEMENT MODEL A</span>
+          <h2 class="text-2xl font-bold font-display text-white mb-2">Fixed Scope Sprint</h2>
+          <div class="text-3xl font-bold font-mono text-cyan-400 mb-4">$45,000 - $180,000</div>
+          <p class="text-xs text-slate-400 leading-relaxed mb-6">
+            Ideal for new V1 product builds or major architecture overhauls (e.g. adding BLE hardware telemetry or rebuilding paywall infrastructure). Guaranteed scope and delivery deadline.
+          </p>
+          <ul class="space-y-2.5 text-xs font-mono text-slate-300 mb-8">
+            <li class="flex items-center gap-2">
+              <span class="text-cyan-400">✔</span> Fixed price & milestone schedule
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-cyan-400">✔</span> Complete IP ownership transfer
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-cyan-400">✔</span> 60-day post-launch bug guarantee
+            </li>
+          </ul>
+        </div>
+        <a href="/contact?model=fixed-sprint" class="w-full text-center text-xs font-mono font-bold text-[#080C14] bg-cyan-400 hover:bg-cyan-300 py-3 rounded uppercase transition-colors">
+          Select Fixed Scope Sprint &rarr;
+        </a>
+      </div>
+
+      <!-- Option 2 -->
+      <div class="p-8 bg-slate-900 rounded-lg border border-emerald-500/30 flex flex-col justify-between">
+        <div>
+          <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded uppercase mb-4 inline-block">ENGAGEMENT MODEL B</span>
+          <h2 class="text-2xl font-bold font-display text-white mb-2">Dedicated Engineering Pod</h2>
+          <div class="text-3xl font-bold font-mono text-emerald-400 mb-4">$35,000 / month</div>
+          <p class="text-xs text-slate-400 leading-relaxed mb-6">
+            Dedicated team of 2 Senior Mobile Engineers + 1 Hardware/Sync Architect. Flexible weekly backlog prioritization for scaling venture-backed applications.
+          </p>
+          <ul class="space-y-2.5 text-xs font-mono text-slate-300 mb-8">
+            <li class="flex items-center gap-2">
+              <span class="text-emerald-400">✔</span> Full-time dedicated capacity
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-emerald-400">✔</span> Direct Slack & Github integration
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-emerald-400">✔</span> Cancel or pause with 14 days notice
+            </li>
+          </ul>
+        </div>
+        <a href="/contact?model=dedicated-pod" class="w-full text-center text-xs font-mono font-bold text-white bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 py-3 rounded uppercase transition-colors">
+          Reserve Engineering Pod &rarr;
+        </a>
+      </div>
+
+    </div>
+  </div>
+</Layout>

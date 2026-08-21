@@ -1,8 +1,8 @@
 {
-  "site_title": "Astro Starter",
-  "description": "A starter template for Astro with Editable Regions, for CloudCannon CMS.",
-  "twitter_site": "",
-  "image": "/images/logos/logo-wordmark-blue.png",
-  "image_alt": "CloudCannon logo",
-  "default_author": "CloudCannon"
+  "site_title": "BuildFitnessApp | Technical Fitness App Development Agency",
+  "description": "Engineering-first mobile agency specializing in HealthKit, Health Connect, wearable telemetry, offline sync & HIPAA-compliant architectures.",
+  "twitter_site": "@buildfitnessapp",
+  "image": "/og-image.png",
+  "image_alt": "BuildFitnessApp Architecture & Engineering Blueprint",
+  "default_author": "BuildFitnessApp Engineering Team"
 }

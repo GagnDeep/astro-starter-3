@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "iOS 18 HealthKit API Capabilities, Background Delivery & Security Fact Sheet",
+    "description": "Comprehensive engineering fact sheet covering iOS 18 HealthKit APIs, background delivery frequency, workout session modes, and privacy rules as of Q1 2025."
+  }
+];
+---
+
+<Layout
+  title="iOS 18 HealthKit API Fact Sheet & Technical Specs | BuildFitnessApp"
+  description="Comprehensive engineering fact sheet covering iOS 18 HealthKit APIs, background query frequency limits, HKWorkoutSession setup, and entitlement requirements."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">PLATFORM_FACT_SHEET</span>
+        <span class="text-xs font-mono text-slate-400">UPDATED Q1 2025</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        iOS 18 HealthKit API & Background Delivery Technical Fact Sheet
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        Key technical constraints, background observer frequencies, and entitlement guidelines for building production Apple HealthKit integrations.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      <div class="p-6 bg-slate-900 rounded-lg border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-4">Background Delivery Frequencies</h2>
+        <table class="w-full text-left font-mono text-xs text-slate-300">
+          <thead class="bg-slate-950 text-cyan-400">
+            <tr><th class="p-2">Quantity Type</th><th class="p-2">Max Frequency</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            <tr><td class="p-2">HKQuantityTypeIdentifierHeartRate</td><td class="p-2 text-emerald-400">Immediate / ~15 mins</td></tr>
+            <tr><td class="p-2">HKQuantityTypeIdentifierActiveEnergyBurned</td><td class="p-2 text-cyan-400">Hourly Batch</td></tr>
+            <tr><td class="p-2">HKCategoryTypeIdentifierSleepAnalysis</td><td class="p-2 text-cyan-400">Daily Wake-Up Sync</td></tr>
+            <tr><td class="p-2">HKQuantityTypeIdentifierVO2Max</td><td class="p-2 text-slate-400">Event-based (workout end)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-lg border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-4">Apple App Store Review Guidelines for HealthKit</h2>
+        <ul class="space-y-3 text-xs text-slate-300">
+          <li class="flex items-start gap-2">
+            <span class="text-cyan-400 font-bold font-mono">5.1.1:</span>
+            <span>You MUST NOT store HealthKit data in iCloud or third-party cloud storage without explicit user encryption and affirmative consent.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-cyan-400 font-bold font-mono">5.1.2:</span>
+            <span>You MUST NOT use HealthKit APIs or health data for advertising, cross-app tracking, or data brokering. Instant rejection.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-cyan-400 font-bold font-mono">2.5.1:</span>
+            <span>Apps requesting HealthKit authorization MUST explain clearly in the permission modal how health metrics improve user experience.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Layout>

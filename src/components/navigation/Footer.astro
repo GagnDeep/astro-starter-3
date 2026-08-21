@@ -1,0 +1,89 @@
+---
+import navData from '../../../data/navigation.json';
+---
+
+<footer class="bg-[#05080E] border-t border-slate-800 pt-16 pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+
+      <!-- Col 1: Brand & Confirmation Badge -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-slate-900 border border-cyan-500/40 flex items-center justify-center">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-white tracking-tight text-base">
+            BUILD<span class="text-cyan-400">FITNESS</span>APP
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Engineering mobile fitness & health hardware software. Real-time biosignals, HealthKit / Health Connect sync, offline CRDTs, HIPAA security & StoreKit paywalls.
+        </p>
+        <div class="confirmation-badge">
+          <span>[NEEDS CONFIRMATION: Agency Legal Name & Team]</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Engineering Capabilities -->
+      <div>
+        <h3 class="font-mono text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-4">
+          Technical Capabilities
+        </h3>
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li><a href="/capabilities/wearable-integration" class="hover:text-cyan-400 transition-colors">Wearable SDKs & Telemetry</a></li>
+          <li><a href="/capabilities/offline-sync-architecture" class="hover:text-cyan-400 transition-colors">CRDT & Offline SQLite Sync</a></li>
+          <li><a href="/capabilities/in-app-subscriptions-paywalls" class="hover:text-cyan-400 transition-colors">StoreKit 2 & Paywall Engine</a></li>
+          <li><a href="/capabilities/health-data-compliance" class="hover:text-cyan-400 transition-colors">HIPAA & GDPR Encryption</a></li>
+          <li><a href="/capabilities/realtime-motion-ai" class="hover:text-cyan-400 transition-colors">On-Device Vision Motion AI</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Platform Fact Sheets -->
+      <div>
+        <h3 class="font-mono text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-4">
+          Platforms & Benchmarking
+        </h3>
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li><a href="/platforms/ios-healthkit" class="hover:text-cyan-400 transition-colors">iOS HealthKit Fact Sheet</a></li>
+          <li><a href="/platforms/android-health-connect" class="hover:text-cyan-400 transition-colors">Android Health Connect Fact Sheet</a></li>
+          <li><a href="/platforms/wearos-watchos" class="hover:text-cyan-400 transition-colors">watchOS & Wear OS Benchmarks</a></li>
+          <li><a href="/agency-vs-in-house" class="hover:text-cyan-400 transition-colors">Agency vs In-House Engineering</a></li>
+          <li><a href="/competitor-benchmark" class="hover:text-cyan-400 transition-colors">Competitor Benchmark Study</a></li>
+          <li><a href="/queries/fitness-app-development-cost" class="hover:text-cyan-400 transition-colors">Cost & Scope Breakdown Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Tools & Direct Conversion -->
+      <div>
+        <h3 class="font-mono text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-4">
+          Interactive Scope Tools
+        </h3>
+        <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+          <li><a href="/tools/cost-estimator" class="hover:text-cyan-400 transition-colors">Fitness App Cost Estimator</a></li>
+          <li><a href="/tools/scope-builder" class="hover:text-cyan-400 transition-colors">Technical Scope & RFP Builder</a></li>
+          <li><a href="/pricing" class="hover:text-cyan-400 transition-colors">Fixed Sprint & Pod Pricing</a></li>
+          <li><a href="/about" class="hover:text-cyan-400 transition-colors">Agency Engineering Team</a></li>
+        </ul>
+        <a
+          href="/contact"
+          class="inline-block text-xs font-mono font-semibold text-[#080C14] bg-cyan-400 hover:bg-cyan-300 px-4 py-2 rounded font-bold transition-all uppercase tracking-wider"
+        >
+          Submit Technical RFP
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+      <p>{navData.footer.copyright}</p>
+      <div class="flex items-center gap-6">
+        <a href="/sitemap.xml" class="hover:text-slate-300 transition-colors">Sitemap</a>
+        <a href="/robots.txt" class="hover:text-slate-300 transition-colors">Robots.txt</a>
+        <a href="/feed.xml" class="hover:text-slate-300 transition-colors">RSS Feed</a>
+      </div>
+    </div>
+  </div>
+</footer>

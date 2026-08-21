@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Android 15 Health Connect SDK Engineering Fact Sheet",
+    "description": "Technical analysis of Android 15 Health Connect APIs, Google fit deprecation, foreground services, and Jetpack Health integration."
+  }
+];
+---
+
+<Layout
+  title="Android 15 Health Connect SDK Engineering Fact Sheet | BuildFitnessApp"
+  description="Technical analysis of Android 15 Health Connect APIs, Jetpack Health, background reading permissions, and Google Fit migration rules."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">PLATFORM_FACT_SHEET</span>
+        <span class="text-xs font-mono text-slate-400">ANDROID 15 / JETPACK HEALTH</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        Android 15 Health Connect SDK Architecture Fact Sheet
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        Google Fit APIs are deprecated. Health Connect is now pre-installed into the Android 14+ operating system core. Here is how to architect compliant Android health data sync.
+      </p>
+    </div>
+
+    <div class="p-6 bg-slate-900 rounded-lg border border-slate-800 mb-12">
+      <h2 class="text-xl font-bold text-white mb-4">Key Health Connect Platform Rules (2025)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
+        <div class="p-4 bg-slate-950 rounded border border-slate-800">
+          <span class="text-cyan-400 font-bold block mb-1">On-Device Storage</span>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Health Connect acts as an encrypted on-device database store. Data is written directly to the Android System Partition.
+          </p>
+        </div>
+        <div class="p-4 bg-slate-950 rounded border border-slate-800">
+          <span class="text-emerald-400 font-bold block mb-1">Background Reading</span>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Requires `READ_HEALTH_DATA_IN_BACKGROUND` permission, requiring declaration and approval in Google Play Console.
+          </p>
+        </div>
+        <div class="p-4 bg-slate-950 rounded border border-slate-800">
+          <span class="text-cyan-400 font-bold block mb-1">Google Play Policy</span>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Must pass Google Health Data Declaration Form before production store release.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

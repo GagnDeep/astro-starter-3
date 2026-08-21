@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const library = await getCollection("library");
+---
+
+<Layout title="Reference Library">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Reference Library</h1>
+    <p class="text-lg text-[var(--color-secondary)] mb-12">The ultimate collection of AI concepts, mechanics, and terminology.</p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      {library.map(entry => (
+        <a href={`/library/${entry.id}`} class="block p-6 border border-[var(--color-border-subtle)] hover:border-[var(--color-primary)] transition-colors no-underline group">
+          <h2 class="text-xl font-display font-medium mb-2 group-hover:text-[var(--color-primary)] transition-colors">{entry.data.title}</h2>
+          <p class="text-sm text-[var(--color-secondary)]">Topic: {entry.data.topic}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

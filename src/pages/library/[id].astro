@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const library = await getCollection("library");
+  return library.map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout title={entry.data.title} seo={entry.data.seo}>
+  <div class="max-w-3xl mx-auto prose">
+    <a href="/library" class="text-sm font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] no-underline">&larr; Back to Library</a>
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-4 motif">{entry.data.title}</h1>
+    <div class="flex items-center gap-4 text-sm text-[var(--color-secondary)] border-b border-[var(--color-border-subtle)] pb-6 mb-8">
+      <span>Topic: <a href={`/topics/${entry.data.topic.toLowerCase().replace(/ /g, '-')}`} class="text-[var(--color-primary)]">{entry.data.topic}</a></span>
+      <span>•</span>
+      <span>Last Updated: {new Date(entry.data.last_updated).toLocaleDateString()}</span>
+    </div>
+
+    <Content />
+
+    <div class="mt-12 pt-8 border-t border-[var(--color-border-subtle)]">
+      <p class="text-sm text-[var(--color-secondary)] italic">
+        This reference page is part of the World AI School library. Content is subject to change as AI models evolve.
+        Need to verify token counts? Try our <a href="/tools/token-counter">Token Counter tool</a>.
+      </p>
+    </div>
+  </div>
+</Layout>

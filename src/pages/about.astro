@@ -1,5 +1,25 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<AboutPage />
+<Layout title="About World AI School">
+  <div class="prose max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">About World AI School</h1>
+    <p class="text-lg">
+      Welcome to World AI School, an online course platform dedicated to teaching practical AI skills to students worldwide.
+      Our mission is to democratize access to AI education by providing high-quality, actionable, and accessible learning materials.
+    </p>
+    <h2>Our Approach</h2>
+    <p>
+      We believe in a hands-on approach to learning. Rather than focusing solely on theoretical concepts, we emphasize practical applications, providing real-world tools, detailed examples, and a comprehensive reference library.
+    </p>
+    <h2>Why Choose Us?</h2>
+    <ul>
+      <li><strong>Practical Tools:</strong> Use our custom-built calculators and optimizers to understand AI mechanics.</li>
+      <li><strong>Extensive Library:</strong> Access over 20 reference guides covering fundamental and advanced topics.</li>
+      <li><strong>Clear Explanations:</strong> Complex topics are broken down into digestible, easy-to-understand tutorials.</li>
+    </ul>
+    <h2>Contact Us</h2>
+    <p>Have questions or feedback? Feel free to <a href="/contact">contact us</a>.</p>
+  </div>
+</Layout>

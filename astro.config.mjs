@@ -1,13 +1,15 @@
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
-import editableRegions from "@cloudcannon/editable-regions/astro-integration";
 import mdx from "@astrojs/mdx";
-import tailwindcss from "@tailwindcss/vite";
+import react from "@astrojs/react";
+import tailwind from "@tailwindcss/vite";
+import cloudcannon from "@cloudcannon/editable-regions/astro";
+import sitemap from "@astrojs/sitemap";
 
+// https://astro.build/config
 export default defineConfig({
-  site: "https://tiny-jackal.cloudvent.net/",
-  integrations: [react(), editableRegions(), mdx()],
+  site: "https://worldaischool.com",
+  integrations: [mdx(), react(), sitemap(), cloudcannon()],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwind()],
   },
 });

@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const glossary = await getCollection("glossary");
+// Sort alphabetically
+glossary.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+// Group by first letter
+const groupedGlossary = glossary.reduce((acc, term) => {
+  const firstLetter = term.data.title.charAt(0).toUpperCase();
+  if (!acc[firstLetter]) {
+    acc[firstLetter] = [];
+  }
+  acc[firstLetter].push(term);
+  return acc;
+}, {} as Record<string, typeof glossary>);
+---
+
+<Layout title="AI Glossary">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-display font-medium text-[var(--color-primary)] mb-6 motif">Glossary</h1>
+    <p class="text-lg text-[var(--color-secondary)] mb-12">Definitions and simple explanations for the most common terms in Artificial Intelligence.</p>
+
+    <div class="space-y-12">
+      {Object.entries(groupedGlossary).map(([letter, terms]) => (
+        <section>
+          <h2 class="text-3xl font-display font-medium border-b border-[var(--color-border-subtle)] pb-2 mb-6 text-[var(--color-primary)]">{letter}</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            {terms.map(term => (
+              <a href={`/glossary/${term.id}`} class="block border border-[var(--color-border-subtle)] p-5 hover:border-[var(--color-primary)] transition-colors no-underline group">
+                <h3 class="text-xl font-display font-medium mb-2 group-hover:text-[var(--color-primary)] transition-colors">{term.data.title}</h3>
+                <p class="text-sm text-[var(--color-secondary)]">{term.data.short_definition}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>

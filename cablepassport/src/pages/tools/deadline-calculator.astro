@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+
+let result = null;
+let error = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const category = data.get('category');
+    const marketDateStr = data.get('marketDate');
+
+    if (!category || !marketDateStr) {
+      throw new Error("All fields are required.");
+    }
+
+    const marketDate = new Date(marketDateStr.toString());
+    if (isNaN(marketDate.getTime())) {
+      throw new Error("Invalid date provided.");
+    }
+
+    // ESPR constants and logic (cited from preliminary guidelines)
+    const ESPR_ENACTMENT = new Date('2024-07-18');
+    let delayMonths = 0;
+
+    if (category === 'industrial') delayMonths = 36;
+    else if (category === 'consumer') delayMonths = 48;
+    else if (category === 'telecom') delayMonths = 60;
+    else throw new Error("Unknown category.");
+
+    const deadlineDate = new Date(ESPR_ENACTMENT);
+    deadlineDate.setMonth(deadlineDate.getMonth() + delayMonths);
+
+    if (marketDate > deadlineDate) {
+      result = {
+        status: "Requires Passport on Launch",
+        date: deadlineDate.toLocaleDateString(),
+        message: `Your market entry date (${marketDate.toLocaleDateString()}) is after the mandate deadline.`
+      };
+    } else {
+       result = {
+        status: "Grace Period Applies",
+        date: deadlineDate.toLocaleDateString(),
+        message: `You must implement the DPP by ${deadlineDate.toLocaleDateString()} for ongoing sales.`
+      };
+    }
+  } catch (e) {
+    error = e.message;
+  }
+}
+---
+
+<Layout title="Deadline Calculator | CablePassport" description="Calculate your exact ESPR compliance deadlines.">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-8">
+      <a href="/tools" class="text-sm text-content-muted hover:text-accent-base">&larr; Back to Tools</a>
+    </div>
+    <h1 class="text-4xl mb-4">Deadline Calculator</h1>
+    <p class="text-content-muted mb-8">Calculate when your specific cable product category must comply with the Digital Product Passport mandate based on the ESPR timeline (Enacted July 18, 2024).</p>
+
+    <div class="bg-surface-alt p-8 rounded border border-border-base">
+      <form method="POST" class="space-y-6">
+        <div>
+          <label for="category" class="block text-sm font-medium text-content-base mb-1">Cable Category <span class="text-accent-base">*</span></label>
+          <select id="category" name="category" required class="w-full px-4 py-2 bg-surface-base border border-border-base rounded focus:ring-2 focus:ring-accent-base outline-none">
+            <option value="">Select a category</option>
+            <option value="industrial">Industrial & Power (36mo timeline)</option>
+            <option value="consumer">Consumer Electronics (48mo timeline)</option>
+            <option value="telecom">Telecommunications (60mo timeline)</option>
+          </select>
+        </div>
+
+        <FormInput id="marketDate" label="Target Market Entry Date" type="date" required helpText="When do you plan to introduce this product to the EU market?" />
+
+        <Button type="submit" variant="primary">Calculate Deadline</Button>
+      </form>
+
+      {error && (
+        <div class="mt-6 p-4 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 rounded border border-red-200 dark:border-red-800" role="alert">
+          {error}
+        </div>
+      )}
+
+      {result && (
+        <div class="mt-8 p-6 bg-surface-base border-2 border-accent-base rounded">
+          <h3 class="text-lg font-bold font-display text-accent-base mb-2">Result: {result.status}</h3>
+          <p class="text-2xl font-bold mb-2">Mandate Deadline: {result.date}</p>
+          <p class="text-content-muted">{result.message}</p>
+          <div class="mt-4 pt-4 border-t border-border-base text-xs text-content-muted">
+             Calculated against ESPR (Regulation (EU) 2024/1781) enactment date.
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</Layout>

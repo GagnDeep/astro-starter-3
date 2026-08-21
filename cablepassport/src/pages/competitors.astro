@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EmptyState from '../components/EmptyState.astro';
+
+let competitors = [];
+try {
+  competitors = await getCollection('competitors');
+} catch (e) {
+  competitors = [];
+}
+---
+
+<Layout title="Competitor Analysis | CablePassport" description="Compare DPP solutions for the cable industry.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Solution Comparisons</h1>
+    <p class="text-xl text-content-muted mb-12">An objective look at other compliance platforms in the market and how they compare for cable-specific requirements.</p>
+
+    {competitors && competitors.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {competitors.map(comp => (
+          <a href={`/competitors-list/${comp.slug}`} class="block border border-border-base bg-surface-alt p-6 rounded hover:border-accent-base transition-colors">
+            <h2 class="text-2xl font-display mb-2">{comp.data.name}</h2>
+            <p class="text-sm text-content-muted">Read our technical breakdown &rarr;</p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="Analysis in Progress"
+        message="Our engineering team is currently evaluating third-party DPP platforms. Check back soon for detailed technical breakdowns."
+      />
+    )}
+  </div>
+</Layout>

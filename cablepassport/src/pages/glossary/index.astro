@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EmptyState from '../../components/EmptyState.astro';
+
+let glossaries = [];
+try {
+  glossaries = await getCollection('glossary');
+  glossaries.sort((a, b) => a.data.term.localeCompare(b.data.term));
+} catch (e) {
+  glossaries = [];
+}
+
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+---
+
+<Layout title="Glossary | CablePassport" description="Dictionary of terms related to the EU Digital Product Passport for cables.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Glossary of Terms</h1>
+    <p class="text-xl text-content-muted mb-12">Standardized definitions for acronyms and regulatory terms found in the ESPR and technical schemas.</p>
+
+    {glossaries && glossaries.length > 0 ? (
+      <div class="flex flex-col gap-12">
+        <div class="flex flex-wrap gap-2 mb-8">
+          {alphabet.map(letter => {
+            const hasTerms = glossaries.some(g => g.data.term.toUpperCase().startsWith(letter));
+            return hasTerms ? (
+              <a href={`#letter-${letter}`} class="w-8 h-8 flex items-center justify-center bg-surface-invert text-content-invert hover:bg-accent-base text-sm font-bold">{letter}</a>
+            ) : (
+              <span class="w-8 h-8 flex items-center justify-center bg-surface-alt text-content-muted text-sm border border-border-base">{letter}</span>
+            );
+          })}
+        </div>
+
+        {alphabet.map(letter => {
+          const letterTerms = glossaries.filter(g => g.data.term.toUpperCase().startsWith(letter));
+          if (letterTerms.length === 0) return null;
+
+          return (
+            <section id={`letter-${letter}`} class="scroll-mt-24">
+              <h2 class="text-3xl font-display mb-6 pb-2 border-b-2 border-accent-base inline-block">{letter}</h2>
+              <dl class="space-y-8">
+                {letterTerms.map(item => (
+                  <div class="bg-surface-alt p-6 border border-border-base rounded" id={`term-${item.id}`}>
+                    <dt class="text-xl font-bold font-display mb-2">{item.data.term}</dt>
+                    <dd class="text-content-muted mb-4">{item.data.definition}</dd>
+                    {item.data.synonyms && item.data.synonyms.length > 0 && (
+                      <dd class="text-sm">
+                        <span class="font-bold text-content-base">Also known as: </span>
+                        {item.data.synonyms.join(', ')}
+                      </dd>
+                    )}
+                    <dd class="mt-4 pt-4 border-t border-border-base">
+                      <a href={`/glossary/${item.id}`} class="text-sm font-bold hover:text-accent-base">Read deep dive &rarr;</a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        })}
+      </div>
+    ) : (
+      <EmptyState
+        title="Glossary Empty"
+        message="Terms are currently being loaded into the system."
+      />
+    )}
+  </div>
+</Layout>

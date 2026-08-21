@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="FAQ | CablePassport" description="Frequently asked questions about the Digital Product Passport for cables.">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Frequently Asked Questions</h1>
+    <p class="text-content-muted mb-12">Common questions regarding the ESPR mandate and our compliance tooling.</p>
+
+    <div class="space-y-8">
+      <div class="border-b border-border-base pb-6">
+        <h3 class="text-xl font-bold mb-2 font-display">What is the Digital Product Passport (DPP)?</h3>
+        <p class="text-content-muted">The DPP is a requirement under the EU's Ecodesign for Sustainable Products Regulation (ESPR). It mandates that products sold in the EU market carry a digital record of their materials, origin, repairability, and environmental impact, accessible via a machine-readable format (typically linked via a QR code or RFID).</p>
+      </div>
+
+      <div class="border-b border-border-base pb-6">
+        <h3 class="text-xl font-bold mb-2 font-display">Does this apply to all cables?</h3>
+        <p class="text-content-muted">Eventually, yes. However, implementation is phased. Consumer electronics cables (like USB-C chargers) and high-voltage industrial cables have different rollout timelines. Use our <a href="/tools/deadline-calculator" class="text-accent-base underline">Deadline Calculator</a> to determine the exact requirements for your product category.</p>
+      </div>
+
+      <div class="border-b border-border-base pb-6">
+        <h3 class="text-xl font-bold mb-2 font-display">Do I need to host the XML data myself?</h3>
+        <p class="text-content-muted">The regulation requires the data to be accessible to customs authorities, market surveillance, and consumers. You can host it yourself if you meet the uptime and decentralization requirements, or you can use a certified DPP service provider.</p>
+      </div>
+
+      <div class="border-b border-border-base pb-6">
+        <h3 class="text-xl font-bold mb-2 font-display">Are your tools legally binding?</h3>
+        <p class="text-content-muted">No. Our tools are educational and designed to help engineers validate logic against the proposed schemas. They do not constitute legal advice. Always consult with a certified compliance officer for final market entry clearance.</p>
+      </div>
+    </div>
+  </div>
+</Layout>

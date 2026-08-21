@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  message: string;
+  actionText?: string;
+  actionHref?: string;
+}
+
+const { title, message, actionText, actionHref } = Astro.props;
+---
+<div class="flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-border-base rounded bg-surface-alt">
+  <div class="mb-4 text-content-muted">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h3 class="text-xl font-bold font-display mb-2">{title}</h3>
+  <p class="text-content-muted mb-6 max-w-md">{message}</p>
+  {actionText && actionHref && (
+    <a href={actionHref} class="inline-flex items-center justify-center px-4 py-2 bg-surface-invert text-content-invert hover:bg-accent-base transition-colors">
+      {actionText}
+    </a>
+  )}
+</div>

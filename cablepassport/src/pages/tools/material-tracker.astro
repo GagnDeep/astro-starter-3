@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+
+let result = null;
+
+if (Astro.request.method === 'POST') {
+  const data = await Astro.request.formData();
+  const totalWeight = parseFloat(data.get('totalWeight')?.toString() || '0');
+  const svhcWeight = parseFloat(data.get('svhcWeight')?.toString() || '0');
+
+  if (totalWeight > 0) {
+    const percentage = (svhcWeight / totalWeight) * 100;
+    const isCompliant = percentage < 0.1; // REACH SVHC threshold is 0.1% w/w
+
+    result = {
+      percentage: percentage.toFixed(3),
+      isCompliant,
+      message: isCompliant
+        ? "Pass: SVHC concentration is below the 0.1% w/w threshold."
+        : "Warning: SVHC concentration exceeds the 0.1% w/w threshold. Mandatory reporting required."
+    };
+  } else {
+    result = { error: "Total weight must be greater than zero." };
+  }
+}
+---
+
+<Layout title="Material Tracker | CablePassport" description="Calculate SVHC percentages for cable components.">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-8">
+      <a href="/tools" class="text-sm text-content-muted hover:text-accent-base">&larr; Back to Tools</a>
+    </div>
+    <h1 class="text-4xl mb-4">SVHC Threshold Calculator</h1>
+    <p class="text-content-muted mb-8">Calculate the weight by weight (w/w) percentage of Substances of Very High Concern (SVHC) to check against REACH thresholds required in the DPP.</p>
+
+    <div class="bg-surface-alt p-8 rounded border border-border-base">
+      <form method="POST" class="space-y-6">
+        <FormInput id="totalWeight" label="Total Article Weight (g)" type="number" required />
+        <FormInput id="svhcWeight" label="SVHC Weight (g)" type="number" required />
+        <Button type="submit" variant="primary">Calculate Threshold</Button>
+      </form>
+
+      {result?.error && (
+        <div class="mt-6 p-4 bg-red-100 text-red-800 rounded border border-red-200" role="alert">
+          {result.error}
+        </div>
+      )}
+
+      {result && !result.error && (
+         <div class={`mt-8 p-6 border-2 rounded ${result.isCompliant ? 'bg-green-50 dark:bg-green-900 border-green-500 text-green-900 dark:text-green-100' : 'bg-amber-50 dark:bg-amber-900 border-amber-500 text-amber-900 dark:text-amber-100'}`}>
+          <h3 class="text-lg font-bold font-display mb-2">{result.percentage}% w/w</h3>
+          <p>{result.message}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</Layout>

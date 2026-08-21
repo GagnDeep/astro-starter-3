@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EmptyState from '../../components/EmptyState.astro';
+
+let references = [];
+try {
+  references = await getCollection('reference');
+  // Sort by date updated, newest first
+  references.sort((a, b) => b.data.dateUpdated.valueOf() - a.data.dateUpdated.valueOf());
+} catch (e) {
+  references = [];
+}
+---
+
+<Layout title="Reference Library | CablePassport" description="Authoritative regulatory specifications for the cable industry.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Reference Library</h1>
+    <p class="text-xl text-content-muted mb-12">The most comprehensive open library of schema definitions, regulatory timelines, and material thresholds tailored for the cable industry.</p>
+
+    {references && references.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {references.map(ref => (
+          <a href={`/reference/${ref.id}`} class="block border border-border-base bg-surface-alt p-6 rounded hover:border-accent-base transition-colors group">
+            <h2 class="text-xl font-display mb-2 group-hover:text-accent-base transition-colors">{ref.data.title}</h2>
+            <p class="text-sm text-content-muted mb-4">{ref.data.description}</p>
+            <div class="flex flex-wrap gap-2">
+              {ref.data.tags?.map(tag => (
+                 <span class="text-xs bg-surface-base px-2 py-1 rounded text-content-muted border border-border-base">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="Library Empty"
+        message="Reference documents are currently being loaded into the system."
+      />
+    )}
+  </div>
+</Layout>

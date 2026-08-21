@@ -1,0 +1,30 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'outline';
+  class?: string;
+  [key: string]: any;
+}
+
+const { href, type = 'button', variant = 'primary', class: className, ...rest } = Astro.props;
+
+const baseClasses = "inline-flex items-center justify-center px-6 py-2 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-accent-base focus:ring-offset-2";
+const variants = {
+  primary: "bg-surface-invert text-content-invert hover:bg-accent-base",
+  secondary: "bg-surface-alt text-content-base hover:bg-surface-invert hover:text-content-invert",
+  outline: "border-2 border-border-base text-content-base hover:border-accent-base hover:text-accent-base"
+};
+
+const classes = `${baseClasses} ${variants[variant]} ${className || ''}`;
+---
+
+{href ? (
+  <a href={href} class={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} {...rest}>
+    <slot />
+  </button>
+)}

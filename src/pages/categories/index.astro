@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const rawCategories = await getCollection("categories");
+const rawSuppliers = await getCollection("suppliers");
+
+const categories = rawCategories.map(c => {
+  const matchingSuppliers = rawSuppliers.filter(s => s.data.categories.includes(c.id));
+  return {
+    id: c.id,
+    ...c.data,
+    supplierCount: matchingSuppliers.length
+  };
+});
+
+const breadcrumbs = [
+  { name: "Capability Taxonomy", url: "/categories" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "UAE Aerospace & Defence Capability Taxonomy",
+  "description": "Taxonomy index of aerospace engineering, engine MRO, autonomous systems, and satcom capabilities in the UAE.",
+  "url": "https://aerospaceuae.com/categories"
+};
+---
+
+<Layout
+  title="UAE Aerospace Capability Taxonomy & Sectors"
+  description="Browse UAE aerospace and defence suppliers by technical sector: aerostructures composites, engine MRO, autonomous UAVs, electronics C4ISR, and satcom."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+    <!-- Header -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 shadow-xs space-y-2 border-l-4 border-l-[#927133]">
+      <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+        CAPABILITY TAXONOMY INDEX
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold font-heading text-[#12171C]">
+        Aerospace & Defence Technical Sectors
+      </h1>
+      <p class="text-sm text-[#48525D] max-w-3xl leading-relaxed">
+        Standardized engineering and manufacturing taxonomy classifying UAE defence suppliers, composite fabricators, and MRO overhaul facilities.
+      </p>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {categories.map((cat) => (
+        <div class="bg-[#FFFFFF] border border-[#DDD8CE] hover:border-[#927133] p-6 shadow-xs flex flex-col justify-between space-y-4 transition-all tech-corner-box group">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-xs font-mono border-b border-[#DDD8CE] pb-2">
+              <span class="text-[#927133] font-bold">CODE: {cat.code.toUpperCase()}</span>
+              <span class="bg-[#EFECE6] px-2 py-0.5 border border-[#DDD8CE] font-bold text-[#12171C]">
+                {cat.supplierCount} SUPPLIERS
+              </span>
+            </div>
+
+            <h2 class="text-xl font-bold font-heading text-[#12171C] group-hover:text-[#927133] transition-colors">
+              <a href={`/categories/${cat.id}`}>
+                {cat.name}
+              </a>
+            </h2>
+
+            <p class="text-xs text-[#48525D] leading-relaxed">
+              {cat.description}
+            </p>
+
+            <div class="space-y-1 pt-2">
+              <span class="text-[11px] font-mono text-[#6B737E] uppercase font-bold block">
+                Applicable Standards:
+              </span>
+              <div class="flex flex-wrap gap-1">
+                {cat.key_standards.map((st) => (
+                  <span key={st} class="badge-verified text-[10px]">
+                    ✓ {st}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#DDD8CE]">
+            <a
+              href={`/categories/${cat.id}`}
+              class="inline-block w-full text-center py-2 bg-[#1E262F] hover:bg-[#927133] text-white font-mono text-xs font-bold uppercase transition-colors"
+            >
+              BROWSE {cat.name.toUpperCase()} SUPPLIERS →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

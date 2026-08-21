@@ -1,0 +1,154 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const breadcrumbs = [
+  { name: "Advertise & List Supplier", url: "/advertise" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Commercial Directory Tiers & Advertising Media Kit",
+  "description": "Commercial rate card, supplier directory listing tiers, corporate sponsorship options, and B2B lead generation specs for AEROSPACEUAE.COM.",
+  "url": "https://aerospaceuae.com/advertise"
+};
+---
+
+<Layout
+  title="List Your Company & B2B Advertising Media Kit"
+  description="Promote your UAE aerospace manufacturing, composite fabrication, or MRO capabilities to global defense OEMs and procurement directors."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-10">
+
+    <!-- Header -->
+    <div class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 sm:p-8 shadow-xs space-y-4 tech-corner-box">
+      <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+        COMMERCIAL MEDIA KIT & DIRECTORY TIERS
+      </span>
+      <h1 class="text-3xl font-extrabold font-heading text-[#12171C]">
+        Reach UAE Aerospace & Defence Decision-Makers
+      </h1>
+      <p class="text-sm text-[#48525D] font-sans leading-relaxed">
+        AEROSPACE UAE connects international defence original equipment manufacturers (OEMs), prime contractors, and procurement directors with certified UAE suppliers, composite fabricators, and MRO specialists.
+      </p>
+    </div>
+
+    <!-- Commercial Revenue Model Overview -->
+    <div class="bg-[#F8F7F4] border border-[#DDD8CE] p-6 shadow-xs space-y-3 font-sans text-xs">
+      <span class="font-mono text-xs font-bold uppercase text-[#927133] block">
+        REVENUE MODEL STATEMENT
+      </span>
+      <p class="text-[#12171C] leading-relaxed">
+        Our commercial model combines <strong>verified supplier directory listings</strong>, <strong>targeted trade advertising</strong>, <strong>industrial cluster sponsorships</strong>, and <strong>qualified B2B RFI lead routing</strong>.
+      </p>
+    </div>
+
+    <!-- Directory Listing Tiers Table -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs space-y-6">
+      <h2 class="text-xl font-bold font-heading text-[#12171C] border-b border-[#DDD8CE] pb-2">
+        Supplier Directory Listing Tiers
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Tier 1: Verified Standard (Free) -->
+        <div class="border border-[#DDD8CE] p-5 space-y-4 bg-[#F8F7F4] flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-[#6B737E] font-bold block">BASIC TIER</span>
+            <h3 class="text-lg font-bold font-heading text-[#12171C]">Verified Standard</h3>
+            <div class="text-2xl font-mono font-bold text-[#12171C]">FREE</div>
+            <p class="text-xs text-[#48525D] leading-relaxed">
+              Essential directory inclusion for verified UAE aerospace entities with public data sourcing.
+            </p>
+            <ul class="text-xs font-mono text-[#12171C] space-y-1.5 pt-2 border-t border-[#DDD8CE]">
+              <li>✓ Company Profile Page</li>
+              <li>✓ Basic Certifications List</li>
+              <li>✓ Emirate / Facility Location</li>
+              <li>✓ Included in Search Matrix</li>
+            </ul>
+          </div>
+          <a
+            href="/rfi?type=BASIC_LISTING"
+            class="block w-full text-center py-2 bg-[#1E262F] text-white font-mono text-xs uppercase font-bold hover:bg-[#927133] transition-colors"
+          >
+            CLAIM PROFILE →
+          </a>
+        </div>
+
+        <!-- Tier 2: Enhanced Supplier ($1,200/yr) -->
+        <div class="border-2 border-[#927133] p-5 space-y-4 bg-[#FFFFFF] shadow-sm flex flex-col justify-between tech-corner-box">
+          <div class="space-y-3">
+            <span class="bg-[#927133] text-white text-[10px] font-mono px-2 py-0.5 font-bold uppercase inline-block">MOST POPULAR</span>
+            <h3 class="text-lg font-bold font-heading text-[#12171C]">Enhanced Supplier</h3>
+            <div class="text-2xl font-mono font-bold text-[#927133]">$1,200 <span class="text-xs text-[#6B737E] font-normal">/ year</span></div>
+            <p class="text-xs text-[#48525D] leading-relaxed">
+              Designed for subcontractors and Tier-2 component suppliers actively seeking ICV offsets.
+            </p>
+            <ul class="text-xs font-mono text-[#12171C] space-y-1.5 pt-2 border-t border-[#DDD8CE]">
+              <li>✓ Priority Placement in Search</li>
+              <li>✓ Verified Quality Badges</li>
+              <li>✓ Direct RFI Lead Routing</li>
+              <li>✓ Featured Contract Matrix</li>
+              <li>✓ PDF Capacity Sheet Attachments</li>
+            </ul>
+          </div>
+          <a
+            href="/rfi?type=ENHANCED_SUPPLIER"
+            class="block w-full text-center py-2 bg-[#927133] text-white font-mono text-xs uppercase font-bold hover:bg-[#6E5322] transition-colors"
+          >
+            SELECT ENHANCED →
+          </a>
+        </div>
+
+        <!-- Tier 3: Prime Corporate Sponsor ($3,500/yr) -->
+        <div class="border border-[#1E262F] p-5 space-y-4 bg-[#1E262F] text-white flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-[#C4A15A] font-bold block">PRIME SPONSORSHIP</span>
+            <h3 class="text-lg font-bold font-heading text-white">Industrial Prime</h3>
+            <div class="text-2xl font-mono font-bold text-[#C4A15A]">$3,500 <span class="text-xs text-[#9AA3AE] font-normal">/ year</span></div>
+            <p class="text-xs text-[#9AA3AE] leading-relaxed">
+              Full corporate showcase for free zone districts, industrial parks, and Tier-1 prime contractors.
+            </p>
+            <ul class="text-xs font-mono text-[#9AA3AE] space-y-1.5 pt-2 border-t border-[#2E3844]">
+              <li>✓ Homepage Featured Badge</li>
+              <li>✓ Custom Capability Article</li>
+              <li>✓ Exclusive Sector Banner Ads</li>
+              <li>✓ Dedicated Account Manager</li>
+              <li>✓ Multi-User Lead Dashboard</li>
+            </ul>
+          </div>
+          <a
+            href="/rfi?type=PRIME_SPONSOR"
+            class="block w-full text-center py-2 bg-[#C4A15A] text-[#12171C] font-mono text-xs uppercase font-bold hover:bg-white transition-colors"
+          >
+            CONTACT SALES →
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Banner Ad Specifications & Technical Specs -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold font-heading text-[#12171C] border-b border-[#DDD8CE] pb-2">
+        Display Advertising Specifications
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE] space-y-1">
+          <span class="font-bold text-[#12171C] block">TOP LEADERBOARD BANNER</span>
+          <span class="text-[#6B737E]">728 x 90 px (Desktop) / 320 x 50 px (Mobile)</span>
+          <p class="text-[#48525D] font-sans text-[11px]">Placed at top of trade analysis articles and search matrix.</p>
+        </div>
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE] space-y-1">
+          <span class="font-bold text-[#12171C] block">SIDEBAR MEDIUM RECTANGLE</span>
+          <span class="text-[#6B737E]">300 x 250 px / 300 x 600 px Half-Page</span>
+          <p class="text-[#48525D] font-sans text-[11px]">Placed inside company profile sidebars and newsroom index.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Layout>

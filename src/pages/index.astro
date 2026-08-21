@@ -1,0 +1,311 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const suppliers = await getCollection("suppliers");
+const news = await getCollection("news");
+const categories = await getCollection("categories");
+
+const featuredSuppliers = suppliers.map(s => ({
+  slug: s.id,
+  ...s.data
+}));
+
+const featuredNews = news.map(n => ({
+  slug: n.id,
+  ...n.data
+})).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const leadArticle = featuredNews[0];
+const subArticles = featuredNews.slice(1, 4);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Aerospace UAE Directory",
+  "url": "https://aerospaceuae.com",
+  "description": "B2B Directory and Trade Intelligence Portal for UAE Aerospace and Defence Suppliers."
+};
+---
+
+<Layout
+  title="AEROSPACE UAE | B2B Directory & Trade Intelligence"
+  description="The authoritative B2B directory, capability taxonomy, and procurement intelligence portal for UAE aerospace and defence suppliers."
+  jsonLd={jsonLd}
+>
+  <!-- Main Grid Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-12">
+
+    <!-- Block 1: Trade Publication Editorial Banner / Ticker Header -->
+    <section aria-label="Trade Publication Headlines" class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 shadow-xs grid-pattern">
+      <div class="border-b border-[#DDD8CE] pb-4 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+            DEFENCE PROCUREMENT & INDUSTRIAL TAXONOMY
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold font-heading text-[#12171C] mt-1">
+            UAE Aerospace & Defence Supplier Intelligence
+          </h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="/suppliers"
+            className="px-4 py-2.5 bg-[#1E262F] hover:bg-[#927133] text-white font-mono text-xs font-bold uppercase transition-colors"
+          >
+            SEARCH 20+ VERIFIED SUPPLIERS →
+          </a>
+          <a
+            href="/rfi"
+            className="px-4 py-2.5 bg-[#927133] hover:bg-[#6E5322] text-white font-mono text-xs font-bold uppercase transition-colors"
+          >
+            SUBMIT B2B RFI
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono divide-x divide-[#DDD8CE] bg-[#F8F7F4] p-4 border border-[#DDD8CE]">
+        <div class="px-2">
+          <span class="text-[#6B737E] block text-[10px]">VERIFIED PRIMES & MROs</span>
+          <span class="text-lg font-bold text-[#12171C]">8 Key Enterprises</span>
+        </div>
+        <div class="px-2">
+          <span class="text-[#6B737E] block text-[10px]">OFFSET MANDATE (ICV)</span>
+          <span class="text-lg font-bold text-[#12171C]">Tawazun Framework</span>
+        </div>
+        <div class="px-2">
+          <span class="text-[#6B737E] block text-[10px]">CERTIFICATIONS INDEXED</span>
+          <span class="text-lg font-bold text-[#1E5C3D]">AS9100D • CAR 145</span>
+        </div>
+        <div class="px-2">
+          <span class="text-[#6B737E] block text-[10px]">DATA ACCURACY</span>
+          <span class="text-lg font-bold text-[#927133]">100% Sourced</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 2: Newsroom & Trade Intelligence Feature -->
+    <section aria-label="Lead Trade Intelligence" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      {leadArticle && (
+        <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#DDD8CE] p-6 shadow-xs flex flex-col justify-between space-y-6 tech-corner-box">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono border-b border-[#DDD8CE] pb-3">
+              <span class="bg-[#1E262F] text-white px-2 py-0.5 uppercase font-bold">
+                LEAD ANALYSIS • {leadArticle.category}
+              </span>
+              <span class="text-[#6B737E]">{leadArticle.date} • BY {leadArticle.author}</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[#12171C] hover:text-[#927133] transition-colors">
+              <a href={`/news/${leadArticle.slug}`}>
+                {leadArticle.title}
+              </a>
+            </h2>
+
+            <p class="text-base text-[#48525D] font-sans leading-relaxed">
+              {leadArticle.summary}
+            </p>
+
+            <!-- Embedded Data Table Preview -->
+            <div class="bg-[#F8F7F4] border border-[#DDD8CE] p-4 text-xs font-mono space-y-2">
+              <div class="font-bold text-[#12171C] uppercase tracking-wide border-b border-[#DDD8CE] pb-1">
+                KEY DATA MATRIX: TAWAZUN ICV IMPACT
+              </div>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#DDD8CE] text-[#6B737E]">
+                    <th class="py-1">Contractor Tier</th>
+                    <th class="py-1">ICV Score Requirement</th>
+                    <th class="py-1">Local Offset Mandate</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#DDD8CE]">
+                  <tr>
+                    <td class="py-1.5 font-bold">Tier 1 Primes (EDGE, Yahsat)</td>
+                    <td class="py-1.5">≥ 60% In-Country Value</td>
+                    <td class="py-1.5">Direct Local Supply Sourcing</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 font-bold">Tier 2 Specialists (Strata, Sanad)</td>
+                    <td class="py-1.5">≥ 50% In-Country Value</td>
+                    <td class="py-1.5">Subcontracting & Tech Transfer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#DDD8CE] flex justify-between items-center text-xs font-mono">
+            <a href={`/news/${leadArticle.slug}`} class="font-bold text-[#927133] hover:underline flex items-center gap-1">
+              READ FULL PROCUREMENT ANALYSIS ({leadArticle.read_time}) →
+            </a>
+            <span class="text-[#6B737E]">{leadArticle.citations.length} CITATIONS VERIFIED</span>
+          </div>
+        </div>
+      )}
+
+      <!-- Sub-Articles Sidebar Feed -->
+      <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 shadow-xs space-y-6">
+        <h2 class="text-lg font-bold font-heading text-[#12171C] uppercase tracking-wider pb-2 border-b-2 border-[#927133] flex justify-between items-center">
+          <span>TRADE ANALYSIS</span>
+          <a href="/news" class="text-xs font-mono text-[#927133] hover:underline">VIEW ALL</a>
+        </h2>
+
+        <div class="divide-y divide-[#DDD8CE] space-y-4">
+          {subArticles.map((art) => (
+            <article class="pt-4 first:pt-0 space-y-2">
+              <span class="text-[11px] font-mono text-[#927133] uppercase font-bold block">
+                {art.category} • {art.date}
+              </span>
+              <h3 class="text-base font-bold font-heading text-[#12171C] hover:text-[#927133] transition-colors leading-snug">
+                <a href={`/news/${art.slug}`}>
+                  {art.title}
+                </a>
+              </h3>
+              <p class="text-xs text-[#48525D] line-clamp-2">
+                {art.summary}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 3: Primary Directory Showcase Grid -->
+    <section aria-label="UAE Suppliers Directory" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b-2 border-[#1E262F]">
+        <div>
+          <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+            DIRECTORY SHOWCASE
+          </span>
+          <h2 class="text-2xl font-bold font-heading text-[#12171C]">
+            Verified UAE Aerospace & Defence Suppliers
+          </h2>
+        </div>
+        <a
+          href="/suppliers"
+          class="px-4 py-2 bg-[#1E262F] hover:bg-[#927133] text-white font-mono text-xs font-bold uppercase transition-colors"
+        >
+          LAUNCH INTERACTIVE SUPPLIER FINDER MATRIX →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredSuppliers.map((supplier) => (
+          <div className="bg-[#FFFFFF] border border-[#DDD8CE] hover:border-[#927133] p-5 shadow-xs flex flex-col justify-between space-y-4 transition-all tech-corner-box group">
+            <div className="space-y-2">
+              <div className="flex justify-between items-start text-[11px] font-mono border-b border-[#DDD8CE] pb-2">
+                <span className="text-[#927133] font-bold">{supplier.emirate}</span>
+                <span className="bg-[#EFECE6] px-1.5 py-0.5 border border-[#DDD8CE] text-[#12171C]">
+                  {supplier.tier.split(' ')[0]} {supplier.tier.split(' ')[1]}
+                </span>
+              </div>
+
+              <h3 className="text-lg font-bold font-heading text-[#12171C] group-hover:text-[#927133] transition-colors">
+                <a href={`/suppliers/${supplier.slug}`}>
+                  {supplier.name}
+                </a>
+              </h3>
+
+              <p className="text-xs text-[#48525D] line-clamp-3 leading-relaxed">
+                {supplier.summary}
+              </p>
+
+              <div className="pt-2 flex flex-wrap gap-1">
+                {supplier.certifications.slice(0, 2).map((cert) => (
+                  <span key={cert} className="badge-verified text-[10px]">
+                    ✓ {cert}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#DDD8CE] flex items-center justify-between text-xs font-mono">
+              <a
+                href={`/suppliers/${supplier.slug}`}
+                className="text-[#12171C] font-bold hover:text-[#927133] underline"
+              >
+                PROFILE →
+              </a>
+              <a
+                href={`/rfi?supplier=${encodeURIComponent(supplier.name)}`}
+                className="text-[#927133] font-bold hover:underline"
+              >
+                RFI
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Block 4: Capability & Certification Taxonomy Jump -->
+    <section aria-label="Capabilities Taxonomy" class="bg-[#1E262F] text-white p-8 space-y-6 border-t-4 border-[#927133]">
+      <div class="max-w-3xl space-y-2">
+        <span class="text-xs font-mono text-[#C4A15A] uppercase font-bold tracking-widest block">
+          TAXONOMY BREAKDOWN
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold font-heading text-white">
+          Browse Suppliers by Technical Capability Sector
+        </h2>
+        <p class="text-sm text-[#9AA3AE] font-sans">
+          Index of certified UAE suppliers categorized under standard aerospace and defence engineering taxonomies.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((cat) => (
+          <a
+            href={`/categories/${cat.id}`}
+            class="bg-[#141A20] border border-[#2E3844] hover:border-[#C4A15A] p-5 space-y-3 transition-colors block group"
+          >
+            <div className="flex justify-between items-center text-xs font-mono text-[#C4A15A]">
+              <span>CODE: {cat.data.code.toUpperCase()}</span>
+              <span>→</span>
+            </div>
+            <h3 className="text-lg font-bold font-heading text-white group-hover:text-[#C4A15A] transition-colors">
+              {cat.data.name}
+            </h3>
+            <p className="text-xs text-[#9AA3AE] line-clamp-2 leading-relaxed">
+              {cat.data.description}
+            </p>
+            <div className="pt-2 text-[11px] font-mono text-[#9AA3AE]">
+              Standards: {cat.data.key_standards.slice(0, 2).join(' • ')}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Block 5: Lead-Gen & RFI Routing Portal Banner -->
+    <section aria-label="B2B Procurement Dispatch" class="bg-[#FFFFFF] border-2 border-[#927133] p-8 shadow-sm grid-pattern flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <span class="badge-verified text-xs">
+          DIRECT PROCUREMENT ROUTING
+        </span>
+        <h2 class="text-2xl font-bold font-heading text-[#12171C]">
+          Request B2B RFIs & Supplier Capability Verification
+        </h2>
+        <p class="text-sm text-[#48525D] font-sans leading-relaxed">
+          Submit technical specifications, ICV offset inquiries, or quotation requests directly to listed UAE aerospace contractors and certified subcontractors.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <a
+          href="/rfi"
+          class="px-6 py-3 bg-[#927133] hover:bg-[#6E5322] text-white font-mono text-xs font-bold uppercase transition-colors text-center whitespace-nowrap shadow-xs"
+        >
+          SUBMIT SPECIFICATION RFI →
+        </a>
+        <a
+          href="/advertise"
+          class="px-6 py-3 bg-[#1E262F] hover:bg-[#12171C] text-white font-mono text-xs font-bold uppercase transition-colors text-center whitespace-nowrap"
+        >
+          LIST YOUR COMPANY
+        </a>
+      </div>
+    </section>
+
+  </div>
+</Layout>

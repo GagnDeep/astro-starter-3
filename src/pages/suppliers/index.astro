@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SupplierFinder from "../../components/SupplierFinder";
+import { getCollection } from "astro:content";
+
+const rawSuppliers = await getCollection("suppliers");
+const suppliers = rawSuppliers.map(s => ({
+  slug: s.id,
+  ...s.data
+}));
+
+const breadcrumbs = [
+  { name: "Supplier Directory", url: "/suppliers" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "UAE Aerospace & Defence Supplier Directory",
+  "description": "Comprehensive B2B directory of certified aerospace and defence suppliers in the United Arab Emirates.",
+  "url": "https://aerospaceuae.com/suppliers"
+};
+---
+
+<Layout
+  title="UAE B2B Aerospace Supplier Directory & Finder"
+  description="Search and filter verified prime contractors, composite manufacturers, MRO engine specialists, and autonomous system developers in Abu Dhabi and Dubai."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+    <!-- Section Header -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 shadow-xs space-y-2 border-l-4 border-l-[#927133]">
+      <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+        DIRECTORY INDEX & CAPABILITY FINDER
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold font-heading text-[#12171C]">
+        UAE Aerospace & Defence Supplier Matrix
+      </h1>
+      <p class="text-sm text-[#48525D] max-w-3xl leading-relaxed">
+        Filter verified tier-1 prime contractors, AS9100 certified composite manufacturers, engine MRO providers, and autonomous defense developers operating across Abu Dhabi, Al Ain, and Dubai.
+      </p>
+    </div>
+
+    <!-- Client-Side Hydrated Supplier Finder React Component -->
+    <SupplierFinder client:load suppliers={suppliers} />
+  </div>
+</Layout>

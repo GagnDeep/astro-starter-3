@@ -1,87 +1,257 @@
 ---
-import path from "node:path";
 import "../styles/main.css";
-import site from "../../data/site.json";
-import Header from "../components/navigation/header.astro";
-import Footer from "../components/navigation/footer.astro";
-import { SEO } from "astro-seo";
 
-export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
-}
-
-export interface Props {
+interface Props {
   title: string;
-  seo?: SEOProps;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  canonicalUrl?: string;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
+  breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
+const {
+  title,
+  description = "AEROSPACE UAE is the authoritative B2B directory, capability taxonomy, and procurement intelligence portal for UAE aerospace and defence suppliers.",
+  image = "/og-default.png",
+  type = "website",
+  canonicalUrl = Astro.url.href,
+  jsonLd,
+  breadcrumbs = []
+} = Astro.props;
 
-let pageTitle = "";
-if (!title) {
-  pageTitle = site.site_title;
-} else if (Astro.url.pathname === "/") {
-  pageTitle = title;
-} else {
-  pageTitle = `${title} | ${site.site_title}`;
-}
+const siteTitle = "AEROSPACE UAE | B2B Aerospace & Defence Supplier Directory";
+const fullTitle = title.includes("AEROSPACE UAE") ? title : `${title} | AEROSPACE UAE`;
 
-const description = seo?.page_description ?? site.description;
-const image = seo?.featured_image ?? site.image;
-const imagePath = path.join(baseUrl, image);
-const imageAlt = seo?.featured_image_alt ?? site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+// Standard Base JSON-LD for Organization
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Aerospace UAE Directory & Trade Intelligence",
+  "url": "https://aerospaceuae.com",
+  "logo": "https://aerospaceuae.com/images/aerospace-uae-logo.png",
+  "description": "B2B supplier directory, capability taxonomy, and procurement intelligence for the United Arab Emirates aerospace and defence industry.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Abu Dhabi",
+    "addressCountry": "AE"
+  }
+};
+
+const breadcrumbJsonLd = breadcrumbs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((b, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 1,
+    "name": b.name,
+    "item": `https://aerospaceuae.com${b.url}`
+  }))
+} : null;
+
+const allJsonLd = Array.isArray(jsonLd)
+  ? [orgJsonLd, ...jsonLd, ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : [])]
+  : [orgJsonLd, ...(jsonLd ? [jsonLd] : []), ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : [])];
+
+const currentDate = new Date().toLocaleDateString('en-GB', {
+  weekday: 'short',
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+}).toUpperCase();
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+<!usr/bin/env html>
+<html lang="en" class="h-full bg-[#F8F7F4] text-[#181E24]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
 
-    <SEO
-      noindex={seo?.no_index || false}
-      title={pageTitle}
-      description={description}
-      canonical={canonicalURL.toString()}
-      openGraph={{
-        basic: {
-          title: pageTitle,
-          url: baseUrl?.toString(),
-          type: seo?.open_graph_type || "website",
-          image: imagePath,
-        },
-        optional: { description },
-        image: { url: imagePath, alt: imageAlt },
-      }}
-      twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
-        card: "summary_large_image",
-      }}
-    />
-  </head>
-  <body class="flex flex-col min-h-screen">
-    <Header />
-    <main class="flex-1">
-      <slot />
-    </main>
-    <Footer />
-    <script>
-      if (window.inEditorMode) {
-        import("../scripts/register-components.ts").catch((error) => {
-          console.warn("Failed to load CloudCannon component registration:", error);
-        });
-      }
-    </script>
-  </body>
+  <!-- Primary Meta Tags -->
+  <title>{fullTitle}</title>
+  <meta name="title" content={fullTitle} />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.url)} />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content={canonicalUrl} />
+  <meta property="twitter:title" content={fullTitle} />
+  <meta property="twitter:description" content={description} />
+  <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+  <!-- RSS Link -->
+  <link rel="alternate" type="application/rss+xml" title="AEROSPACE UAE Intelligence Feed" href="/rss.xml" />
+
+  <!-- JSON-LD Structured Data -->
+  {allJsonLd.map((data) => (
+    <script type="application/ld+json" set:html={JSON.stringify(data)} />
+  ))}
+</head>
+
+<body class="flex flex-col min-h-screen font-sans bg-[#F8F7F4] text-[#181E24] antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-[#141A20] focus:text-[#F4F3EF] focus:border-2 focus:border-[#927133]">
+    Skip to main content
+  </a>
+
+  <!-- Top Industry Status Bar -->
+  <header class="w-full bg-[#141A20] text-[#9AA3AE] border-b border-[#2E3844] text-xs py-1.5 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-4 divide-x divide-[#2E3844]">
+        <span class="font-mono text-[#F4F3EF] font-semibold">{currentDate}</span>
+        <span class="pl-4 font-mono text-[#C4A15A]">LAT 24.4539° N / LON 54.3773° E</span>
+        <span class="pl-4 hidden md:inline text-[#9AA3AE]">UAE DEFENCE & AEROSPACE INDUSTRIAL INDEX</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <a href="/rfi" class="text-[#C4A15A] hover:underline flex items-center gap-1 font-semibold">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#927133]"></span>
+          B2B RFI DISPATCH PORTAL
+        </a>
+        <a href="/rss.xml" class="hover:text-white transition-colors">RSS FEED</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Header -->
+  <div class="w-full bg-[#1E262F] text-white border-b-2 border-[#927133] shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Logo Branding -->
+        <div>
+          <a href="/" class="group flex flex-col">
+            <span class="font-brand-title text-2xl sm:text-3xl font-extrabold tracking-wider text-[#F4F3EF] group-hover:text-[#C4A15A] transition-colors">
+              AEROSPACE UAE
+            </span>
+            <span class="text-xs font-mono tracking-widest text-[#9AA3AE] uppercase">
+              B2B Directory & Trade Intelligence Directory • Abu Dhabi / Dubai
+            </span>
+          </a>
+        </div>
+
+        <!-- Primary Trade Menu -->
+        <nav aria-label="Main Navigation" class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+          <a href="/" class="px-3 py-1.5 rounded hover:bg-[#2E3844] hover:text-[#C4A15A] transition-colors">
+            Home
+          </a>
+          <a href="/suppliers" class="px-3 py-1.5 rounded hover:bg-[#2E3844] hover:text-[#C4A15A] transition-colors">
+            Supplier Finder
+          </a>
+          <a href="/categories" class="px-3 py-1.5 rounded hover:bg-[#2E3844] hover:text-[#C4A15A] transition-colors">
+            Capability Taxonomy
+          </a>
+          <a href="/news" class="px-3 py-1.5 rounded hover:bg-[#2E3844] hover:text-[#C4A15A] transition-colors">
+            Trade Analysis
+          </a>
+          <a href="/rfi" class="px-3 py-1.5 rounded bg-[#927133] hover:bg-[#6E5322] text-white transition-colors font-bold">
+            Submit RFI
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs Bar if available -->
+  {breadcrumbs.length > 0 && (
+    <nav aria-label="Breadcrumb" class="bg-[#EFECE6] border-b border-[#DDD8CE] py-2 px-4 sm:px-8 text-xs font-mono">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 flex-wrap text-[#48525D]">
+        <a href="/" class="hover:text-[#12171C] underline">HOME</a>
+        {breadcrumbs.map((b) => (
+          <>
+            <span>/</span>
+            <a href={b.url} class="hover:text-[#12171C] font-semibold text-[#12171C] underline">
+              {b.name.toUpperCase()}
+            </a>
+          </>
+        ))}
+      </div>
+    </nav>
+  )}
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="flex-grow">
+    <slot />
+  </main>
+
+  <!-- Technical Trade Footer -->
+  <footer class="w-full bg-[#141A20] text-[#9AA3AE] border-t-4 border-[#927133] text-xs font-mono py-12 px-4 sm:px-8 mt-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Col 1: Brand & Sourcing Statement -->
+      <div class="md:col-span-1 space-y-3">
+        <h2 class="font-brand-title text-lg font-bold text-white tracking-wider">AEROSPACE UAE</h2>
+        <p class="text-[#9AA3AE] leading-relaxed font-sans text-xs">
+          The authoritative B2B directory and procurement intelligence platform for United Arab Emirates aerospace, defence, and space OEMs and tier-1 suppliers.
+        </p>
+        <div class="pt-2 text-[11px] text-[#C4A15A]">
+          DATA PROVENANCE: 100% PUBLIC SOURCE VERIFIED
+        </div>
+      </div>
+
+      <!-- Col 2: Directory Sections -->
+      <div>
+        <h3 class="text-white font-bold uppercase tracking-wider mb-3 pb-1 border-b border-[#2E3844]">
+          Directory Taxonomy
+        </h3>
+        <ul class="space-y-2 text-xs font-sans">
+          <li><a href="/suppliers" class="hover:text-[#C4A15A] transition-colors">All Listed UAE Suppliers</a></li>
+          <li><a href="/categories/aerostructures-composites" class="hover:text-[#C4A15A] transition-colors">Aerostructures & Composites</a></li>
+          <li><a href="/categories/engine-component-mro" class="hover:text-[#C4A15A] transition-colors">Engine & Subsystem MRO</a></li>
+          <li><a href="/categories/autonomous-uav" class="hover:text-[#C4A15A] transition-colors">Autonomous UAVs & Systems</a></li>
+          <li><a href="/categories/defense-electronics-c4isr" class="hover:text-[#C4A15A] transition-colors">Electronics & C4ISR</a></li>
+          <li><a href="/categories/space-satcom" class="hover:text-[#C4A15A] transition-colors">Space & Satcom Systems</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Research & Commercial -->
+      <div>
+        <h3 class="text-white font-bold uppercase tracking-wider mb-3 pb-1 border-b border-[#2E3844]">
+          Publication & B2B Services
+        </h3>
+        <ul class="space-y-2 text-xs font-sans">
+          <li><a href="/news" class="hover:text-[#C4A15A] transition-colors">Trade Procurement News</a></li>
+          <li><a href="/rfi" class="hover:text-[#C4A15A] transition-colors">Submit B2B RFI Request</a></li>
+          <li><a href="/advertise" class="hover:text-[#C4A15A] transition-colors">Listing Tiers & Sponsorship</a></li>
+          <li><a href="/about" class="hover:text-[#C4A15A] transition-colors">Fact-Checking & Sourcing Policy</a></li>
+          <li><a href="/research/landscape" class="hover:text-[#C4A15A] transition-colors">Competitor Directory Landscape</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Commercial & Legal Notice -->
+      <div class="space-y-3">
+        <h3 class="text-white font-bold uppercase tracking-wider mb-3 pb-1 border-b border-[#2E3844]">
+          Commercial Model
+        </h3>
+        <p class="text-xs text-[#9AA3AE] font-sans leading-relaxed">
+          Revenue is generated through verified supplier listings, targeted trade advertising, corporate sponsorship, and B2B RFI lead routing.
+        </p>
+        <div class="p-2.5 bg-[#1E262F] border border-[#2E3844] text-[11px] font-mono">
+          COORDINATES: ABU DHABI HQ (24.4539° N, 54.3773° E)
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-[#2E3844] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div>
+        © {new Date().getFullYear()} AEROSPACEUAE.COM. ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex gap-4">
+        <a href="/about" class="hover:underline">Methodology</a>
+        <span>•</span>
+        <a href="/advertise" class="hover:underline">Commercial Policy</a>
+        <span>•</span>
+        <a href="/rss.xml" class="hover:underline">RSS Feed</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

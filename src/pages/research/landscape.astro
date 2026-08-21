@@ -1,0 +1,135 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const breadcrumbs = [
+  { name: "Research", url: "/research" },
+  { name: "Competitor Directory Landscape", url: "/research/landscape" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "UAE Aerospace Directory Competitor Landscape & SEO Query Strategy Report",
+  "description": "Comparative benchmark of 6 existing defense directories (TIP Directory, Janes, Shephard, Defense News, AINonline, Arabian Aerospace) and targeted UAE aerospace SEO queries.",
+  "url": "https://aerospaceuae.com/research/landscape"
+};
+---
+
+<Layout
+  title="Competitor Directory Landscape & SEO Strategy Report"
+  description="Analysis of 6 existing regional defense directories and target SEO queries worth owning for UAE aerospace B2B suppliers."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-10">
+
+    <!-- Header -->
+    <div class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 sm:p-8 shadow-xs space-y-4 tech-corner-box">
+      <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+        RESEARCH REPORT & COMPETITOR BENCHMARK
+      </span>
+      <h1 class="text-3xl font-extrabold font-heading text-[#12171C]">
+        UAE Aerospace Directory Landscape & SEO Map
+      </h1>
+      <p class="text-sm text-[#48525D] font-sans leading-relaxed">
+        A strategic market assessment benchmarking existing regional defence portals against AEROSPACEUAE.COM’s zero-fabrication, capability-indexed architecture.
+      </p>
+    </div>
+
+    <!-- Competitor Directories Matrix -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs space-y-6">
+      <h2 class="text-xl font-bold font-heading text-[#12171C] border-b border-[#DDD8CE] pb-2">
+        Benchmarking 6 Competitor Directories & Portals
+      </h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-sans border-collapse">
+          <thead>
+            <tr class="bg-[#1E262F] text-white font-mono uppercase text-[11px]">
+              <th class="p-2.5">Competitor Portal</th>
+              <th class="p-2.5">Target Audience</th>
+              <th class="p-2.5">Strengths</th>
+              <th class="p-2.5">Market Limitations / Gaps</th>
+              <th class="p-2.5">AerospaceUAE Advantage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#DDD8CE]">
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">Tawazun TIP Directory</td>
+              <td class="p-2.5 text-[#48525D]">TIP Tenants & Offsets</td>
+              <td class="p-2.5 text-[#48525D]">Official government tenant list</td>
+              <td class="p-2.5 text-[#48525D]">Static text list; lacks AS9100/CAR 145 filtering & RFI routing</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">Interactive multi-filter & RFI dispatch</td>
+            </tr>
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">Janes Defence Industry</td>
+              <td class="p-2.5 text-[#48525D]">Institutional Intelligence</td>
+              <td class="p-2.5 text-[#48525D]">Deep order books & military platforms</td>
+              <td class="p-2.5 text-[#48525D]">Expensive paywall; lacks local SME sub-tier granularity</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">Free open-access B2B taxonomy</td>
+            </tr>
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">Shephard Defence Insight</td>
+              <td class="p-2.5 text-[#48525D]">Program Managers</td>
+              <td class="p-2.5 text-[#48525D]">Airframe & program tracking</td>
+              <td class="p-2.5 text-[#48525D]">Directory is secondary; limited Tawazun ICV tracking</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">ICV & offset policy focus</td>
+            </tr>
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">Defense News / C4ISRNET</td>
+              <td class="p-2.5 text-[#48525D]">Global Defense Executives</td>
+              <td class="p-2.5 text-[#48525D]">High editorial authority & reach</td>
+              <td class="p-2.5 text-[#48525D]">Global scope; lacks dedicated UAE supplier index</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">100% UAE-focused depth</td>
+            </tr>
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">AINonline (Aviation Int.)</td>
+              <td class="p-2.5 text-[#48525D]">Business Aviation Executives</td>
+              <td class="p-2.5 text-[#48525D]">Airshow daily reporting</td>
+              <td class="p-2.5 text-[#48525D]">Limited military aerospace supplier taxonomy</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">Dual Commercial + Military taxonomy</td>
+            </tr>
+            <tr class="hover:bg-[#F8F7F4]">
+              <td class="p-2.5 font-bold text-[#12171C] font-mono">Arabian Aerospace</td>
+              <td class="p-2.5 text-[#48525D]">Regional Industry Trade</td>
+              <td class="p-2.5 text-[#48525D]">Strong regional readership</td>
+              <td class="p-2.5 text-[#48525D]">Listings are basic ads without citation standards</td>
+              <td class="p-2.5 font-bold text-[#1E5C3D]">Cited capabilities & [NEEDS CONFIRMATION] rigor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Targeted SEO Queries Strategy -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold font-heading text-[#12171C] border-b border-[#DDD8CE] pb-2">
+        High-Intent Search Queries Strategy
+      </h2>
+
+      <p class="text-xs text-[#48525D] font-sans leading-relaxed">
+        AEROSPACEUAE.COM is engineered to rank organically for core high-intent B2B procurement queries:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE]">
+          <span class="text-[#927133] font-bold block">`uae defence suppliers directory`</span>
+          <span class="text-[#6B737E] text-[11px]">Primary Directory Index</span>
+        </div>
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE]">
+          <span class="text-[#927133] font-bold block">`as9100 certified aerospace abu dhabi`</span>
+          <span class="text-[#6B737E] text-[11px]">Strata & Suppliers Profiles</span>
+        </div>
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE]">
+          <span class="text-[#927133] font-bold block">`tawazun offset ICV program suppliers`</span>
+          <span class="text-[#6B737E] text-[11px]">Tawazun Offset Analysis</span>
+        </div>
+        <div class="p-3 bg-[#F8F7F4] border border-[#DDD8CE]">
+          <span class="text-[#927133] font-bold block">`sanad engine mro contract list`</span>
+          <span class="text-[#6B737E] text-[11px]">Sanad Group Profile</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Layout>

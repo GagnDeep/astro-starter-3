@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShortfallCalculator from '../components/calculators/ShortfallCalculator.astro';
+
+const title = "Retirement Planning & Strategies";
+const description = "Clear, credible, plain-spoken retirement planning resources. Discover if you are on track, test the 4% rule, and understand exact tax thresholds.";
+---
+
+<Layout title={title} description={description}>
+
+  {/* Planner-First Top Section (Replacing standard hero) */}
+  <section class="bg-[var(--color-forest-900)] text-white pt-16 pb-24 px-6 border-b-8 border-[var(--color-terra-500)]">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12 text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-serif mb-6 leading-tight">
+          Are you on track to replace your income?
+        </h1>
+        <p class="text-lg md:text-xl text-[var(--color-sand-100)] font-sans">
+          The math of retirement isn't a secret. Start by calculating your shortfall below, then dive into the exact thresholds, rules, and withdrawal strategies you need. No fear, no sales pitches.
+        </p>
+      </div>
+
+      <div class="text-[var(--color-ink-900)]">
+        <ShortfallCalculator />
+      </div>
+    </div>
+  </section>
+
+  {/* Block 2: The Core Mechanics (Earning its scroll) */}
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-serif text-[var(--color-forest-900)] mb-4">The Mechanics of Retirement</h2>
+        <p class="text-lg text-[var(--color-ink-600)] max-w-2xl mx-auto">Mastering retirement means understanding three core levers: how much you save, how it grows, and how taxes apply when you take it out.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-8 bg-[var(--color-sand-50)] rounded border border-[var(--color-sand-100)] hover:shadow-md transition-shadow">
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)] mb-3">1. Tax Thresholds & Limits</h3>
+          <p class="text-[var(--color-ink-600)] text-sm mb-4 leading-relaxed">
+            Every dollar matters. Understand exactly how much you can shelter in IRAs and 401(k)s this tax year, including phase-outs and catch-up rules. Learn the order of operations for your money.
+          </p>
+          <a href="/articles/401k-vs-ira" class="text-[var(--color-terra-600)] font-medium text-sm hover:underline">Read the 401(k) vs IRA Guide &rarr;</a>
+        </div>
+        <div class="p-8 bg-[var(--color-sand-50)] rounded border border-[var(--color-sand-100)] hover:shadow-md transition-shadow">
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)] mb-3">2. Withdrawal Rules (UK)</h3>
+          <p class="text-[var(--color-ink-600)] text-sm mb-4 leading-relaxed">
+            The Lifetime Allowance (LTA) has been abolished, but new caps on tax-free cash have taken its place. Navigate the 2024/25 changes to protect your estate.
+          </p>
+          <a href="/articles/what-is-the-lifetime-allowance" class="text-[var(--color-terra-600)] font-medium text-sm hover:underline">Read the LTA Guide &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Block 3: Recent Deep Dives */}
+  <section class="py-20 px-6 bg-[var(--color-sand-50)] border-t border-[var(--color-sand-100)]">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="text-3xl font-serif text-[var(--color-forest-900)]">Essential Reading</h2>
+        <a href="/articles" class="text-[var(--color-terra-600)] font-medium hover:underline">View all guides</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <a href="/articles/what-is-the-lifetime-allowance" class="block bg-white p-6 rounded border border-[var(--color-sand-100)] hover:border-[var(--color-forest-900)] transition-colors">
+          <h3 class="text-lg font-serif text-[var(--color-forest-900)] mb-2">What is the Lifetime Allowance in 2024?</h3>
+          <p class="text-[var(--color-ink-600)] text-sm">The exact math for protecting your pension pot under the new LSA and LSDBA rules.</p>
+        </a>
+        <a href="/articles/401k-vs-ira" class="block bg-white p-6 rounded border border-[var(--color-sand-100)] hover:border-[var(--color-forest-900)] transition-colors">
+          <h3 class="text-lg font-serif text-[var(--color-forest-900)] mb-2">401(k) vs IRA: Which Should You Fund First?</h3>
+          <p class="text-[var(--color-ink-600)] text-sm">A mathematical look at the employer match, fees, and the ultimate order of operations for your savings.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

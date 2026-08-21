@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TaxThresholdCalculator from '../../components/calculators/TaxThresholdCalculator.astro';
+
+const title = "401(k) vs. IRA: The Ultimate Order of Operations";
+const description = "Don't guess where to put your retirement money. Follow this mathematical order of operations between 401(k)s, IRAs, and HSAs to maximize tax efficiency and employer matches.";
+const publishDate = "2024-03-15";
+---
+
+<Layout title={title} description={description} type="article" publishDate={publishDate}>
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <header class="mb-12 border-b border-[var(--color-sand-100)] pb-8">
+      <h1 class="text-4xl md:text-5xl font-serif text-[var(--color-forest-900)] mb-4">{title}</h1>
+      <p class="text-[var(--color-ink-600)] mb-6 text-xl leading-relaxed">Where should your next dollar go? We break down the exact mathematical hierarchy for funding your 401(k), IRA, and HSA in 2024.</p>
+      <div class="flex items-center text-sm text-[var(--color-ink-600)] space-x-6">
+        <span>Published: {publishDate}</span>
+        <span>Next Review: 2024-12-01</span>
+      </div>
+    </header>
+
+    <div class="prose max-w-none">
+      <p>A common dilemma for new investors is deciding where to direct their savings. <em>"Should I max out my 401(k) first? What about a Roth IRA?"</em></p>
+
+      <p>The answer is not a matter of preference; it is a matter of mathematics. Because different accounts offer different tax advantages, fee structures, and contribution limits, there is an optimal sequence to funding them. Here is the definitive order of operations for your retirement dollars in 2024.</p>
+
+      <h2>The Order of Operations</h2>
+
+      <div class="bg-[var(--color-sand-50)] border-l-4 border-[var(--color-terra-500)] p-6 my-8">
+        <ol class="mb-0 space-y-4">
+          <li><strong>Step 1: 401(k) up to the employer match.</strong> This is free money. A 100% immediate return on your investment. Never skip this.</li>
+          <li><strong>Step 2: Max out an HSA (if eligible).</strong> The Health Savings Account is the only account with triple-tax benefits (tax-deductible contributions, tax-free growth, tax-free withdrawals for medical expenses).</li>
+          <li><strong>Step 3: Max out an IRA.</strong> Usually a Roth IRA for low-to-middle earners, or a Traditional IRA (if deductible) for high earners. IRAs generally have much lower fees and better investment choices than a standard 401(k).</li>
+          <li><strong>Step 4: Return to the 401(k) and max it out.</strong> If you still have money to save after maxing your IRA, go back and fill up the remaining space in your 401(k) up to the $23,000 limit.</li>
+          <li><strong>Step 5: Taxable Brokerage or Mega Backdoor Roth.</strong> For extreme savers who have exhausted all tax-advantaged space.</li>
+        </ol>
+      </div>
+
+      <h2>Understanding the Limits (2024)</h2>
+      <p>Before executing the plan, you must know your ceilings. Below are the confirmed IRS limits for the 2024 tax year.</p>
+
+      <div class="my-8">
+        <TaxThresholdCalculator />
+      </div>
+
+      <h2>Honest Trade-Offs: The 401(k) vs IRA Debate</h2>
+      <p>Why pivot to an IRA in Step 3 instead of just finishing out the 401(k)?</p>
+      <p><strong>Fees and Choices:</strong> Employer 401(k) plans are often administered by companies that charge high administrative fees and limit your investment choices to a handful of mutual funds (which may also have high expense ratios). An IRA, opened at a brokerage like Vanguard, Fidelity, or Schwab, gives you access to the entire stock market, including zero-fee index funds.</p>
+      <p>The trade-off is discipline. A 401(k) deducts straight from your paycheck, hiding the money before you can spend it. An IRA requires you to actively transfer funds from your checking account.</p>
+
+      <h2>Common Mistakes to Avoid</h2>
+      <ul>
+        <li><strong>Overcontributing to the IRA:</strong> If your Modified Adjusted Gross Income (MAGI) is over $161,000 (Single) in 2024, you cannot contribute directly to a Roth IRA. You must use the Backdoor Roth method. <span class="bg-yellow-100 text-yellow-800 px-1 rounded text-sm">[NEEDS CONFIRMATION on pro-rata rule caveats for specific state taxes]</span>.</li>
+        <li><strong>Leaving IRA money in cash:</strong> An IRA is an account, not an investment. You must log in and buy an index fund or ETF. Uninvested cash will not grow for retirement.</li>
+        <li><strong>Ignoring vesting schedules:</strong> If you leave your job before your employer match "vests," you forfeit that free money. Understand your company's vesting schedule.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-6 my-8">
+        <div>
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)]">What if my 401(k) has excellent, low-fee options?</h3>
+          <p>If you are lucky enough to have an institutional-class 401(k) with near-zero fees (like the Thrift Savings Plan for federal employees), the gap between Step 3 and Step 4 closes. It may be simpler to just max the 401(k) entirely before opening an IRA.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)]">Does a Roth 401(k) change the order?</h3>
+          <p>No. The tax treatment (Traditional vs. Roth) is a separate decision from the account type (401k vs. IRA). You should still secure the match first, regardless of whether you choose the Roth or Traditional flavor of the 401(k).</p>
+        </div>
+      </div>
+
+      <hr class="my-12" />
+
+      <h2>Further Reading</h2>
+      <ul>
+        <li><a href="/articles/what-is-the-lifetime-allowance">Understanding the Lifetime Allowance</a></li>
+        <li><a href="/">Institute of Retirement Homepage</a></li>
+      </ul>
+    </div>
+  </article>
+</Layout>

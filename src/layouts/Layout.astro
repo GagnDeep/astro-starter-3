@@ -1,87 +1,81 @@
 ---
-import path from "node:path";
-import "../styles/main.css";
-import site from "../../data/site.json";
-import Header from "../components/navigation/header.astro";
-import Footer from "../components/navigation/footer.astro";
-import { SEO } from "astro-seo";
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/main.css';
 
-export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	type?: string;
+	publishDate?: string;
 }
 
-export interface Props {
-  title: string;
-  seo?: SEOProps;
-}
+const {
+	title,
+	description,
+	image = '/siteicon.png',
+	type = 'website',
+	publishDate
+} = Astro.props;
 
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
-
-let pageTitle = "";
-if (!title) {
-  pageTitle = site.site_title;
-} else if (Astro.url.pathname === "/") {
-  pageTitle = title;
-} else {
-  pageTitle = `${title} | ${site.site_title}`;
-}
-
-const description = seo?.page_description ?? site.description;
-const image = seo?.featured_image ?? site.image;
-const imagePath = path.join(baseUrl, image);
-const imageAlt = seo?.featured_image_alt ?? site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/siteicon.png" />
+		<meta name="generator" content={Astro.generator} />
 
-    <SEO
-      noindex={seo?.no_index || false}
-      title={pageTitle}
-      description={description}
-      canonical={canonicalURL.toString()}
-      openGraph={{
-        basic: {
-          title: pageTitle,
-          url: baseUrl?.toString(),
-          type: seo?.open_graph_type || "website",
-          image: imagePath,
-        },
-        optional: { description },
-        image: { url: imagePath, alt: imageAlt },
-      }}
-      twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
-        card: "summary_large_image",
-      }}
-    />
-  </head>
-  <body class="flex flex-col min-h-screen">
-    <Header />
-    <main class="flex-1">
-      <slot />
-    </main>
-    <Footer />
-    <script>
-      if (window.inEditorMode) {
-        import("../scripts/register-components.ts").catch((error) => {
-          console.warn("Failed to load CloudCannon component registration:", error);
-        });
-      }
-    </script>
-  </body>
+		<!-- Primary Meta Tags -->
+		<title>{title} | Institute of Retirement</title>
+		<meta name="title" content={`${title} | Institute of Retirement`} />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+		<!-- JSON-LD -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": type === 'article' ? 'Article' : 'WebSite',
+			"headline": title,
+			"description": description,
+			"url": canonicalURL,
+			"publisher": {
+				"@type": "Organization",
+				"name": "Institute of Retirement",
+				"logo": {
+					"@type": "ImageObject",
+					"url": new URL("/siteicon.png", Astro.site)
+				}
+			},
+			...(publishDate && { "datePublished": publishDate })
+		})} />
+	</head>
+	<body class="flex flex-col min-h-screen bg-[var(--color-sand-50)] text-[var(--color-ink-900)] selection:bg-[var(--color-terra-500)] selection:text-white">
+		<Header />
+
+		<main id="main-content" class="flex-grow">
+			<slot />
+		</main>
+
+		<Footer />
+	</body>
 </html>

@@ -1,4 +1,26 @@
 @import "tailwindcss";
+@import "@fontsource/crimson-pro/400.css";
+@import "@fontsource/crimson-pro/600.css";
+@import "@fontsource/crimson-pro/700.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/public-sans/700.css";
+
+@theme {
+  --font-sans: "Public Sans", sans-serif;
+  --font-serif: "Crimson Pro", serif;
+
+  --color-forest-900: #1a3628;
+  --color-forest-800: #244b38;
+  --color-forest-700: #2d5a44;
+  --color-terra-600: #d46342;
+  --color-terra-500: #e27555;
+  --color-sand-100: #f5f3ef;
+  --color-sand-50: #faf9f6;
+  --color-ink-900: #1c1917;
+  --color-ink-600: #57534e;
+}
 
 @layer base {
   * {
@@ -8,15 +30,18 @@
   }
 
   html {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: var(--color-sand-50);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-forest-900);
   }
 
   main {
     min-height: 100vh;
-  }
-
-  img {
-    object-fit: cover;
   }
 }
 
@@ -25,99 +50,93 @@
   .prose h2,
   .prose h3,
   .prose h4 {
-    font-weight: 500;
-    margin-bottom: 0.5rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
     text-wrap: balance;
     line-height: 1.2;
-    max-width: 72ch;
+    max-width: 65ch;
   }
-  .prose h1 { font-size: 2rem; }
-  .prose h2 { font-size: 1.75rem; }
-  .prose h3 { font-size: 1.5rem; }
-  .prose h4 { font-size: 1.25rem; }
+  .prose h1 { font-size: 2.25rem; margin-top: 2rem; }
+  .prose h2 { font-size: 1.75rem; margin-top: 2rem; }
+  .prose h3 { font-size: 1.5rem; margin-top: 1.5rem; }
+  .prose h4 { font-size: 1.25rem; margin-top: 1.5rem; }
 
   .prose p,
   .prose a,
   .prose ol li,
   .prose ul li {
     line-height: 1.75;
-    max-width: 72ch;
+    max-width: 65ch;
     text-wrap: pretty;
   }
   .prose p,
   .prose ol,
   .prose ul {
     margin-bottom: 1.5rem;
+    color: var(--color-ink-600);
   }
   .prose li p {
     margin-bottom: 0.125rem;
   }
   .prose li {
     margin-bottom: 0.25rem;
-    max-width: fit-content;
   }
   .prose blockquote {
     font-style: italic;
-    border-left: 5px solid #000;
-    padding-inline: 1rem;
+    border-left: 4px solid var(--color-terra-500);
+    padding-left: 1.5rem;
     margin-inline: 0;
-    margin-block: 1rem;
+    margin-block: 1.5rem;
+    color: var(--color-ink-900);
   }
   .prose ul li {
-    margin-inline: 1rem;
+    margin-left: 1.5rem;
     padding-block: 0.125rem;
     list-style: disc;
   }
   .prose ol li {
     list-style-type: decimal;
     padding-block: 0.125rem;
-    margin-inline: 1rem;
+    margin-left: 1.5rem;
   }
   .prose a {
-    color: #034ad8;
+    color: var(--color-terra-600);
     text-decoration: underline;
-    text-underline-offset: 0.1rem;
-    cursor: pointer;
+    text-underline-offset: 0.2rem;
+    transition: color 0.2s ease;
   }
-  .prose sup { vertical-align: super; font-size: smaller; }
-  .prose sub { vertical-align: sub; font-size: smaller; }
+  .prose a:hover {
+    color: var(--color-terra-500);
+  }
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    text-align: left;
   }
-  .prose table p { margin-bottom: 0; padding-block: 0.5rem; }
+  .prose th {
+    background-color: var(--color-forest-900);
+    color: white;
+    font-weight: 500;
+  }
   .prose th,
   .prose td {
-    border: 1px solid #e5e5e5;
-    padding: 0.5rem;
+    border: 1px solid var(--color-sand-100);
+    padding: 0.75rem 1rem;
   }
-  .prose thead { background-color: #f5f5f5; }
+  .prose tr:nth-child(even) {
+    background-color: var(--color-sand-50);
+  }
   .prose img {
     max-width: 100%;
     height: auto;
-    margin: 1rem auto;
+    margin: 2rem 0;
+    border-radius: 0.375rem;
   }
   .prose hr {
     border: 0;
-    border-top: 1px solid #d4d4d4;
-    margin: 1.5rem 0;
-  }
-  .prose pre {
-    margin-block: 1.5rem;
-    padding: 1rem;
-  }
-  .prose p > code,
-  .prose li > code {
-    background-color: #f5f5f5;
-    color: inherit;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
+    border-top: 1px solid var(--color-sand-100);
+    margin: 2rem 0;
   }
 }
-
-/* CloudCannon content editor alignment classes */
-.align-left { text-align: left; }
-.align-center { text-align: center; }
-.align-right { text-align: right; }
-.align-justify { text-align: justify; }

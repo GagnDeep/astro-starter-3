@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="CablePassport | EU Digital Product Passport Compliance for Cables" description="Authoritative reference and tooling for the cable industry's transition to EU Digital Product Passports.">
+  <div class="flex flex-col gap-12 max-w-5xl mx-auto">
+    <header class="border-l-4 border-accent-base pl-6 py-2">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl mb-4 leading-tight">Navigating the <span class="text-accent-base">EU Digital Product Passport</span> for Cables.</h1>
+      <p class="text-xl text-content-muted max-w-3xl">The ESPR mandate requires granular material and lifecycle tracking. We provide the reference library, taxonomy, and technical tools to build your compliance architecture before the deadline.</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section class="bg-surface-alt p-8 rounded border border-border-base">
+        <h2 class="text-2xl mb-4 flex items-center gap-2">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-accent-base">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <circle cx="8" cy="12" r="2" fill="currentColor"/>
+            <circle cx="16" cy="12" r="2" fill="currentColor"/>
+            <circle cx="12" cy="8" r="2" fill="currentColor"/>
+            <circle cx="12" cy="16" r="2" fill="currentColor"/>
+          </svg>
+          Authoritative Reference
+        </h2>
+        <p class="mb-6 text-content-muted">Over 20 detailed specifications covering data models, material schemas, and integration patterns required for ESPR compliance.</p>
+        <a href="/reference" class="inline-block bg-surface-invert text-content-invert px-6 py-2 font-medium hover:bg-accent-base transition-colors">Browse Library &rarr;</a>
+      </section>
+
+      <section class="bg-surface-alt p-8 rounded border border-border-base">
+        <h2 class="text-2xl mb-4 flex items-center gap-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-accent-base">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 8H17M7 12H17M7 16H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Compliance Tooling
+        </h2>
+        <p class="mb-6 text-content-muted">Validate schemas, calculate implementation deadlines, and track material origins with our suite of verified, logic-driven tools.</p>
+        <a href="/tools" class="inline-block bg-surface-invert text-content-invert px-6 py-2 font-medium hover:bg-accent-base transition-colors">Access Tools &rarr;</a>
+      </section>
+    </div>
+  </div>
+</Layout>

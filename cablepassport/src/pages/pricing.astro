@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="Pricing | CablePassport" description="Transparent pricing for our ESPR compliance tools and APIs.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6">Pricing</h1>
+    <p class="text-xl text-content-muted mb-12">Access the reference library for free. Upgrade to unlock API access and batch validation tools for your Digital Product Passport pipeline.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-surface-base border border-border-base rounded p-8 flex flex-col">
+        <h2 class="text-2xl font-display mb-2">Reference Access</h2>
+        <p class="text-4xl font-bold mb-6">Free</p>
+        <p class="text-content-muted mb-8 flex-grow">Full access to our regulatory reference library, basic tools, and glossary.</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> 20+ Reference Specifications</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> Basic Schema Checker</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> Public Deadline Calculator</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> No credit card required</li>
+        </ul>
+        <Button variant="secondary" class="w-full">Get Started</Button>
+      </div>
+
+      <div class="bg-surface-alt border-2 border-accent-base rounded p-8 flex flex-col relative">
+        <div class="absolute top-0 right-0 bg-accent-base text-content-invert text-xs font-bold px-3 py-1 uppercase rounded-bl">Enterprise</div>
+        <h2 class="text-2xl font-display mb-2">API & Batch</h2>
+        <p class="text-4xl font-bold mb-6">€499<span class="text-lg text-content-muted font-normal">/mo</span></p>
+        <p class="text-content-muted mb-8 flex-grow">Direct API access to integrate compliance checks into your PIM or ERP systems.</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> 10,000 API calls/month</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> Batch XML Generator</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> Private Schema Verification</li>
+          <li class="flex gap-2"><span class="text-accent-base">✓</span> Dedicated compliance support</li>
+        </ul>
+        <Button variant="primary" class="w-full">Contact Sales</Button>
+      </div>
+    </div>
+  </div>
+</Layout>

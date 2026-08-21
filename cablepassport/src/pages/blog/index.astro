@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EmptyState from '../../components/EmptyState.astro';
+
+let posts = [];
+try {
+  posts = await getCollection('posts');
+  posts.sort((a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf());
+} catch (e) {
+  posts = [];
+}
+---
+
+<Layout title="Insights & Blog | CablePassport" description="Long-form technical analysis and updates regarding the Digital Product Passport.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Insights & Analysis</h1>
+    <p class="text-xl text-content-muted mb-12">Deep dives into the technical realities of implementing the ESPR mandate in the wire and cable sector.</p>
+
+    {posts && posts.length > 0 ? (
+      <div class="space-y-12">
+        {posts.map(post => (
+          <article class="border-b border-border-base pb-12 last:border-0">
+            <div class="text-sm text-content-muted mb-2">
+              <time datetime={post.data.datePublished.toISOString()}>{post.data.datePublished.toLocaleDateString()}</time> &bull; By {post.data.author}
+            </div>
+            <h2 class="text-2xl font-display mb-4">
+              <a href={`/blog/${post.id}`} class="hover:text-accent-base transition-colors">{post.data.title}</a>
+            </h2>
+            <p class="text-content-muted mb-6">{post.data.description}</p>
+            <a href={`/blog/${post.id}`} class="text-sm font-bold hover:text-accent-base">Read full analysis &rarr;</a>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="No Posts Yet"
+        message="Our engineering team is actively drafting technical analyses. Check back soon."
+      />
+    )}
+  </div>
+</Layout>

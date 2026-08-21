@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cablepassport.com/sitemap-index.xml

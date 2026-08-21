@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  try {
+    const glossaries = await getCollection('glossary');
+    return glossaries.map(entry => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+  } catch(e) {
+    return [];
+  }
+}
+
+const { entry } = Astro.props;
+if (!entry) return Astro.redirect('/404');
+const { Content } = await render(entry);
+---
+
+<Layout title={`${entry.data.term} Definition | CablePassport Glossary`} description={entry.data.definition}>
+  <article class="max-w-3xl mx-auto">
+    <div class="mb-8 flex justify-between items-center border-b border-border-base pb-4">
+      <a href="/glossary" class="text-sm text-content-muted hover:text-accent-base">&larr; Back to Glossary</a>
+    </div>
+
+    <h1 class="text-4xl mb-2 font-display">{entry.data.term}</h1>
+    {entry.data.synonyms && entry.data.synonyms.length > 0 && (
+      <p class="text-sm text-content-muted mb-8 italic">Also known as: {entry.data.synonyms.join(', ')}</p>
+    )}
+
+    <div class="p-6 bg-surface-alt border-l-4 border-accent-base mb-12">
+      <p class="text-lg">{entry.data.definition}</p>
+    </div>
+
+    <h2 class="text-2xl font-display mb-4">Technical Context</h2>
+    <div class="prose prose-neutral dark:prose-invert max-w-none">
+      <Content />
+    </div>
+  </article>
+</Layout>

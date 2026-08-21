@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EmptyState from '../../components/EmptyState.astro';
+
+let taxonomies = [];
+let categories = [];
+try {
+  taxonomies = await getCollection('taxonomy');
+  categories = [...new Set(taxonomies.map(t => t.data.category))].sort();
+} catch (e) {
+  taxonomies = [];
+}
+---
+
+<Layout title="Taxonomy | CablePassport" description="Categorization of cable types under the ESPR framework.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6 font-display">Product Taxonomy</h1>
+    <p class="text-xl text-content-muted mb-12">How the EU Commission categorizes different types of cables for the purpose of the Digital Product Passport.</p>
+
+    {categories && categories.length > 0 ? (
+      <div class="space-y-12">
+        {categories.map(category => (
+          <section>
+            <h2 class="text-2xl font-display mb-6 pb-2 border-b border-border-base uppercase tracking-wider">{category}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {taxonomies.filter(t => t.data.category === category).map(tax => (
+                <a href={`/taxonomy/${tax.id}`} class="block border border-border-base bg-surface-alt p-4 rounded hover:border-accent-base transition-colors group">
+                  <h3 class="font-bold mb-2 group-hover:text-accent-base transition-colors">{tax.data.title}</h3>
+                  <p class="text-xs text-content-muted">{tax.data.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="Taxonomy Empty"
+        message="Taxonomy definitions are currently being loaded into the system."
+      />
+    )}
+  </div>
+</Layout>

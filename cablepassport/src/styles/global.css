@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-base: var(--color-surface-base);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-surface-invert: var(--color-surface-invert);
+
+  --color-content-base: var(--color-content-base);
+  --color-content-muted: var(--color-content-muted);
+  --color-content-invert: var(--color-content-invert);
+
+  --color-accent-base: var(--color-accent-base);
+  --color-accent-hover: var(--color-accent-hover);
+
+  --color-border-base: var(--color-border-base);
+
+  --font-display: 'DM Serif Display', serif;
+  --font-text: 'Work Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Oatmeal / Stone / Amber Theme */
+    --color-surface-base: #F8F7F3; /* Oatmeal */
+    --color-surface-alt: #EBE9E2; /* Darker Oatmeal */
+    --color-surface-invert: #2C2F33; /* Stone */
+
+    --color-content-base: #2C2F33;
+    --color-content-muted: #595D62;
+    --color-content-invert: #F8F7F3;
+
+    --color-accent-base: #D97725; /* Amber/Rust */
+    --color-accent-hover: #B56018;
+
+    --color-border-base: #D4D1C7;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-surface-base: #1C1E21; /* Dark Stone */
+      --color-surface-alt: #2C2F33;
+      --color-surface-invert: #F8F7F3;
+
+      --color-content-base: #F8F7F3;
+      --color-content-muted: #A3A8AF;
+      --color-content-invert: #1C1E21;
+
+      --color-accent-base: #E88B3B;
+      --color-accent-hover: #F29E57;
+
+      --color-border-base: #464A50;
+    }
+  }
+
+  body {
+    @apply bg-surface-base text-content-base font-text min-h-screen flex flex-col;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-content-base;
+  }
+}

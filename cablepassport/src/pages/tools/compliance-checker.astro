@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+let result = null;
+let error = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const schema = data.get('schema')?.toString();
+
+    if (!schema) throw new Error("Please paste a JSON schema.");
+
+    let parsed;
+    try {
+      parsed = JSON.parse(schema);
+    } catch(e) {
+      throw new Error("Invalid JSON format.");
+    }
+
+    const requiredFields = ['productId', 'manufacturer', 'materials', 'carbonFootprint'];
+    const missing = requiredFields.filter(f => !(f in parsed));
+
+    if (missing.length === 0) {
+      result = { valid: true, message: "Basic schema meets minimum structural requirements." };
+    } else {
+      result = { valid: false, message: `Missing required fields: ${missing.join(', ')}` };
+    }
+  } catch (e) {
+    error = e.message;
+  }
+}
+---
+
+<Layout title="Compliance Checker | CablePassport" description="Audit your JSON schema against DPP requirements.">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-8">
+      <a href="/tools" class="text-sm text-content-muted hover:text-accent-base">&larr; Back to Tools</a>
+    </div>
+    <h1 class="text-4xl mb-4">Schema Compliance Checker</h1>
+    <p class="text-content-muted mb-8">Paste your product JSON data to verify it contains the mandatory structural fields required for the Digital Product Passport.</p>
+
+    <div class="bg-surface-alt p-8 rounded border border-border-base">
+      <form method="POST" class="space-y-6">
+        <div>
+          <label for="schema" class="block text-sm font-medium text-content-base mb-1">JSON Payload <span class="text-accent-base">*</span></label>
+          <textarea id="schema" name="schema" rows="8" required class="w-full font-mono text-sm px-4 py-2 bg-surface-base border border-border-base rounded focus:ring-2 focus:ring-accent-base outline-none" placeholder='{\n  "productId": "CBL-001",\n  "manufacturer": "Eurowire",\n  "materials": [],\n  "carbonFootprint": 4.5\n}'></textarea>
+        </div>
+
+        <Button type="submit" variant="primary">Audit Schema</Button>
+      </form>
+
+      {error && (
+        <div class="mt-6 p-4 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 rounded border border-red-200 dark:border-red-800" role="alert">
+          {error}
+        </div>
+      )}
+
+      {result && (
+        <div class={`mt-8 p-6 border-2 rounded ${result.valid ? 'bg-green-50 dark:bg-green-900 border-green-500 text-green-900 dark:text-green-100' : 'bg-red-50 dark:bg-red-900 border-red-500 text-red-900 dark:text-red-100'}`}>
+          <h3 class="text-lg font-bold font-display mb-2">{result.valid ? 'Pass' : 'Fail'}</h3>
+          <p>{result.message}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</Layout>

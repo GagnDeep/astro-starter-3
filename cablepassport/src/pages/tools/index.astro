@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tools = [
+  {
+    title: "Deadline Calculator",
+    description: "Determine exact ESPR compliance deadlines based on cable classification and market entry date.",
+    href: "/tools/deadline-calculator"
+  },
+  {
+    title: "Compliance Checker",
+    description: "Audit your current data schema against the minimum mandatory fields for the Digital Product Passport.",
+    href: "/tools/compliance-checker"
+  },
+  {
+    title: "DPP XML Generator",
+    description: "Generate compliant XML stubs for basic cable products to bootstrap your data pipeline.",
+    href: "/tools/dpp-generator"
+  },
+  {
+    title: "Material Tracker",
+    description: "Calculate SVHC (Substances of Very High Concern) percentages to ensure threshold compliance.",
+    href: "/tools/material-tracker"
+  }
+];
+---
+
+<Layout title="Tools | CablePassport" description="Practical tools for EU Digital Product Passport implementation.">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl mb-6">Compliance Tools</h1>
+    <p class="text-lg text-content-muted mb-12">Verified utility calculators and generators built strictly according to ESPR frameworks. They function server-side as well to guarantee access.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {tools.map(tool => (
+        <a href={tool.href} class="block group border border-border-base bg-surface-alt p-6 rounded hover:border-accent-base transition-colors">
+          <h2 class="text-xl mb-2 font-display group-hover:text-accent-base transition-colors">{tool.title}</h2>
+          <p class="text-sm text-content-muted">{tool.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

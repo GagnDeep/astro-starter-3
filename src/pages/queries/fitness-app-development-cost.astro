@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Much Does It Cost to Build a Fitness App in 2025? (Detailed Engineering Breakdown)",
+    "description": "Comprehensive cost analysis for custom fitness app engineering: hardware SDKs, offline databases, StoreKit paywalls, and ongoing maintenance."
+  }
+];
+---
+
+<Layout
+  title="Fitness App Development Cost Guide (2025 Breakdown) | BuildFitnessApp"
+  description="Detailed engineering guide on fitness app development costs in 2025. Real rate bands, line-item features, platform complexity, and post-launch maintenance budgets."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">HIGH_INTENT_QUERY_GUIDE</span>
+        <span class="text-xs font-mono text-slate-400">COST & ROI ANALYSIS</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        How Much Does It Cost to Build a Fitness App in 2025?
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        A custom production fitness app ranges from $45,000 for a single-platform MVP to $180,000+ for a multi-platform connected wearable ecosystem. Here is where every dollar goes.
+      </p>
+    </div>
+
+    <!-- Line Item Breakdown -->
+    <div class="space-y-6 mb-16 max-w-4xl">
+      <div class="p-6 bg-slate-900 rounded-lg border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-2">1. Tier 1: MVP Fitness App ($45,000 - $65,000)</h2>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Includes standard iOS/Android cross-platform framework, basic Apple Health / Health Connect sync, user authentication, workout set logging, and basic Stripe or StoreKit subscription paywall.
+        </p>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-lg border border-cyan-500/30">
+        <h2 class="text-xl font-bold text-cyan-400 mb-2">2. Tier 2: Connected Hardware & Telemetry ($75,000 - $130,000)</h2>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Includes custom Bluetooth LE GATT peripheral parsers (Heart rate straps, power meters), continuous background HKObserverQuery delivery, local SQLite CRDT offline queueing, and RevenueCat paywalls.
+        </p>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-lg border border-emerald-500/30">
+        <h2 class="text-xl font-bold text-emerald-400 mb-2">3. Tier 3: Full AI Motion & HIPAA Platform ($140,000 - $220,000+)</h2>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          On-device CoreML pose estimation, real-time joint angle analysis, SQLCipher encrypted local databases, HIPAA BAA cloud architecture, and standalone watchOS/Wear OS companion apps.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

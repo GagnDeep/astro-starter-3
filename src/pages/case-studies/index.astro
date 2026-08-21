@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Mobile Fitness App Case Studies & Technical Architecture Overviews",
+    "description": "Real architecture breakdowns and engineering case studies for mobile fitness, wearable telemetry, and health applications."
+  }
+];
+---
+
+<Layout
+  title="Case Studies & Technical Architecture Overviews | BuildFitnessApp"
+  description="Explore production architecture breakdowns for wearable telemetry apps, offline strength training platforms, and paywall optimizations."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="max-w-4xl mb-12">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="hud-tag">CASE_STUDIES</span>
+        <span class="text-xs font-mono text-slate-400">ARCHITECTURE BREAKDOWNS</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white tracking-tight leading-tight">
+        Engineering Case Studies & Systems Proof
+      </h1>
+      <p class="text-lg text-slate-300 mt-4 leading-relaxed">
+        We present actual system diagrams, telemetry pipelines, and database schemas. All client metrics and proprietary logos are strictly verified or labeled.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <a href="/case-studies/wearable-telemetry-app" class="tech-card p-6 rounded-lg block group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="confirmation-badge">[NEEDS CONFIRMATION: Client NDA Approval]</span>
+          <span class="text-xs font-mono text-slate-500 group-hover:text-cyan-400">&rarr;</span>
+        </div>
+        <h2 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+          Continuous Wearable Telemetry & HRV Analytics Platform
+        </h2>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Engineered 100 Hz Bluetooth LE streaming pipeline with zero battery drain on iOS 18 and Apple Watch Ultra 2.
+        </p>
+        <div class="font-mono text-[11px] text-slate-500 border-t border-slate-800 pt-3">
+          TECH: Swift, CoreBluetooth, HealthKit, SQLite
+        </div>
+      </a>
+
+      <div class="tech-card p-6 rounded-lg block opacity-80">
+        <div class="flex items-center justify-between mb-4">
+          <span class="confirmation-badge">[NEEDS CONFIRMATION: Client Case Study 2]</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-300 mb-2">
+          Subterranean Gym Offline CRDT Workout Engine
+        </h2>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Built offline-first SQLite synchronization engine handling deadzones with zero data loss across 50,000 active lifting sessions.
+        </p>
+        <div class="font-mono text-[11px] text-slate-500 border-t border-slate-800 pt-3">
+          TECH: Kotlin, Yjs CRDT, SQLCipher, SQLite
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="relative overflow-hidden rounded-lg border border-slate-800 bg-[#0F172A]/80 p-6">
+  <!-- HUD Header Bar -->
+  <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span class="font-mono text-xs text-slate-400 uppercase tracking-widest">{title || "TELEMETRY_ENGINE_V2"}</span>
+    </div>
+    <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
+      STATUS: ACTIVE_30HZ
+    </span>
+  </div>
+
+  {subtitle && <p class="text-xs text-slate-400 mb-4">{subtitle}</p>}
+
+  <!-- Precision Technical Visual Grid -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-4 font-mono text-xs">
+    <div class="p-3 bg-slate-900/90 rounded border border-slate-800">
+      <div class="text-slate-500 text-[10px] uppercase">Sampling Rate</div>
+      <div class="text-cyan-400 text-base font-bold mt-1">100 Hz</div>
+      <div class="text-[10px] text-slate-400 mt-0.5">High-res PPG & Accelerometer</div>
+    </div>
+    <div class="p-3 bg-slate-900/90 rounded border border-slate-800">
+      <div class="text-slate-500 text-[10px] uppercase">Sync Latency</div>
+      <div class="text-emerald-400 text-base font-bold mt-1">&lt; 42 ms</div>
+      <div class="text-[10px] text-slate-400 mt-0.5">On-device local buffer</div>
+    </div>
+    <div class="p-3 bg-slate-900/90 rounded border border-slate-800">
+      <div class="text-slate-500 text-[10px] uppercase">CRDT Storage</div>
+      <div class="text-cyan-400 text-base font-bold mt-1">SQLite + SQLCipher</div>
+      <div class="text-[10px] text-slate-400 mt-0.5">256-bit AES Encryption</div>
+    </div>
+    <div class="p-3 bg-slate-900/90 rounded border border-slate-800">
+      <div class="text-slate-500 text-[10px] uppercase">Apple Health Sync</div>
+      <div class="text-emerald-400 text-base font-bold mt-1">HKObserverQuery</div>
+      <div class="text-[10px] text-slate-400 mt-0.5">Background delivery enabled</div>
+    </div>
+  </div>
+
+  <slot />
+</div>

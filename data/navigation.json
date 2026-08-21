@@ -1,41 +1,29 @@
 {
   "header": {
-    "logo": "/images/logos/logo-wordmark-blue.png",
-    "logo_alt_text": "CloudCannon logo",
+    "logo_text": "BUILD_FITNESS_APP",
     "logo_url": "/",
     "links": [
-      {
-        "link": "/about/",
-        "text": "About"
-      },
-      {
-        "link": "/blog/",
-        "text": "Blog"
-      },
-      {
-        "link": "https://github.com/CloudCannon/astro-starter/",
-        "text": "GitHub"
-      },
-      {
-        "link": "https://cloudcannon.com/",
-        "text": "CloudCannon"
-      }
+      { "link": "/capabilities/wearable-integration", "text": "Capabilities" },
+      { "link": "/tools/cost-estimator", "text": "Cost Estimator" },
+      { "link": "/pricing", "text": "Pricing" },
+      { "link": "/competitor-benchmark", "text": "Benchmarking" },
+      { "link": "/about", "text": "Agency" }
     ]
   },
   "footer": {
-    "logo": "/images/logos/logo-wordmark-white.png",
-    "logo_alt_text": "CloudCannon logo",
-    "logo_url": "/",
-    "copyright": "MyCompany. All rights reserved.",
+    "copyright": "© 2025 BuildFitnessApp [NEEDS CONFIRMATION: Agency Name]. All rights reserved.",
     "links": [
-      {
-        "link": "/blog/",
-        "text": "Blog"
-      },
-      {
-        "link": "/feed.xml",
-        "text": "RSS Feed"
-      }
+      { "link": "/capabilities/wearable-integration", "text": "Wearable Integration" },
+      { "link": "/capabilities/offline-sync-architecture", "text": "Offline Sync" },
+      { "link": "/capabilities/in-app-subscriptions-paywalls", "text": "Paywalls & StoreKit" },
+      { "link": "/capabilities/health-data-compliance", "text": "Health Compliance" },
+      { "link": "/capabilities/realtime-motion-ai", "text": "On-Device Motion AI" },
+      { "link": "/tools/cost-estimator", "text": "Build Cost Estimator" },
+      { "link": "/tools/scope-builder", "text": "RFP Scope Builder" },
+      { "link": "/agency-vs-in-house", "text": "Agency vs In-House" },
+      { "link": "/queries/fitness-app-development-cost", "text": "Cost & ROI Guide" },
+      { "link": "/pricing", "text": "Pricing & Sprints" },
+      { "link": "/contact", "text": "Submit Quote Request" }
     ]
   }
 }

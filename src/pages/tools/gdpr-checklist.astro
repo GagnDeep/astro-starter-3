@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+let checks = {
+  consent: false,
+  anonymization: false,
+  deletion: false,
+  breach: false
+};
+let score = 0;
+let submitted = false;
+
+if (Astro.request.method === 'POST') {
+  const data = await Astro.request.formData();
+  checks.consent = data.has('consent');
+  checks.anonymization = data.has('anonymization');
+  checks.deletion = data.has('deletion');
+  checks.breach = data.has('breach');
+
+  score = Object.values(checks).filter(Boolean).length;
+  submitted = true;
+}
+---
+
+<Layout title="Privacy & GDPR Checklist for Health Data" description="Assess your fitness app's compliance with GDPR and health data privacy regulations.">
+  <main class="max-w-4xl mx-auto p-8">
+    <h1 class="text-primary text-4xl mb-4 font-bold uppercase tracking-wide font-display">Health Data GDPR Checklist</h1>
+    <p class="text-text-muted mb-8 text-lg max-w-2xl">Health and fitness data is classified as 'special category data' under GDPR Article 9. Use this tool to evaluate your app's baseline compliance.</p>
+
+    <div class="bg-bg-alt p-8 rounded border border-border shadow-sm">
+      <form method="POST" class="space-y-6">
+        <fieldset class="space-y-4">
+          <legend class="sr-only">Compliance Checks</legend>
+
+          <label class="flex items-start gap-4 p-4 border border-border rounded bg-bg cursor-pointer hover:border-primary transition-colors">
+            <input type="checkbox" name="consent" checked={checks.consent} class="mt-1 w-5 h-5 accent-primary" />
+            <div>
+              <span class="block font-bold">Explicit Consent Mechanism</span>
+              <span class="text-sm text-text-muted">Users must actively opt-in (no pre-ticked boxes) to the processing of biometric or health data before any tracking begins.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-4 p-4 border border-border rounded bg-bg cursor-pointer hover:border-primary transition-colors">
+            <input type="checkbox" name="anonymization" checked={checks.anonymization} class="mt-1 w-5 h-5 accent-primary" />
+            <div>
+              <span class="block font-bold">Data Pseudonymization</span>
+              <span class="text-sm text-text-muted">Health metrics (heart rate, location data) are stored separately from personally identifiable information (PII).</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-4 p-4 border border-border rounded bg-bg cursor-pointer hover:border-primary transition-colors">
+            <input type="checkbox" name="deletion" checked={checks.deletion} class="mt-1 w-5 h-5 accent-primary" />
+            <div>
+              <span class="block font-bold">Right to Erasure (Automated)</span>
+              <span class="text-sm text-text-muted">Users can trigger a complete deletion of their account and associated health data without contacting support manually.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-4 p-4 border border-border rounded bg-bg cursor-pointer hover:border-primary transition-colors">
+            <input type="checkbox" name="breach" checked={checks.breach} class="mt-1 w-5 h-5 accent-primary" />
+            <div>
+              <span class="block font-bold">72-Hour Breach Protocol</span>
+              <span class="text-sm text-text-muted">An automated system is in place to detect unauthorized access and notify authorities/users within 72 hours.</span>
+            </div>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="bg-primary text-bg px-6 py-3 font-bold uppercase tracking-wider hover:bg-accent transition-colors">Evaluate Compliance</button>
+      </form>
+    </div>
+
+    {submitted && (
+      <div class="mt-8 p-8 border-2 border-accent bg-bg-alt" aria-live="polite">
+        <h2 class="text-2xl font-display uppercase mb-4">Compliance Score: {score}/4</h2>
+
+        {score === 4 ? (
+          <p class="text-green-700 font-bold mb-2">Excellent! You have the foundational technical safeguards in place.</p>
+        ) : (
+          <p class="text-primary font-bold mb-2">Warning: Missing critical compliance features.</p>
+        )}
+
+        <p class="text-sm text-text-muted mt-4">
+          Note: This tool provides technical guidance, not legal advice. True compliance requires privacy policies, DPO appointments (where necessary), and data processing agreements. Need engineering help to implement these? <a href="/contact" class="text-primary underline">Contact us</a>.
+        </p>
+      </div>
+    )}
+  </main>
+</Layout>

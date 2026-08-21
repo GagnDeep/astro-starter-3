@@ -1,6 +1,42 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Oswald', system-ui, -apple-system, sans-serif;
+}
+
 @layer base {
+  :root {
+    --primary: #7a1f1f; /* Maroon */
+    --secondary: #2d3748; /* Slate */
+    --accent: #b45309; /* Ochre */
+    --bg: #fdfbf7; /* Off-white */
+    --bg-alt: #f1f0ea; /* Slightly darker off-white for contrast */
+    --text: #1a202c; /* Near black */
+    --text-muted: #4a5568; /* Gray */
+    --border: #e2e8f0;
+  }
+
+  .dark {
+    --primary: #c53030; /* Lighter maroon for dark mode */
+    --secondary: #a0aec0; /* Lighter slate */
+    --accent: #d97706; /* Lighter ochre */
+    --bg: #1a202c; /* Very dark slate */
+    --bg-alt: #2d3748; /* Slightly lighter slate */
+    --text: #f7fafc; /* Near white */
+    --text-muted: #a0aec0; /* Gray */
+    --border: #4a5568;
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -8,7 +44,15 @@
   }
 
   html {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   main {
@@ -31,10 +75,10 @@
     line-height: 1.2;
     max-width: 72ch;
   }
-  .prose h1 { font-size: 2rem; }
-  .prose h2 { font-size: 1.75rem; }
-  .prose h3 { font-size: 1.5rem; }
-  .prose h4 { font-size: 1.25rem; }
+  .prose h1 { font-size: 2.5rem; }
+  .prose h2 { font-size: 2rem; }
+  .prose h3 { font-size: 1.75rem; }
+  .prose h4 { font-size: 1.5rem; }
 
   .prose p,
   .prose a,
@@ -58,10 +102,11 @@
   }
   .prose blockquote {
     font-style: italic;
-    border-left: 5px solid #000;
+    border-left: 5px solid var(--primary);
     padding-inline: 1rem;
     margin-inline: 0;
     margin-block: 1rem;
+    background-color: var(--bg-alt);
   }
   .prose ul li {
     margin-inline: 1rem;
@@ -74,10 +119,13 @@
     margin-inline: 1rem;
   }
   .prose a {
-    color: #034ad8;
+    color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 0.1rem;
     cursor: pointer;
+  }
+  .prose a:hover {
+    color: var(--accent);
   }
   .prose sup { vertical-align: super; font-size: smaller; }
   .prose sub { vertical-align: sub; font-size: smaller; }
@@ -89,10 +137,10 @@
   .prose table p { margin-bottom: 0; padding-block: 0.5rem; }
   .prose th,
   .prose td {
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--border);
     padding: 0.5rem;
   }
-  .prose thead { background-color: #f5f5f5; }
+  .prose thead { background-color: var(--bg-alt); }
   .prose img {
     max-width: 100%;
     height: auto;
@@ -100,16 +148,19 @@
   }
   .prose hr {
     border: 0;
-    border-top: 1px solid #d4d4d4;
+    border-top: 1px solid var(--border);
     margin: 1.5rem 0;
   }
   .prose pre {
     margin-block: 1.5rem;
     padding: 1rem;
+    background-color: var(--secondary);
+    color: var(--bg);
+    overflow-x: auto;
   }
   .prose p > code,
   .prose li > code {
-    background-color: #f5f5f5;
+    background-color: var(--bg-alt);
     color: inherit;
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;

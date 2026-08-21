@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const tools = [
+  { title: 'Fitness App ROI Calculator', url: '/tools/roi-calculator', desc: 'Estimate development costs vs user LTV.' },
+  { title: 'Live Class Bandwidth Estimator', url: '/tools/server-load-estimator', desc: 'Calculate AWS egress for streaming.' },
+  { title: 'Calorie Algorithm Configurator', url: '/tools/calorie-burn-calculator', desc: 'Validate burn metrics using MET constants.' },
+  { title: 'Health Data GDPR Checklist', url: '/tools/gdpr-checklist', desc: 'Assess technical privacy compliance.' }
+];
+
+const blogPosts = await getCollection('blog');
+const recentPosts = blogPosts.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()).slice(0, 3);
+---
+
+<Layout title="Fitness App Development Tools & Expertise" description="Build scalable, precise fitness applications. Explore our developer tools, reference library, and engineering guides.">
+  <main class="max-w-6xl mx-auto p-8 md:p-16">
+    <!-- Tool-First Hero -->
+    <header class="mb-16 border-b-4 border-primary pb-12">
+      <h1 class="text-5xl md:text-7xl font-display font-bold uppercase text-primary mb-6 tracking-tight leading-none">Engineer Better<br/><span class="text-text">Fitness Apps</span></h1>
+      <p class="text-xl md:text-2xl text-text-muted max-w-3xl mb-8 leading-relaxed">Don't guess on server load or calorie algorithms. We build robust, scalable fitness platforms. Start with our engineering tools below.</p>
+
+      <!-- UTM Tracking Honeypot in Hero -->
+      <form action="/contact" method="GET" class="hidden" aria-hidden="true">
+        <input type="text" name="b_name" tabindex="-1" value="" autocomplete="off" />
+        <input type="hidden" name="utm_source" value="hero_tool" />
+      </form>
+    </header>
+
+    <section class="mb-20">
+      <h2 class="text-3xl font-display uppercase font-bold mb-8 border-l-4 border-accent pl-4">Developer Tools</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {tools.map(tool => (
+          <a href={tool.url} class="group block p-8 bg-bg-alt border border-border hover:border-primary transition-all">
+            <h3 class="text-2xl font-bold font-display uppercase group-hover:text-primary mb-2">{tool.title}</h3>
+            <p class="text-text-muted">{tool.desc}</p>
+            <span class="inline-block mt-4 text-sm font-bold uppercase tracking-wider text-accent group-hover:translate-x-2 transition-transform">Launch Tool &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+      <section class="lg:col-span-2">
+        <h2 class="text-3xl font-display uppercase font-bold mb-8 border-l-4 border-accent pl-4">Technical Resources</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <a href="/reference" class="p-6 border border-border bg-bg hover:bg-bg-alt transition-colors">
+            <h3 class="font-bold text-xl mb-2">API Reference</h3>
+            <p class="text-sm text-text-muted">Integration guides for HealthKit, Google Fit, and wearables.</p>
+          </a>
+          <a href="/taxonomy" class="p-6 border border-border bg-bg hover:bg-bg-alt transition-colors">
+            <h3 class="font-bold text-xl mb-2">Architecture Patterns</h3>
+            <p class="text-sm text-text-muted">Domain-specific models for cardio, strength, and yoga apps.</p>
+          </a>
+          <a href="/glossary" class="p-6 border border-border bg-bg hover:bg-bg-alt transition-colors">
+            <h3 class="font-bold text-xl mb-2">Metrics Glossary</h3>
+            <p class="text-sm text-text-muted">Definitions and formulas for MET, HRV, VO2 Max, etc.</p>
+          </a>
+        </div>
+      </section>
+
+      <aside>
+        <h2 class="text-2xl font-display uppercase font-bold mb-6 border-l-4 border-primary pl-4">Latest Engineering Insights</h2>
+        <ul class="space-y-6">
+          {recentPosts.map(post => (
+            <li class="border-b border-border pb-4 last:border-0">
+              <a href={`/blog/${post.slug}`} class="block group">
+                <span class="text-xs font-bold text-text-muted uppercase tracking-wider mb-1 block">{new Date(post.data.date).toISOString().split('T')[0]}</span>
+                <h3 class="font-bold text-lg group-hover:text-primary leading-tight">{post.data.title}</h3>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/blog" class="inline-block mt-4 text-sm font-bold uppercase tracking-wider text-accent hover:underline">View All Posts &rarr;</a>
+      </aside>
+    </div>
+  </main>
+</Layout>

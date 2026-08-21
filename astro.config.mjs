@@ -1,3 +1,4 @@
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import editableRegions from "@cloudcannon/editable-regions/astro-integration";
@@ -6,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://tiny-jackal.cloudvent.net/",
-  integrations: [react(), editableRegions(), mdx()],
+  integrations: [react(), editableRegions(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

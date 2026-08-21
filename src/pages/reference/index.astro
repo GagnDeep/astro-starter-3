@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const refs = await getCollection('reference');
+---
+<Layout title="API Reference Library" description="Technical integration guides for fitness APIs and wearables.">
+  <main class="max-w-4xl mx-auto p-8">
+    <h1 class="text-4xl font-display font-bold uppercase mb-8 text-primary">API Reference Library</h1>
+    <p class="text-xl text-text-muted mb-12">Documentation for integrating with major health platforms and wearable devices.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {refs.map(ref => (
+        <a href={`/reference/${ref.slug}`} class="block p-4 border border-border bg-bg-alt hover:border-primary transition-colors">
+          <h2 class="font-bold text-lg mb-1">{ref.data.title}</h2>
+          <p class="text-sm text-text-muted">{ref.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://createfitnessapp.com/sitemap-index.xml

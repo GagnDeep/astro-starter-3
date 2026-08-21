@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+---
+
+<Layout title="Developer Tools | createfitnessapp" description="Calculators and estimators for health tech engineering.">
+  <div class="max-w-4xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Developer Tools</h1>
+    <p class="text-xl text-[var(--color-muted)]">
+      Internal tools we use for capacity planning and logic verification. Open to the public.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6 pt-8">
+      <Card title="BMR Algo Validator" href="/tools/bmr-validator">
+        Verify Basal Metabolic Rate logic using the Mifflin-St Jeor equation.
+      </Card>
+
+      <Card title="IoT Bandwidth Estimator" href="/tools/bandwidth-estimator">
+        Calculate monthly data transfer requirements based on DAU and ping rates.
+      </Card>
+
+      <Card title="LTV : CAC Calculator" href="/tools/ltv-cac">
+        Assess the unit economics of a subscription fitness application.
+      </Card>
+
+      <Card title="Running Pace Calculator" href="/tools/pace-calculator">
+        Standard logic for calculating runner's pace for run-tracking apps.
+      </Card>
+    </div>
+  </div>
+</Layout>

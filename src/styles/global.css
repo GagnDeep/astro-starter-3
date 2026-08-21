@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-base: var(--color-slate-900);
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-muted: #94A3B8;
+  --color-primary: var(--color-sky-400);
+  --color-secondary: var(--color-amber-500);
+  --color-border: #334155;
+
+  --color-slate-900: #0F172A;
+  --color-sky-400: #38BDF8;
+  --color-amber-500: #F59E0B;
+}
+
+:root {
+  --color-base: var(--color-slate-900);
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-muted: #94A3B8;
+  --color-primary: var(--color-sky-400);
+  --color-secondary: var(--color-amber-500);
+  --color-border: #334155;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-base: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-text: var(--color-slate-900);
+    --color-muted: #64748B;
+    --color-primary: #0284C7; /* Darker sky for light mode contrast */
+    --color-secondary: #D97706; /* Darker amber */
+    --color-border: #E2E8F0;
+  }
+}
+
+html, body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Recurring motif: Angular 'cut' corners */
+.cut-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+.cut-corner-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}

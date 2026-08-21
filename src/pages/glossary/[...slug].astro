@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const terms = await getCollection('glossary');
+  return terms.map(term => ({
+    params: { slug: term.slug },
+    props: { term },
+  }));
+}
+
+const { term } = Astro.props;
+const { Content } = await term.render();
+---
+<Layout title={`${term.data.term} | Glossary`} description={term.data.definition}>
+  <div class="max-w-2xl space-y-8">
+    <a href="/glossary" class="text-sm font-bold text-[var(--color-primary)] no-underline uppercase tracking-wide">&larr; Glossary Index</a>
+    <div>
+      <h1 class="text-4xl font-bold font-[family-name:var(--font-display)]">{term.data.term}</h1>
+      <p class="text-xl text-[var(--color-primary)] mt-4 font-bold">{term.data.definition}</p>
+    </div>
+    <div class="prose prose-invert prose-p:text-[var(--color-text)]">
+      <Content />
+    </div>
+  </div>
+</Layout>

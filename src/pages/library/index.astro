@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('library');
+---
+<Layout title="Reference Library | createfitnessapp" description="Technical documentation for health app architecture.">
+  <div class="max-w-4xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Reference Library</h1>
+    <p class="text-xl text-[var(--color-muted)]">
+      Technical documentation and best practices for building robust fitness applications.
+    </p>
+    <div class="grid gap-4 mt-8">
+      {docs.map(doc => (
+        <a href={`/library/${doc.slug}`} class="block p-6 border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)] transition-colors cut-corner-sm">
+          <h2 class="text-xl font-bold text-[var(--color-text)] mb-2 font-[family-name:var(--font-display)]">{doc.data.title}</h2>
+          <p class="text-[var(--color-muted)] text-sm">{doc.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="Pricing | createfitnessapp" description="Transparent, retainer-based pricing for expert fitness app development.">
+  <div class="space-y-12">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)] mb-6">Pricing</h1>
+      <p class="text-xl text-[var(--color-muted)]">
+        No guessing games. We work on a strict monthly retainer basis for dedicated engineering and design output.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl">
+      <Card title="Prototyping & Strategy">
+        <p class="text-3xl font-bold text-[var(--color-text)] my-4">$15,000 <span class="text-base font-normal text-[var(--color-muted)]">/ month</span></p>
+        <ul class="space-y-2 mb-6 list-disc list-inside text-sm">
+          <li>UI/UX Design for MVP</li>
+          <li>Technical Architecture Plan</li>
+          <li>Hardware Integration Spike</li>
+        </ul>
+        <Button href="/contact" class="w-full text-center">Start a Conversation</Button>
+      </Card>
+
+      <Card title="Full-Scale Build">
+        <p class="text-3xl font-bold text-[var(--color-text)] my-4">$30,000 <span class="text-base font-normal text-[var(--color-muted)]">/ month</span></p>
+        <ul class="space-y-2 mb-6 list-disc list-inside text-sm">
+          <li>Dedicated Engineering Team</li>
+          <li>iOS / Android Native or React Native</li>
+          <li>Backend & Data Compliance</li>
+        </ul>
+        <Button href="/contact" variant="secondary" class="w-full text-center">Contact Us</Button>
+      </Card>
+    </div>
+  </div>
+</Layout>

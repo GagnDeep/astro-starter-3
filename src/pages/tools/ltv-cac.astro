@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+import Card from '../../components/Card.astro';
+
+let result = null;
+let error = null;
+
+if (Astro.request.method === "POST") {
+  try {
+    const data = await Astro.request.formData();
+    const acquisition = Number(data.get('acquisition'));
+    const lifetime = Number(data.get('lifetime')); // months
+    const monthlyRev = Number(data.get('monthlyRev'));
+
+    if (acquisition > 0 && lifetime > 0 && monthlyRev > 0) {
+      const ltv = lifetime * monthlyRev;
+      const ratio = ltv / acquisition;
+      result = { ltv, ratio };
+    } else {
+      error = "All fields must be positive numbers.";
+    }
+  } catch (e) {
+    error = "Processing error.";
+  }
+}
+---
+
+<Layout title="LTV:CAC Calculator | Tools" description="Calculate Customer Acquisition Cost vs Lifetime Value ratio.">
+  <div class="max-w-3xl space-y-8">
+    <a href="/tools" class="text-sm font-bold text-[var(--color-primary)] hover:underline uppercase tracking-wide">&larr; Back to Tools</a>
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">LTV : CAC Calculator</h1>
+    <p class="text-[var(--color-muted)] text-lg">
+      Assess the unit economics of a subscription fitness application. A healthy SaaS ratio is typically 3:1 or higher.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-12 pt-8">
+      <div>
+        <form method="POST" class="space-y-4">
+          <FormInput label="Acquisition Cost (CAC) $" name="acquisition" type="number" required />
+          <FormInput label="Avg Customer Lifetime (Months)" name="lifetime" type="number" required />
+          <FormInput label="Avg Monthly Revenue / User $" name="monthlyRev" type="number" required />
+
+          <Button type="submit" class="w-full">Calculate Ratio</Button>
+        </form>
+      </div>
+
+      <div>
+        <Card title="Economics" class="h-full flex flex-col justify-center items-center text-center">
+          {error ? (
+            <p class="text-red-500 font-bold" role="alert">{error}</p>
+          ) : result !== null ? (
+            <div class="space-y-4">
+              <div>
+                <p class="text-sm text-[var(--color-muted)] uppercase tracking-wide">LTV</p>
+                <p class="text-3xl font-bold text-[var(--color-text)] font-[family-name:var(--font-display)]">${result.ltv.toFixed(2)}</p>
+              </div>
+              <div>
+                <p class="text-sm text-[var(--color-muted)] uppercase tracking-wide">Ratio</p>
+                <p class="text-5xl font-bold text-[var(--color-primary)] font-[family-name:var(--font-display)]">{result.ratio.toFixed(1)} : 1</p>
+              </div>
+            </div>
+          ) : (
+            <p class="text-[var(--color-muted)]">Input metrics to calculate.</p>
+          )}
+        </Card>
+      </div>
+    </div>
+  </div>
+</Layout>

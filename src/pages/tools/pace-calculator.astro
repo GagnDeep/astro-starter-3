@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+import Card from '../../components/Card.astro';
+
+let result = null;
+let error = null;
+
+if (Astro.request.method === "POST") {
+  try {
+    const data = await Astro.request.formData();
+    const distance = Number(data.get('distance')); // km
+    const timeMins = Number(data.get('timeMins')); // minutes
+
+    if (distance > 0 && timeMins > 0) {
+      const paceDec = timeMins / distance;
+      const mins = Math.floor(paceDec);
+      const secs = Math.round((paceDec - mins) * 60);
+      result = `${mins}:${secs.toString().padStart(2, '0')}`;
+    } else {
+      error = "Values must be greater than 0.";
+    }
+  } catch (e) {
+    error = "Processing error.";
+  }
+}
+---
+
+<Layout title="Running Pace Calculator | Tools" description="Accurately calculate running pace per kilometer.">
+  <div class="max-w-3xl space-y-8">
+    <a href="/tools" class="text-sm font-bold text-[var(--color-primary)] hover:underline uppercase tracking-wide">&larr; Back to Tools</a>
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Pace Calculator</h1>
+    <p class="text-[var(--color-muted)] text-lg">
+      Standard logic for calculating runner's pace (minutes per km). Used for verifying run-tracking app logic.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-12 pt-8">
+      <div>
+        <form method="POST" class="space-y-4">
+          <FormInput label="Distance (km)" name="distance" type="number" required />
+          <FormInput label="Total Time (minutes)" name="timeMins" type="number" required />
+
+          <Button type="submit" class="w-full">Calculate Pace</Button>
+        </form>
+      </div>
+
+      <div>
+        <Card title="Average Pace" class="h-full flex flex-col justify-center items-center text-center">
+          {error ? (
+            <p class="text-red-500 font-bold" role="alert">{error}</p>
+          ) : result !== null ? (
+            <div>
+              <p class="text-5xl font-bold text-[var(--color-primary)] font-[family-name:var(--font-display)]">{result}</p>
+              <p class="text-sm text-[var(--color-muted)] mt-2 uppercase tracking-wide">min / km</p>
+            </div>
+          ) : (
+            <p class="text-[var(--color-muted)]">Enter run data.</p>
+          )}
+        </Card>
+      </div>
+    </div>
+  </div>
+</Layout>

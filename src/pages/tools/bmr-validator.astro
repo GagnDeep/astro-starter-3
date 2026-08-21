@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+import Card from '../../components/Card.astro';
+
+// Calculate formula if form is submitted (No-JS support)
+let result = null;
+let error = null;
+
+if (Astro.request.method === "POST") {
+  try {
+    const data = await Astro.request.formData();
+    const weight = Number(data.get('weight'));
+    const height = Number(data.get('height'));
+    const age = Number(data.get('age'));
+    const gender = data.get('gender');
+
+    if (weight > 0 && height > 0 && age > 0 && (gender === 'm' || gender === 'f')) {
+      // Mifflin-St Jeor Equation
+      if (gender === 'm') {
+        result = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+      } else {
+        result = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+      }
+    } else {
+      error = "Invalid inputs provided. Please enter positive numbers.";
+    }
+  } catch (e) {
+    error = "Processing error.";
+  }
+}
+---
+
+<Layout title="BMR Validator | Tools" description="Accurate Basal Metabolic Rate calculation using Mifflin-St Jeor.">
+  <div class="max-w-3xl space-y-8">
+    <a href="/tools" class="text-sm font-bold text-[var(--color-primary)] hover:underline uppercase tracking-wide">&larr; Back to Tools</a>
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">BMR Algo Validator</h1>
+    <p class="text-[var(--color-muted)] text-lg">
+      Validates Basal Metabolic Rate using the Mifflin-St Jeor equation. We use this standard in all nutrition tracking systems.
+      Citation: Mifflin, M. D., et al. (1990). A new predictive equation for resting energy expenditure in healthy individuals. <i>The American Journal of Clinical Nutrition</i>.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-12 pt-8">
+      <div>
+        <form method="POST" class="space-y-4">
+          <FormInput label="Weight (kg)" name="weight" type="number" required />
+          <FormInput label="Height (cm)" name="height" type="number" required />
+          <FormInput label="Age (years)" name="age" type="number" required />
+
+          <div class="flex flex-col mb-4">
+            <label class="mb-2 font-bold text-sm text-[var(--color-text)] uppercase tracking-wide">Gender</label>
+            <select name="gender" required class="px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cut-corner-sm">
+              <option value="m">Male</option>
+              <option value="f">Female</option>
+            </select>
+          </div>
+
+          <Button type="submit" class="w-full">Calculate BMR</Button>
+        </form>
+      </div>
+
+      <div>
+        <Card title="Result" class="h-full flex flex-col justify-center items-center text-center">
+          {error ? (
+            <p class="text-red-500 font-bold" role="alert">{error}</p>
+          ) : result !== null ? (
+            <div>
+              <p class="text-5xl font-bold text-[var(--color-primary)] font-[family-name:var(--font-display)]">{Math.round(result)}</p>
+              <p class="text-sm text-[var(--color-muted)] mt-2 uppercase tracking-wide">kcal / day</p>
+            </div>
+          ) : (
+            <p class="text-[var(--color-muted)]">Enter data to calculate.</p>
+          )}
+        </Card>
+      </div>
+    </div>
+  </div>
+</Layout>

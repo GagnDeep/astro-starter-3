@@ -1,0 +1,18 @@
+---
+import TaxThresholdCalculatorReact from './TaxThresholdCalculator.jsx';
+---
+
+<div class="calculator-wrapper">
+  <!-- React Component for interactive users -->
+  <TaxThresholdCalculatorReact client:idle />
+
+  <!-- Fallback for no-js -->
+  <noscript>
+    <div class="bg-white rounded-lg shadow-sm border border-[var(--color-sand-100)] p-6 my-8 font-sans">
+      <h3 class="text-2xl font-serif text-[var(--color-forest-900)] mb-2">Contribution Limits (2024)</h3>
+      <p class="text-[var(--color-ink-600)] mb-4">
+        Our interactive calculator requires JavaScript to run. For 2024, the baseline 401(k) limit is $23,000 (plus a $7,500 catch-up if age 50+). The baseline IRA limit is $7,000 (plus a $1,000 catch-up if age 50+).
+      </p>
+    </div>
+  </noscript>
+</div>

@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ShortfallCalculator from '../../components/calculators/ShortfallCalculator.astro';
+
+const title = "What is the Lifetime Allowance (LTA) in 2024?";
+const description = "The UK Lifetime Allowance has been abolished for the 2024/25 tax year. Learn what replaced it, the new allowances, and how to avoid the 55% tax trap on excess withdrawals.";
+const publishDate = "2024-04-10";
+---
+
+<Layout title={title} description={description} type="article" publishDate={publishDate}>
+  <article class="max-w-3xl mx-auto px-6 py-16">
+    <header class="mb-12 border-b border-[var(--color-sand-100)] pb-8">
+      <h1 class="text-4xl md:text-5xl font-serif text-[var(--color-forest-900)] mb-4">{title}</h1>
+      <p class="text-[var(--color-ink-600)] mb-6 text-xl leading-relaxed">The LTA is officially gone, but two new allowances have taken its place. Here is the exact math for protecting your pension pot in the 2024/25 tax year.</p>
+      <div class="flex items-center text-sm text-[var(--color-ink-600)] space-x-6">
+        <span>Published: {publishDate}</span>
+        <span>Next Review: 2024-11-01</span>
+      </div>
+    </header>
+
+    <div class="prose max-w-none">
+      <p>For over a decade, the Lifetime Allowance (LTA) dictated the absolute ceiling on how much you could accumulate in UK pension schemes without facing severe tax penalties. In the Spring Budget of 2023, the government announced its abolition, a change that was officially codified for the <strong>2024/25 tax year</strong> (beginning April 6, 2024).</p>
+
+      <p>However, the tax advantages of pensions remain capped. The LTA has not simply vanished; it has been replaced by two distinct allowances that cap your tax-free cash, not your total pot growth.</p>
+
+      <h2>The Two Allowances That Replaced the LTA</h2>
+      <p>Instead of a limit on total funds, HMRC has introduced limits on the amount of lump sums you can take tax-free. They are:</p>
+
+      <div class="overflow-x-auto my-8">
+        <table>
+          <thead>
+            <tr>
+              <th>Allowance Name</th>
+              <th>2024/25 Limit</th>
+              <th>What it caps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lump Sum Allowance (LSA)</strong></td>
+              <td>£268,275</td>
+              <td>The maximum tax-free cash (usually 25%) you can take across all pensions in your lifetime.</td>
+            </tr>
+            <tr>
+              <td><strong>Lump Sum and Death Benefit Allowance (LSDBA)</strong></td>
+              <td>£1,073,100</td>
+              <td>The maximum tax-free cash that can be paid out across your lifetime <em>and</em> upon death before age 75.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><em>Note: If you previously applied for LTA protection (e.g., Fixed Protection 2016 or Individual Protection 2016), your personal LSA and LSDBA limits will likely be higher than the standard figures above. <span class="bg-yellow-100 text-yellow-800 px-1 rounded text-sm">[NEEDS CONFIRMATION on HMRC transitional arrangements for specific pre-2012 protections]</span></em>.</p>
+
+      <h2>Worked Example: Maxing Out the LSA</h2>
+      <p>Let’s say Sarah, aged 60, has a SIPP valued at £1,200,000.</p>
+      <ul>
+        <li>Under the old rules, she would have exceeded the standard LTA (£1,073,100) and faced a 55% tax charge on the £126,900 excess if taken as a lump sum.</li>
+        <li>Under the new 2024/25 rules, there is no LTA penalty on the total pot.</li>
+        <li>When she takes her tax-free cash (usually 25%), 25% of £1.2m is £300,000.</li>
+        <li>Because the <strong>LSA is capped at £268,275</strong>, Sarah can only take £268,275 completely tax-free.</li>
+        <li>The remaining £31,725 of her requested lump sum will be taxed at her marginal rate of income tax. The rest of her pot (£900,000) remains invested, to be drawn down and taxed as regular income.</li>
+      </ul>
+
+      <h2>Honest Trade-Offs</h2>
+      <p>The removal of the LTA provides immense relief for aggressive savers and strong market performers, as investment growth is no longer penalized. The trade-off is complexity upon death.</p>
+      <p>If you die before age 75, the LSDBA (£1,073,100) now caps the tax-free lump sum passed to beneficiaries. Previously, certain death benefits were tested against the LTA. Now, if your total drawn tax-free cash plus the death benefit lump sum exceeds £1,073,100, your beneficiaries will pay income tax on the excess. Consequently, drawing income (rather than a lump sum) for beneficiaries might become a more tax-efficient estate planning strategy.</p>
+
+      <h2>Common Mistakes to Avoid</h2>
+      <ul>
+        <li><strong>Taking action based on old news:</strong> The LTA is gone. Do not pay financial advisors to "manage your LTA liability" in 2024.</li>
+        <li><strong>Losing existing protections:</strong> If you hold Enhanced or Fixed Protection, making a new pension contribution might invalidate it. Always check your protection status before adding new money.</li>
+        <li><strong>Assuming all 25% is tax-free:</strong> As shown in Sarah's example, once your pot exceeds £1,073,100, the 25% rule breaks down because you hit the £268,275 hard cap.</li>
+      </ul>
+
+      <div class="my-12">
+        <h3 class="text-2xl font-serif text-[var(--color-forest-900)] mb-4">Are you on track?</h3>
+        <p>If you are nearing the new allowance limits, ensure your withdrawal strategy is optimized.</p>
+        <ShortfallCalculator />
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-6 my-8">
+        <div>
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)]">Will the LTA come back?</h3>
+          <p>While the current government abolished the LTA, political landscapes shift. The Labour Party previously indicated they would reinstate it if elected, though recent policy announcements suggest they may prioritize stability. It is prudent to plan with current laws but maintain flexibility.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-serif text-[var(--color-forest-900)]">Does the LSA apply to the State Pension?</h3>
+          <p>No. The State Pension is taxed as regular income and does not offer a tax-free lump sum option, nor is it tested against the LSA or LSDBA.</p>
+        </div>
+      </div>
+
+      <hr class="my-12" />
+
+      <h2>Further Reading</h2>
+      <ul>
+        <li><a href="/articles/401k-vs-ira">401(k) vs IRA: Order of Operations</a> (US Equivalent strategy)</li>
+        <li><a href="/">Institute of Retirement Homepage</a></li>
+      </ul>
+    </div>
+  </article>
+</Layout>

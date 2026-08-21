@@ -1,0 +1,403 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ConsultationForm from '../../../components/ConsultationForm.astro';
+
+// Handle server-side query parameter submission for no-JS fallback
+const searchParams = Astro.url.searchParams;
+const submittedAssetClass = searchParams.get('assetClass') || '';
+const submittedAmount = parseFloat(searchParams.get('amount') || '0');
+const submittedInvestorType = searchParams.get('investorType') || '';
+const submittedTaxResidency = searchParams.get('taxResidency') || '';
+
+let serverResult = null;
+if (submittedAssetClass && submittedAmount > 0) {
+  let recommendedStructure = "";
+  let estateTaxRisk = "";
+  let withholdingRate = "";
+  let rationale = "";
+
+  if (submittedAssetClass === 'real-estate') {
+    if (submittedAmount < 5000000) {
+      recommendedStructure = "Two-Tier Foreign Corporate Blocker (DIFC SPV + Cayman C-Corp + US LLC)";
+      estateTaxRisk = "Protected (0% Estate Tax under IRC § 2104 foreign share ownership)";
+      withholdingRate = "15% FIRPTA withholding at property disposition (IRC § 1445)";
+      rationale = "Shields NRA principal from direct US estate tax. US LLC handles operating revenue; foreign corporate blocker holds LLC interests to prevent individual US situs exposure.";
+    } else {
+      recommendedStructure = "DIFC/ADGM Foundation + Foreign SPV Blocker + US Real Estate C-Corp (with § 897(i) election)";
+      estateTaxRisk = "Protected (0% Estate Tax)";
+      withholdingRate = "Managed via Section 897(i) election or corporate entity sale";
+      rationale = "Ideal for $5M+ portfolios. Common law foundation provides perpetual governance and Sharia-compliant wealth transition while foreign corporate blocker insulates principal from US IRS audits.";
+    }
+  } else if (submittedAssetClass === 'private-equity') {
+    recommendedStructure = "ADGM / DIFC SPV + US LP / Pass-Through Entity";
+    estateTaxRisk = "Protected (Foreign corporate entity holds US Partnership interest)";
+    withholdingRate = "30% WHT on US FDAP income (IRC § 1441) unless structured via leveraged debt";
+    rationale = "Insulates foreign principal from US trade or business status (ECI / IRC § 871(b)).";
+  } else {
+    recommendedStructure = "DIFC Prescribed Company / SPV + Foreign Holding Co";
+    estateTaxRisk = "Protected (0% Estate Tax)";
+    withholdingRate = "30% statutory WHT on US equity dividends (IRC § 1441)";
+    rationale = "Prevents US estate tax exposure on US stock market portfolios exceeding $60,000 limit.";
+  }
+
+  serverResult = {
+    recommendedStructure,
+    estateTaxRisk,
+    withholdingRate,
+    rationale,
+    assetClass: submittedAssetClass,
+    amount: submittedAmount,
+    investorType: submittedInvestorType,
+  };
+}
+
+const faqs = [
+  {
+    question: "Why can't a UAE resident hold US real estate in a simple Delaware LLC?",
+    answer: "Under US tax law (IRC Section 7701), a single-member LLC owned by a foreign individual is a 'disregarded entity'. For US estate tax purposes, the IRS looks through the LLC directly to the Non-Resident Alien owner. Upon death, the US real estate is classified as US-situs property subject to up to 40% estate tax above the $60,000 exemption limit."
+  },
+  {
+    question: "What is the role of a DIFC or ADGM SPV in this structure?",
+    answer: "A DIFC or ADGM Special Purpose Vehicle (SPV) acts as a top-level foreign holding company. Under IRC Section 2104, stock in a foreign corporation owned by a non-resident alien is not considered US-situs property. Therefore, upon the death of the HNW principal, no US estate tax return is required and 0% US estate tax is due."
+  },
+  {
+    question: "How does the structure affect annual US income tax filings?",
+    answer: "The underlying US operating entity (e.g. US LLC or C-Corp) files annual US tax returns (Form 1065 or 1120). Net rental income is taxed at standard corporate or individual rates, but the individual HNW principal in Dubai remains undisclosed on US individual tax returns (Form 1040-NR)."
+  }
+];
+---
+
+<Layout
+  title="Gulf–US Cross-Border Entity Structure Selector | Interactive Advisory Tool"
+  description="Evaluate optimal entity holding structures (DIFC SPV, ADGM Foundation, Delaware LLC, Cayman C-Corp) for Gulf family offices investing in US real estate and equities."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Institutional Interactive Tool &bull; Cited Statutory Rules
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        Gulf–US Entity Structure Selector
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Analyze optimal cross-border holding vehicles based on asset type, allocation size, and investor status. Built on US Internal Revenue Code (IRC § 2101, § 1445, § 1441) and DIFC/ADGM SPV regulations.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Input Form (Client & Server Fallback) -->
+        <div class="lg:col-span-6 bg-white border border-sand-200 p-8 shadow-sm">
+          <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-2">
+            Asset & Allocation Parameters
+          </h2>
+          <p class="text-xs text-slate-600 mb-6 font-mono">
+            Input parameters below to compute structural recommendation. Works with or without JavaScript.
+          </p>
+
+          <form id="structureForm" method="GET" action="/tools/structure-selector/" class="space-y-6">
+
+            <!-- Asset Class -->
+            <div>
+              <label for="assetClass" class="block text-xs font-mono uppercase font-semibold text-obsidian-950 mb-2">
+                1. Target US Asset Class <span class="text-ochre-600">*</span>
+              </label>
+              <select
+                id="assetClass"
+                name="assetClass"
+                required
+                class="w-full bg-sand-50 border border-sand-300 text-obsidian-950 text-sm px-4 py-3 focus:outline-none focus:border-ochre-600"
+              >
+                <option value="real-estate" selected={submittedAssetClass === 'real-estate'}>US Commercial & Residential Real Estate</option>
+                <option value="private-equity" selected={submittedAssetClass === 'private-equity'}>US Private Equity & Venture Capital LPs</option>
+                <option value="public-equities" selected={submittedAssetClass === 'public-equities'}>US Public Equities & Portfolio Securities</option>
+              </select>
+            </div>
+
+            <!-- Allocation Amount -->
+            <div>
+              <label for="amount" class="block text-xs font-mono uppercase font-semibold text-obsidian-950 mb-2">
+                2. Target Capital Allocation (USD) <span class="text-ochre-600">*</span>
+              </label>
+              <select
+                id="amount"
+                name="amount"
+                required
+                class="w-full bg-sand-50 border border-sand-300 text-obsidian-950 text-sm px-4 py-3 focus:outline-none focus:border-ochre-600"
+              >
+                <option value="2000000" selected={submittedAmount === 2000000}>$1,000,000 – $5,000,000 USD</option>
+                <option value="15000000" selected={submittedAmount === 15000000 || !submittedAmount}>$5,000,000 – $25,000,000 USD</option>
+                <option value="50000000" selected={submittedAmount === 50000000}>$25,000,000 – $100,000,000 USD</option>
+                <option value="150000000" selected={submittedAmount === 150000000}>$100,000,000+ USD (Institutional)</option>
+              </select>
+            </div>
+
+            <!-- Investor Profile -->
+            <div>
+              <label for="investorType" class="block text-xs font-mono uppercase font-semibold text-obsidian-950 mb-2">
+                3. Investor Entity Type <span class="text-ochre-600">*</span>
+              </label>
+              <select
+                id="investorType"
+                name="investorType"
+                required
+                class="w-full bg-sand-50 border border-sand-300 text-obsidian-950 text-sm px-4 py-3 focus:outline-none focus:border-ochre-600"
+              >
+                <option value="sfo" selected={submittedInvestorType === 'sfo'}>Single Family Office (SFO)</option>
+                <option value="hnw" selected={submittedInvestorType === 'hnw'}>HNW Principal (Individual NRA)</option>
+                <option value="mfo" selected={submittedInvestorType === 'mfo'}>Multi-Family Office / Fund Manager</option>
+              </select>
+            </div>
+
+            <!-- Tax Residency -->
+            <div>
+              <label for="taxResidency" class="block text-xs font-mono uppercase font-semibold text-obsidian-950 mb-2">
+                4. Primary Principal Tax Residency <span class="text-ochre-600">*</span>
+              </label>
+              <select
+                id="taxResidency"
+                name="taxResidency"
+                required
+                class="w-full bg-sand-50 border border-sand-300 text-obsidian-950 text-sm px-4 py-3 focus:outline-none focus:border-ochre-600"
+              >
+                <option value="uae" selected={submittedTaxResidency === 'uae'}>UAE Resident (DIFC / ADGM / Dubai)</option>
+                <option value="gcc" selected={submittedTaxResidency === 'gcc'}>KSA / Qatar / Kuwait Resident</option>
+                <option value="other" selected={submittedTaxResidency === 'other'}>Other Non-US Residency</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-obsidian-950 hover:bg-obsidian-900 text-sand-50 font-semibold uppercase text-xs font-mono tracking-wider transition-all"
+            >
+              Evaluate Optimal Entity Architecture
+            </button>
+          </form>
+        </div>
+
+        <!-- Output / Results Display -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-obsidian-950 text-sand-50 p-8 border border-obsidian-800 shadow-lg">
+            <div class="flex items-center justify-between pb-4 border-b border-obsidian-800 mb-6">
+              <span class="text-xs font-mono uppercase text-ochre-500">Structural Analysis Output</span>
+              <span class="text-[10px] font-mono text-sand-300" id="jsStatus">Live Dynamic JS Mode</span>
+            </div>
+
+            <div id="outputContainer" class="space-y-6">
+              {serverResult ? (
+                <div>
+                  <div class="text-xs font-mono text-sand-300 uppercase mb-1">Recommended Holding Architecture:</div>
+                  <div class="font-serif text-2xl text-ochre-400 font-semibold mb-4">{serverResult.recommendedStructure}</div>
+
+                  <div class="space-y-4 text-xs font-mono border-t border-obsidian-800 pt-4">
+                    <div>
+                      <span class="text-sand-300 block">Estate Tax Exposure (IRC § 2101):</span>
+                      <span class="text-emerald-400 font-semibold">{serverResult.estateTaxRisk}</span>
+                    </div>
+                    <div>
+                      <span class="text-sand-300 block">Withholding Tax Profile (IRC § 1445/1441):</span>
+                      <span class="text-sand-100">{serverResult.withholdingRate}</span>
+                    </div>
+                    <div>
+                      <span class="text-sand-300 block">Structural Rationale:</span>
+                      <p class="text-sand-200 font-sans text-sm mt-1 leading-relaxed">{serverResult.rationale}</p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <div class="text-xs font-mono text-sand-300 uppercase mb-1">Default Institutional Configuration:</div>
+                  <div class="font-serif text-2xl text-ochre-400 font-semibold mb-4" id="outStructure">
+                    DIFC SPV + Cayman C-Corp Blocker + US Real Estate LLC
+                  </div>
+
+                  <div class="space-y-4 text-xs font-mono border-t border-obsidian-800 pt-4">
+                    <div>
+                      <span class="text-sand-300 block">Estate Tax Exposure (IRC § 2101):</span>
+                      <span class="text-emerald-400 font-semibold" id="outEstate">Protected (0% Estate Tax exposure under IRC § 2104)</span>
+                    </div>
+                    <div>
+                      <span class="text-sand-300 block">Withholding Tax Profile (IRC § 1445/1441):</span>
+                      <span class="text-sand-100" id="outWht">15% FIRPTA WHT at disposition; 21% US Corp Income Tax</span>
+                    </div>
+                    <div>
+                      <span class="text-sand-300 block">Structural Rationale:</span>
+                      <p class="text-sand-200 font-sans text-sm mt-1 leading-relaxed" id="outRationale">
+                        For $5M+ US real estate allocations, the DIFC SPV acts as top-tier foreign shareholding entity. The US LLC holds title to property while the corporate blocker insulates the HNW principal from 40% US estate tax and direct US IRS individual reporting.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-obsidian-800 text-[11px] text-sand-300 leading-relaxed font-mono">
+              <strong class="text-ochre-500">Statutory References:</strong> US Internal Revenue Code §§ 2101, 2104, 1445, 1441; DIFC Special Purpose Vehicle Regulations 2018; ADGM Foundations Regulations 2017.
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 p-6 text-xs text-amber-900 space-y-2">
+            <div class="font-semibold font-mono uppercase text-amber-800">Mandate Verification Note</div>
+            <p>
+              This selector provides high-level structural modeling based on codified statutory parameters. Final entity choices depend on specific debt leverage ratios, FIRPTA Section 897(i) elections, and treaty status of secondary beneficiary trusts.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Comparison Table of Entity Mechanics -->
+  <section class="py-16 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+        Entity Mechanics Comparison Matrix
+      </h2>
+      <div class="overflow-x-auto bg-white border border-sand-200">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+              <th class="p-3 border border-obsidian-900">Entity Jurisdiction</th>
+              <th class="p-3 border border-obsidian-900">Legal System</th>
+              <th class="p-3 border border-obsidian-900">US Estate Tax Blocker Status</th>
+              <th class="p-3 border border-obsidian-900">Annual UAE Corporate Tax</th>
+              <th class="p-3 border border-obsidian-900">Primary Regulatory Benefit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sand-200 text-slate-800">
+            <tr>
+              <td class="p-3 font-semibold text-obsidian-950">DIFC SPV / Prescribed Co</td>
+              <td class="p-3">English Common Law</td>
+              <td class="p-3 text-emerald-700 font-semibold">Yes (Foreign Corp)</td>
+              <td class="p-3">0% (Qualifying Holding Co)</td>
+              <td class="p-3">DIFC Courts jurisdiction & clean ring-fencing</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-obsidian-950">ADGM SPV / Foundation</td>
+              <td class="p-3">English Common Law</td>
+              <td class="p-3 text-emerald-700 font-semibold">Yes (Foreign Corp)</td>
+              <td class="p-3">0% (Qualifying Holding Co)</td>
+              <td class="p-3">Flexible foundation asset control & succession</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-obsidian-950">Cayman / BVI HoldCo</td>
+              <td class="p-3">English Common Law</td>
+              <td class="p-3 text-emerald-700 font-semibold">Yes (Foreign Corp)</td>
+              <td class="p-3">N/A (Offshore)</td>
+              <td class="p-3">Traditional US institutional fund compatibility</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-obsidian-950">Delaware C-Corp</td>
+              <td class="p-3">US Federal / State Law</td>
+              <td class="p-3 text-red-700 font-semibold">No (US Situs Asset)</td>
+              <td class="p-3">N/A</td>
+              <td class="p-3">Eliminates FIRPTA at individual level</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-sand-50 border-b border-sand-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-8 text-center">
+        Structure Selector Frequently Asked Questions
+      </h2>
+      <div class="space-y-6">
+        {faqs.map((faq, idx) => (
+          <div class="bg-white border border-sand-200 p-6">
+            <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+              <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+              <span>{faq.question}</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed pl-6">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links Navigation -->
+  <section class="py-12 bg-sand-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs font-mono">
+      <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+        <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 hover:underline">US Estate Tax Mitigation &rarr;</a>
+        <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+        <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Customized Structural Blueprint"
+        subtitle="Consult directly with our cross-border specialists to refine holding structures for your portfolio."
+      />
+    </div>
+  </section>
+
+  <!-- Client-side Calculation Script for JS Users -->
+  <script>
+    const assetClassSelect = document.getElementById('assetClass') as HTMLSelectElement | null;
+    const amountSelect = document.getElementById('amount') as HTMLSelectElement | null;
+    const investorTypeSelect = document.getElementById('investorType') as HTMLSelectElement | null;
+    const form = document.getElementById('structureForm');
+
+    function updateJSOutput() {
+      if (!assetClassSelect || !amountSelect) return;
+
+      const assetClass = assetClassSelect.value;
+      const amount = parseFloat(amountSelect.value);
+
+      const outStructure = document.getElementById('outStructure');
+      const outEstate = document.getElementById('outEstate');
+      const outWht = document.getElementById('outWht');
+      const outRationale = document.getElementById('outRationale');
+
+      if (!outStructure || !outEstate || !outWht || !outRationale) return;
+
+      if (assetClass === 'real-estate') {
+        if (amount < 5000000) {
+          outStructure.innerText = "Two-Tier Foreign Corporate Blocker (DIFC SPV + Cayman C-Corp + US LLC)";
+          outEstate.innerText = "Protected (0% Estate Tax under IRC § 2104 foreign share ownership)";
+          outWht.innerText = "15% FIRPTA withholding at property disposition (IRC § 1445)";
+          outRationale.innerText = "Shields NRA principal from direct US estate tax. US LLC handles operating revenue; foreign corporate blocker holds LLC interests to prevent individual US situs exposure.";
+        } else {
+          outStructure.innerText = "DIFC/ADGM Foundation + Foreign SPV Blocker + US Real Estate C-Corp (with § 897(i) election)";
+          outEstate.innerText = "Protected (0% Estate Tax exposure)";
+          outWht.innerText = "Managed via Section 897(i) election or corporate entity sale";
+          outRationale.innerText = "Ideal for $5M+ portfolios. Common law foundation provides perpetual governance and Sharia-compliant wealth transition while foreign corporate blocker insulates principal from US IRS audits.";
+        }
+      } else if (assetClass === 'private-equity') {
+        outStructure.innerText = "ADGM / DIFC SPV + US LP / Pass-Through Entity";
+        outEstate.innerText = "Protected (Foreign corporate entity holds US Partnership interest)";
+        outWht.innerText = "30% WHT on US FDAP income (IRC § 1441) unless structured via leveraged debt";
+        outRationale.innerText = "Insulates foreign principal from US trade or business status (ECI / IRC § 871(b)).";
+      } else {
+        outStructure.innerText = "DIFC Prescribed Company / SPV + Foreign Holding Co";
+        outEstate.innerText = "Protected (0% Estate Tax exposure)";
+        outWht.innerText = "30% statutory WHT on US equity dividends (IRC § 1441)";
+        outRationale.innerText = "Prevents US estate tax exposure on US stock market portfolios exceeding $60,000 limit.";
+      }
+    }
+
+    if (form) {
+      form.addEventListener('change', updateJSOutput);
+      updateJSOutput();
+    }
+  </script>
+</Layout>

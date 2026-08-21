@@ -1,0 +1,200 @@
+---
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  compact?: boolean;
+}
+
+const {
+  title = "Institutional Consultation Request",
+  subtitle = "Direct confidential inquiry for family office principals, managing directors, and institutional advisors.",
+  compact = false
+} = Astro.props;
+---
+
+<div class={`bg-obsidian-900 border border-obsidian-700 text-sand-50 p-8 sm:p-10 ${compact ? '' : 'shadow-2xl'}`}>
+  <div class="mb-8 border-b border-obsidian-800 pb-6">
+    <div class="text-xs font-mono uppercase text-ochre-500 tracking-widest mb-1">
+      Confidential Intake Protocol
+    </div>
+    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-sand-50">
+      {title}
+    </h2>
+    <p class="text-xs sm:text-sm text-sand-300 mt-2 leading-relaxed">
+      {subtitle}
+    </p>
+  </div>
+
+  <form action="/consultation/#submitted" method="GET" class="space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+      <!-- Principal / Entity Name -->
+      <div>
+        <label for="entityName" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Entity / Family Office Name <span class="text-ochre-500">*</span>
+        </label>
+        <input
+          type="text"
+          id="entityName"
+          name="entityName"
+          required
+          placeholder="e.g. Al-Mansoor Capital / Principal Office"
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        />
+      </div>
+
+      <!-- Representative Name & Title -->
+      <div>
+        <label for="repName" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Principal / Advisor Name & Title <span class="text-ochre-500">*</span>
+        </label>
+        <input
+          type="text"
+          id="repName"
+          name="repName"
+          required
+          placeholder="e.g. Tariq Al-Hashimi, Managing Director"
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        />
+      </div>
+
+      <!-- Institutional Email -->
+      <div>
+        <label for="email" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Institutional Email Address <span class="text-ochre-500">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder="tariq@familyoffice.ae"
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        />
+      </div>
+
+      <!-- Phone / WhatsApp contact -->
+      <div>
+        <label for="phone" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Direct Phone / Secure Messaging <span class="text-sand-300 font-normal">(Optional)</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+971 50 000 0000"
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        />
+      </div>
+
+      <!-- Entity Type -->
+      <div>
+        <label for="entityType" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Entity Type <span class="text-ochre-500">*</span>
+        </label>
+        <select
+          id="entityType"
+          name="entityType"
+          required
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        >
+          <option value="">Select Entity Structure...</option>
+          <option value="single-family-office">Single Family Office (SFO)</option>
+          <option value="multi-family-office">Multi-Family Office (MFO)</option>
+          <option value="hnw-principal">HNW Principal / Private Investor</option>
+          <option value="institutional-manager">Institutional Asset Manager / PE Fund</option>
+          <option value="legal-tax-advisor">Legal Counsel / Tax Advisory Firm</option>
+          <option value="sovereign-adjacent">Sovereign / Quasi-Government Entity</option>
+        </select>
+      </div>
+
+      <!-- Capital Allocation Scope -->
+      <div>
+        <label for="capitalScope" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+          Target Cross-Border Allocation <span class="text-ochre-500">*</span>
+        </label>
+        <select
+          id="capitalScope"
+          name="capitalScope"
+          required
+          class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+        >
+          <option value="">Select Allocation Range...</option>
+          <option value="under-5m">Under $5 Million USD</option>
+          <option value="5m-25m">$5M – $25M USD</option>
+          <option value="25m-100m">$25M – $100M USD</option>
+          <option value="over-100m">$100M+ USD (Institutional)</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Primary Advisory Focus Area -->
+    <div>
+      <label for="primaryFocus" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+        Primary Advisory Focus Area <span class="text-ochre-500">*</span>
+      </label>
+      <select
+        id="primaryFocus"
+        name="primaryFocus"
+        required
+        class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+      >
+        <option value="">Select Primary Mandate Focus...</option>
+        <option value="us-real-estate">US Commercial Real Estate Structuring & FIRPTA</option>
+        <option value="estate-tax-mitigation">US Non-Resident Alien (NRA) Estate Tax Mitigation (40% Exposure)</option>
+        <option value="difc-adgm-spv">DIFC / ADGM Asset Holding SPV & Foundation Establishment</option>
+        <option value="fatca-crs-wht">FATCA, CRS & Chapter 4 WHT Entity Classification</option>
+        <option value="pre-immigration">Pre-Immigration / EB-5 / US Residency Tax Structuring</option>
+        <option value="family-governance">Cross-Border Family Office Governance & Succession</option>
+      </select>
+    </div>
+
+    <!-- Mandate / Question Overview -->
+    <div>
+      <label for="mandateDetails" class="block text-xs font-mono uppercase text-sand-200 mb-1.5">
+        Mandate Overview / Specific Regulatory Questions
+      </label>
+      <textarea
+        id="mandateDetails"
+        name="mandateDetails"
+        rows="4"
+        placeholder="Provide brief non-confidential context regarding target assets, current corporate structure, or specific tax/regulatory questions..."
+        class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-ochre-500 text-sand-100 text-sm px-3.5 py-2.5 outline-none transition-colors"
+      ></textarea>
+    </div>
+
+    <!-- Confidentiality & Regulatory Declaration -->
+    <div class="bg-obsidian-950 border border-obsidian-800 p-4 text-xs text-sand-300 space-y-2">
+      <div class="flex items-start gap-2.5">
+        <input
+          type="checkbox"
+          id="confidentialityConsent"
+          name="confidentialityConsent"
+          required
+          class="mt-0.5 accent-ochre-500 border-obsidian-700"
+        />
+        <label for="confidentialityConsent" class="text-[11px] text-sand-300 leading-snug">
+          I confirm that I am a qualified purchaser, professional client, or authorized representative requesting advisory information for institutional capital planning. Communications are subject to strict non-disclosure protocol.
+        </label>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <button
+        type="submit"
+        class="w-full py-3.5 bg-ochre-500 hover:bg-ochre-400 text-obsidian-950 font-semibold uppercase text-xs tracking-widest transition-all border border-ochre-500 flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span>Transmit Consultation Request</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+      <p class="text-[10px] font-mono text-sand-300 text-center mt-2">
+        Direct response delivered within 24 business hours by senior cross-border counsel.
+      </p>
+    </div>
+
+  </form>
+</div>

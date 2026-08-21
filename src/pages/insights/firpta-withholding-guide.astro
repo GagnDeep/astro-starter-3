@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "What defines a United States Real Property Holding Corporation (USRPHC)?",
+    answer: "Under IRC Section 897(c)(2), a domestic US corporation is classified as a USRPHC if the fair market value of its US Real Property Interests (USRPIs) equals or exceeds 50% of the total fair market value of its global real property assets plus any other assets used in a trade or business."
+  },
+  {
+    question: "How does IRS Form 8288-B reduce FIRPTA withholding prior to closing?",
+    answer: "A foreign seller can submit IRS Form 8288-B (Application for Withholding Certificate) prior to closing. If filed before the closing date, the buyer/escrow agent may hold the 15% withheld funds in escrow rather than remitting them to the IRS, pending the IRS determination of actual maximum tax liability."
+  },
+  {
+    question: "Why do buyers hesitate to waive FIRPTA withholding without an official IRS certificate?",
+    answer: "Under IRC Section 1445(a), the transferee (buyer) is personally liable for the full 15% withholding tax plus interest and penalties if they fail to withhold from a foreign seller who ultimately defaults on US tax."
+  }
+];
+---
+
+<Layout
+  title="FIRPTA 15% Tax Withholding Guide for Foreign Investors | IRS Form 8288-A"
+  description="Practical guide for Gulf family offices disposing of US real property. FIRPTA 15% gross withholding mechanics, IRS Form 8288-B withholding certificates, and Section 897(i) elections."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Technical Briefing II &bull; Official Sources Cited &bull; Dated Oct 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        FIRPTA 15% Tax Withholding & Structuring Guide
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Navigating Foreign Investment in Real Property Tax Act (FIRPTA) withholding rules on dispositions of US commercial real estate and real property holding corporations.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How can a foreign corporate seller avoid losing 15% of the gross sale proceeds to FIRPTA withholding when disposing of a $20M US real estate asset?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Under IRC Section 1445, a buyer acquiring US real property from a non-US person must withhold 15% of the gross purchase price at closing and remit it to the IRS within 20 days. On a $20M transaction with $2M net gain, 15% gross withholding equals $3,000,000—far exceeding the actual maximum federal corporate capital gains tax ($420,000 at 21%). Our briefing outlines IRS Form 8288-B withholding certificates, Section 897(i) elections, and corporate share dispositions to preserve seller liquidity.
+        </p>
+      </div>
+
+      <!-- Worked Comparative Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Comparative Financial Analysis: $20,000,000 US Commercial Real Estate Sale
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse font-mono">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 uppercase">
+                <th class="p-3 border border-obsidian-900">Disposition Strategy</th>
+                <th class="p-3 border border-obsidian-900">Gross Sale Proceeds</th>
+                <th class="p-3 border border-obsidian-900">FIRPTA Gross Withholding (15%)</th>
+                <th class="p-3 border border-obsidian-900">Actual US Tax Due (21% Corp Rate)</th>
+                <th class="p-3 border border-obsidian-900">Immediate Liquidity at Closing</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Standard FIRPTA Closing (No Certificate)</td>
+                <td class="p-3">$20,000,000</td>
+                <td class="p-3 text-red-700 font-semibold">$3,000,000 Remitted to IRS</td>
+                <td class="p-3">$420,000 (on $2M gain)</td>
+                <td class="p-3 text-red-700 font-semibold">$17,000,000 (Blocked)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Form 8288-B IRS Withholding Certificate</td>
+                <td class="p-3">$20,000,000</td>
+                <td class="p-3 text-amber-700 font-semibold">$420,000 Held in Escrow</td>
+                <td class="p-3">$420,000 (Maximum Tax)</td>
+                <td class="p-3 text-emerald-700 font-semibold">$19,580,000 Released</td>
+              </tr>
+              <tr class="bg-emerald-50">
+                <td class="p-3 font-semibold text-obsidian-950">Foreign HoldCo Share Disposition</td>
+                <td class="p-3">$20,000,000</td>
+                <td class="p-3 text-emerald-700 font-semibold">$0 USD FIRPTA Withholding</td>
+                <td class="p-3 text-emerald-700">$0 US Tax (Stock Sale)</td>
+                <td class="p-3 text-emerald-700 font-semibold">$20,000,000 (100% Liquidity)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of IRS Processing Delays & Escrow Friction
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While IRS Form 8288-B reduces withholding from $3,000,000 to actual tax due ($420,000), IRS processing times for withholding certificates frequently range from 90 to 180 days. During this period, the escrow agent must hold the full 15% withheld funds ($3,000,000) in a restricted escrow account until the IRS issues the official Withholding Certificate. Transaction documentation must explicitly include FIRPTA escrow clauses.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          FIRPTA Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+          <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+          <a href="/insights/us-corporate-transparency-act/" class="text-ochre-600 hover:underline">US Corporate Transparency Act &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request FIRPTA Mitigation Review"
+        subtitle="Submit property disposition parameters for Form 8288-B withholding certificate filing."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

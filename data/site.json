@@ -1,8 +1,15 @@
 {
-  "site_title": "Astro Starter",
-  "description": "A starter template for Astro with Editable Regions, for CloudCannon CMS.",
-  "twitter_site": "",
-  "image": "/images/logos/logo-wordmark-blue.png",
-  "image_alt": "CloudCannon logo",
-  "default_author": "CloudCannon"
+  "title": "Dubai USA Capital | Gulf–US Cross-Border Investment Advisory",
+  "description": "Discreet, institutional cross-border advisory for Gulf family offices and HNW principals investing in US assets. Tax-aware entity structuring, estate tax mitigation, and regulatory compliance.",
+  "url": "https://dubaiusacapital.com",
+  "firmName": "Dubai USA Capital [NEEDS CONFIRMATION]",
+  "jurisdiction": "DIFC / ADGM / US [NEEDS CONFIRMATION]",
+  "regulatoryStatus": "Exempt Advisory & Representative Office [NEEDS CONFIRMATION]",
+  "reviewDate": "October 24, 2024",
+  "notAdviceDisclaimer": "This platform provides general structural and educational analysis for qualified institutional buyers, family offices, and HNW principals. Content does not constitute legal, tax, or investment advice, nor an offer or solicitation to purchase or sell securities in any jurisdiction.",
+  "contact": {
+    "email": "inquiries@dubaiusacapital.com",
+    "uaeOffice": "Level 14, Al Khatem Tower, ADGM Square, Al Maryah Island, Abu Dhabi, UAE [NEEDS CONFIRMATION]",
+    "usOffice": "767 Fifth Avenue, 28th Floor, New York, NY 10153, USA [NEEDS CONFIRMATION]"
+  }
 }

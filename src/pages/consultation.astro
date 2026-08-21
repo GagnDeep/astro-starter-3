@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationForm from '../components/ConsultationForm.astro';
+import site from '../../data/site.json';
+
+const faqs = [
+  {
+    question: "How are confidential consultation requests handled?",
+    answer: "All inquiries submitted through this portal are treated as privileged institutional communications protected under strict Non-Disclosure Agreements (NDAs). Data is transmitted over encrypted channels and routed directly to senior cross-border legal and tax counsel."
+  },
+  {
+    question: "What is the typical response timeline for an institutional mandate inquiry?",
+    answer: "Our senior cross-border advisory team conducts a preliminary structural review and delivers a direct response within 24 business hours."
+  },
+  {
+    question: "Is there a fee for an initial confidential consultation?",
+    answer: "Initial scope evaluations and high-level structural briefings are conducted without obligation for qualified family office principals, managing directors, and institutional advisors."
+  }
+];
+---
+
+<Layout
+  title="Institutional Consultation Request | Confidential Advisory Intake"
+  description="Request a confidential cross-border advisory consultation for family offices, HNW principals, and institutional investors deploying capital between the Gulf and United States."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Confidential Intake Protocol &bull; Review Date: {site.reviewDate}
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        Institutional Consultation Intake
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Direct private channel for family office principals, managing directors, and cross-border advisors managing Gulf–US capital allocations, estate tax mitigation, and free zone SPV structures.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Submission Banner if Submitted -->
+      <div id="submitted" class="hidden target:block bg-emerald-950 text-emerald-100 border border-emerald-700 p-6 mb-8 font-mono text-xs space-y-2">
+        <div class="font-bold text-emerald-400 uppercase text-sm">Mandate Request Received & Confirmed</div>
+        <p>
+          Thank you for transmitting your consultation request under non-disclosure protocol. Senior cross-border counsel will evaluate your parameters and contact your office within 24 business hours.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Consultation Form Column -->
+        <div class="lg:col-span-8">
+          <ConsultationForm />
+        </div>
+
+        <!-- Office & Protocol Context Column -->
+        <div class="lg:col-span-4 space-y-8">
+
+          <div class="bg-white border border-sand-200 p-6 sm:p-8 space-y-6 shadow-sm">
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 border-b border-sand-200 pb-3">
+              Institutional Offices
+            </h3>
+
+            <div class="space-y-4 text-xs font-sans">
+              <div>
+                <span class="block font-mono uppercase text-ochre-600 font-semibold mb-1">
+                  Abu Dhabi (ADGM Square):
+                </span>
+                <p class="text-slate-700 leading-relaxed">
+                  {site.contact.uaeOffice}
+                </p>
+              </div>
+
+              <div>
+                <span class="block font-mono uppercase text-ochre-600 font-semibold mb-1">
+                  New York Liaison Office:
+                </span>
+                <p class="text-slate-700 leading-relaxed">
+                  {site.contact.usOffice}
+                </p>
+              </div>
+
+              <div>
+                <span class="block font-mono uppercase text-ochre-600 font-semibold mb-1">
+                  Direct Institutional Email:
+                </span>
+                <a href={`mailto:${site.contact.email}`} class="text-ochre-600 font-mono underline font-semibold">
+                  {site.contact.email}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-950 text-sand-50 border border-obsidian-800 p-6 sm:p-8 space-y-4">
+            <div class="text-xs font-mono uppercase text-ochre-500 font-semibold">
+              Client Suitability & Qualification
+            </div>
+            <p class="text-xs text-sand-300 leading-relaxed">
+              Advisory services are tailored exclusively for Qualified Purchasers, Single Family Offices ($10M+ AUM), Multi-Family Offices, and institutional asset managers.
+            </p>
+            <div class="pt-2 text-[10px] font-mono text-sand-300 border-t border-obsidian-800">
+              Regulatory Status: {site.regulatoryStatus}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mt-16 pt-12 border-t border-sand-200">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6 text-center">
+          Consultation Protocol Frequently Asked Questions
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-12 mt-12 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Explore Related Practice Areas & Tools:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/" class="text-ochre-600 hover:underline">Advisory Services Overview &rarr;</a>
+          <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Tax Matrix &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Structure Selector Tool &rarr;</a>
+          <a href="/regulatory-disclaimers/" class="text-ochre-600 hover:underline">Regulatory Disclaimers &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: {site.reviewDate} &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

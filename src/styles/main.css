@@ -1,4 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-obsidian-950: #0B0F17;
+  --color-obsidian-900: #121824;
+  --color-obsidian-800: #1C2536;
+  --color-obsidian-700: #2C3A52;
+
+  --color-sand-50: #FAF9F6;
+  --color-sand-100: #F4F1EA;
+  --color-sand-200: #E7E2D5;
+  --color-sand-300: #D5CDBA;
+
+  --color-ochre-500: #B8860B;
+  --color-ochre-600: #966B08;
+  --color-ochre-400: #D4AF37;
+
+  --color-slate-600: #4B5563;
+  --color-slate-700: #374151;
+  --color-slate-800: #1F2937;
+}
 
 @layer base {
   * {
@@ -8,116 +33,173 @@
   }
 
   html {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--color-sand-50);
+    color: var(--color-obsidian-950);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  main {
+  body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
 
-  img {
-    object-fit: cover;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
   }
+
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom geometric motif pattern */
+.motif-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(184, 134, 11, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 134, 11, 0.07) 1px, transparent 1px);
+}
+
+.motif-lines {
+  background-image: repeating-linear-gradient(45deg, rgba(28, 37, 54, 0.03) 0, rgba(28, 37, 54, 0.03) 1px, transparent 0, transparent 50px);
 }
 
 @layer components {
-  .prose h1,
-  .prose h2,
-  .prose h3,
-  .prose h4 {
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    text-wrap: balance;
-    line-height: 1.2;
-    max-width: 72ch;
+  .prose {
+    color: #1c2536;
+    max-width: 76ch;
   }
-  .prose h1 { font-size: 2rem; }
-  .prose h2 { font-size: 1.75rem; }
-  .prose h3 { font-size: 1.5rem; }
-  .prose h4 { font-size: 1.25rem; }
 
-  .prose p,
-  .prose a,
-  .prose ol li,
-  .prose ul li {
+  .prose h1 {
+    font-family: var(--font-serif);
+    font-size: 2.75rem;
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #0b0f17;
+  }
+
+  .prose h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.25;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #0b0f17;
+    border-bottom: 1px solid #e7e2d5;
+    padding-bottom: 0.5rem;
+  }
+
+  .prose h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: #121824;
+  }
+
+  .prose p {
+    font-size: 1.0625rem;
     line-height: 1.75;
-    max-width: 72ch;
-    text-wrap: pretty;
+    margin-bottom: 1.25rem;
+    color: #2c3a52;
   }
-  .prose p,
-  .prose ol,
-  .prose ul {
+
+  .prose ul, .prose ol {
     margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
   }
-  .prose li p {
-    margin-bottom: 0.125rem;
-  }
-  .prose li {
-    margin-bottom: 0.25rem;
-    max-width: fit-content;
-  }
-  .prose blockquote {
-    font-style: italic;
-    border-left: 5px solid #000;
-    padding-inline: 1rem;
-    margin-inline: 0;
-    margin-block: 1rem;
-  }
+
   .prose ul li {
-    margin-inline: 1rem;
-    padding-block: 0.125rem;
-    list-style: disc;
+    list-style-type: square;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
   }
+
   .prose ol li {
     list-style-type: decimal;
-    padding-block: 0.125rem;
-    margin-inline: 1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
   }
-  .prose a {
-    color: #034ad8;
-    text-decoration: underline;
-    text-underline-offset: 0.1rem;
-    cursor: pointer;
+
+  .prose blockquote {
+    border-left: 3px solid #b8860b;
+    padding-left: 1.25rem;
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: #121824;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
   }
-  .prose sup { vertical-align: super; font-size: smaller; }
-  .prose sub { vertical-align: sub; font-size: smaller; }
+
   .prose table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9375rem;
+  }
+
+  .prose th {
+    background-color: #121824;
+    color: #faf9f6;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border: 1px solid #1c2536;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .prose td {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e7e2d5;
+    background-color: #ffffff;
+    color: #1c2536;
+  }
+
+  .prose tr:nth-child(even) td {
+    background-color: #faf9f6;
+  }
+
+  .prose fieldset {
+    border: 1px solid #d5cdba;
+    padding: 1.5rem;
+    background-color: #ffffff;
     margin-bottom: 1.5rem;
   }
-  .prose table p { margin-bottom: 0; padding-block: 0.5rem; }
-  .prose th,
-  .prose td {
-    border: 1px solid #e5e5e5;
-    padding: 0.5rem;
+
+  .prose label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #121824;
+    margin-bottom: 0.375rem;
   }
-  .prose thead { background-color: #f5f5f5; }
-  .prose img {
-    max-width: 100%;
-    height: auto;
-    margin: 1rem auto;
+
+  .prose input, .prose select, .prose textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #d5cdba;
+    background-color: #faf9f6;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: #0b0f17;
   }
-  .prose hr {
-    border: 0;
-    border-top: 1px solid #d4d4d4;
-    margin: 1.5rem 0;
-  }
-  .prose pre {
-    margin-block: 1.5rem;
-    padding: 1rem;
-  }
-  .prose p > code,
-  .prose li > code {
-    background-color: #f5f5f5;
-    color: inherit;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
+
+  .prose input:focus, .prose select:focus, .prose textarea:focus {
+    outline: none;
+    border-color: #b8860b;
+    box-shadow: 0 0 0 1px #b8860b;
   }
 }
-
-/* CloudCannon content editor alignment classes */
-.align-left { text-align: left; }
-.align-center { text-align: center; }
-.align-right { text-align: right; }
-.align-justify { text-align: justify; }

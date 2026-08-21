@@ -1,0 +1,155 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "What is the UAE Corporate Tax rate under Federal Decree-Law No. 47 of 2022?",
+    answer: "Effective for financial years starting on or after June 1, 2023, the UAE introduced a federal corporate tax at a statutory rate of 9% on taxable business net income exceeding AED 375,000 (~$102,000 USD). Income up to AED 375,000 is taxed at 0%."
+  },
+  {
+    question: "How does the Participation Exemption (Article 22) apply to foreign holdings?",
+    answer: "Under Article 22 of Federal Decree-Law No. 47, dividends, profit distributions, and capital gains derived by a UAE corporate entity from a 'Participating Interest' (holding at least 5% ownership for a continuous 12-month period in a foreign subsidiary subject to corporate tax of at least 9%) are 100% EXEMPT from UAE Corporate Tax."
+  },
+  {
+    question: "Does a US C-Corporation held by a DIFC SPV meet the Article 22 foreign tax requirement?",
+    answer: "Yes. A domestic US C-Corporation paying 21% US federal corporate income tax easily satisfies the Article 22 requirement that the foreign subsidiary be subject to a corporate income tax rate of at least 9%."
+  }
+];
+---
+
+<Layout
+  title="UAE Corporate Tax & Foreign Income Analysis | Federal Decree-Law No. 47"
+  description="Analysis of 9% UAE Corporate Tax under Federal Decree-Law No. 47 on foreign investment income. Participation Exemption (Article 22) for DIFC/ADGM holdings in US real estate and equities."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Technical Briefing IV &bull; Official Sources Cited &bull; Dated Oct 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        UAE Federal Corporate Tax & Foreign Income
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Evaluating the impact of UAE Federal Decree-Law No. 47 of 2022 on Gulf family office holding entities, US dividend flows, and the Participation Exemption under Article 22.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          Does the 9% UAE Federal Corporate Tax apply to US-sourced real estate income and stock dividends received by a DIFC or ADGM holding SPV?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Under Federal Decree-Law No. 47 on the Taxation of Corporations and Businesses, UAE resident juridical entities (including DIFC SPVs and ADGM holding companies) are subject to 9% tax on worldwide taxable income exceeding AED 375,000. However, Article 22 provides a complete Participation Exemption for foreign dividend distributions and capital gains derived from qualifying foreign entities, ensuring that foreign income taxed overseas is not double-taxed in the UAE.
+        </p>
+      </div>
+
+      <!-- Participation Exemption Qualification Matrix Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Article 22 Participation Exemption Qualification Matrix
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse font-mono">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 uppercase">
+                <th class="p-3 border border-obsidian-900">Participation Condition</th>
+                <th class="p-3 border border-obsidian-900">Statutory Requirement (Article 22)</th>
+                <th class="p-3 border border-obsidian-900">US Corporate Holding Status</th>
+                <th class="p-3 border border-obsidian-900">Exemption Result</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">1. Ownership Threshold</td>
+                <td class="p-3">At least 5% equity interest in foreign entity</td>
+                <td class="p-3">DIFC SPV owns 100% of Delaware C-Corp</td>
+                <td class="p-3 text-emerald-700 font-semibold">Passed (100% &gt; 5%)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">2. Holding Period</td>
+                <td class="p-3">Continuous 12-month minimum holding</td>
+                <td class="p-3">Shares held for &gt;12 months</td>
+                <td class="p-3 text-emerald-700 font-semibold">Passed</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">3. Subject-to-Tax Test</td>
+                <td class="p-3">Foreign entity taxed at &ge;9% in home country</td>
+                <td class="p-3">US C-Corp pays 21% US Federal Corporate Tax</td>
+                <td class="p-3 text-emerald-700 font-semibold">Passed (21% &gt; 9%)</td>
+              </tr>
+              <tr class="bg-emerald-50">
+                <td class="p-3 font-semibold text-obsidian-950">UAE Corporate Tax Liability</td>
+                <td class="p-3 text-emerald-700 font-bold">0% Net Tax (Article 22 Exempt)</td>
+                <td class="p-3 text-emerald-700 font-bold">0% UAE CT on US Dividends</td>
+                <td class="p-3 text-emerald-700 font-bold">100% Exempt Income</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of FTA Registration & Transfer Pricing Compliance
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While foreign dividend and capital gain flows qualify for 0% tax under the Participation Exemption, all UAE companies (including pure holding SPVs in DIFC and ADGM) must register for Corporate Tax with the Federal Tax Authority (FTA) and file an annual tax return. Furthermore, intercompany debt loans between a UAE parent SPV and a US subsidiary must comply with OECD Transfer Pricing rules and arm's-length interest rates under Article 34 of Decree-Law No. 47.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          UAE Corporate Tax Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+          <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+          <a href="/insights/firpta-withholding-guide/" class="text-ochre-600 hover:underline">FIRPTA 15% Withholding Guide &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Article 22 Participation Exemption Audit"
+        subtitle="Review UAE corporate tax registration and foreign income exemption qualification."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

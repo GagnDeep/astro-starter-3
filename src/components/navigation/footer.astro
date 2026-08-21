@@ -1,27 +1,122 @@
 ---
-import { footer } from "../../../data/navigation.json";
+import navigation from "../../../data/navigation.json";
+import site from "../../../data/site.json";
+
+const footerNav = navigation.footer;
 ---
 
-<footer class="bg-gray-800 text-white">
-  <div class="mx-auto max-w-6xl px-8 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-8">
-      <a class="flex justify-center sm:justify-start" href={footer.logo_url}>
-        <img class="w-48" src={footer.logo} alt={footer.logo_alt_text} />
-      </a>
+<footer class="bg-obsidian-950 text-sand-200 border-t border-obsidian-800 pt-16 pb-12 font-sans">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-obsidian-800">
 
-      <ul class="flex gap-6 items-center justify-center">
-        {footer.links.map((link) => (
-          <li>
-            <a class="hover:text-gray-300 transition-colors" href={link.link}>
-              {link.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <!-- Brand & Mission Column -->
+      <div class="md:col-span-5 space-y-6">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-9 h-9 border border-ochre-500 flex items-center justify-center bg-obsidian-900">
+            <svg class="w-5 h-5 text-ochre-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" />
+              <path d="M3 12h18M12 3v18" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </div>
+          <span class="font-serif text-xl tracking-tight text-sand-50 font-semibold">
+            DUBAI USA CAPITAL
+          </span>
+        </a>
 
-      <div class="text-center sm:text-end text-sm text-gray-400">
-        &copy; {new Date().getFullYear()} {footer.copyright}
+        <p class="text-xs text-sand-300 leading-relaxed max-w-md">
+          Cross-border advisory specializing in Gulf–US capital flows, estate tax mitigation, DIFC/ADGM SPV structures, and FATCA/CRS compliance for sovereign-adjacent entities, single family offices, and HNW principals.
+        </p>
+
+        <div class="pt-2 text-xs font-mono text-sand-300 space-y-1">
+          <div><strong class="text-ochre-500">Jurisdiction:</strong> {site.jurisdiction}</div>
+          <div><strong class="text-ochre-500">Regulatory Status:</strong> {site.regulatoryStatus}</div>
+          <div><strong class="text-ochre-500">Platform Review Date:</strong> {site.reviewDate}</div>
+        </div>
+      </div>
+
+      <!-- Quick Links Navigation -->
+      <div class="md:col-span-4 grid grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-xs font-mono uppercase text-ochre-500 tracking-wider mb-4">Advisory Services</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/services/us-real-estate-structuring/" class="hover:text-ochre-400 transition-colors">US Real Estate Structuring</a></li>
+            <li><a href="/services/us-estate-tax-mitigation/" class="hover:text-ochre-400 transition-colors">US Estate Tax Mitigation</a></li>
+            <li><a href="/services/difc-adgm-spv-frameworks/" class="hover:text-ochre-400 transition-colors">DIFC & ADGM SPV Holding</a></li>
+            <li><a href="/services/fatca-crs-compliance/" class="hover:text-ochre-400 transition-colors">FATCA & CRS Compliance</a></li>
+            <li><a href="/services/family-office-governance/" class="hover:text-ochre-400 transition-colors">Family Office Governance</a></li>
+            <li><a href="/services/pre-immigration-tax-planning/" class="hover:text-ochre-400 transition-colors">Pre-Immigration Tax Plan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-mono uppercase text-ochre-500 tracking-wider mb-4">Research & Tools</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/insights/us-uae-tax-matrix/" class="hover:text-ochre-400 transition-colors">US–UAE Bilateral Matrix</a></li>
+            <li><a href="/insights/firpta-withholding-guide/" class="hover:text-ochre-400 transition-colors">FIRPTA 15% Withholding</a></li>
+            <li><a href="/insights/us-corporate-transparency-act/" class="hover:text-ochre-400 transition-colors">US CTA Beneficial Ownership</a></li>
+            <li><a href="/insights/uae-corporate-tax-foreign-income/" class="hover:text-ochre-400 transition-colors">UAE Federal Decree No. 47</a></li>
+            <li><a href="/tools/structure-selector/" class="hover:text-ochre-400 transition-colors">Entity Structure Selector</a></li>
+            <li><a href="/tools/residency-days-tracker/" class="hover:text-ochre-400 transition-colors">US/UAE Days Tracker</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Offices & Consultation -->
+      <div class="md:col-span-3 space-y-4">
+        <h3 class="text-xs font-mono uppercase text-ochre-500 tracking-wider mb-2">Institutional Contact</h3>
+        <div class="text-xs space-y-3 text-sand-300">
+          <div>
+            <span class="block text-sand-100 font-semibold">ADGM Representative Office:</span>
+            <span>{site.contact.uaeOffice}</span>
+          </div>
+          <div>
+            <span class="block text-sand-100 font-semibold">US Liaison Office:</span>
+            <span>{site.contact.usOffice}</span>
+          </div>
+          <div>
+            <span class="block text-sand-100 font-semibold">Direct Email:</span>
+            <a href={`mailto:${site.contact.email}`} class="text-ochre-400 underline">{site.contact.email}</a>
+          </div>
+        </div>
+        <div class="pt-2">
+          <a
+            href="/consultation/"
+            class="inline-block w-full text-center px-3 py-2 bg-obsidian-900 hover:bg-obsidian-800 text-ochre-400 text-xs font-mono uppercase border border-ochre-500/50"
+          >
+            Direct Private Inquiry &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Multi-Jurisdictional Disclaimers & Regulatory Notices -->
+    <div class="py-8 border-b border-obsidian-800 text-[11px] text-sand-300 leading-relaxed space-y-3">
+      <p>
+        <strong class="text-sand-100 uppercase font-mono">Multi-Jurisdictional Regulatory Notice:</strong>
+        Information presented on this website is for institutional education and discussion purposes only. In the United States, advisory services are rendered in compliance with SEC and FINRA exemptions for qualified purchasers where applicable. In the DIFC (Dubai International Financial Centre) and ADGM (Abu Dhabi Global Market), services are limited to professional clients and market counterparties as defined by the DFSA (Dubai Financial Services Authority) and FSRA (Financial Services Regulatory Authority). In the UAE mainland, activities are subject to Securities and Commodities Authority (SCA) regulations.
+      </p>
+      <p>
+        <strong class="text-sand-100 uppercase font-mono">No Performance Claims & Prohibited Solicitation:</strong>
+        No statement on this site constitutes a guarantee of investment performance, tax exemption, or legal outcome. Nothing on this website constitutes an offer to sell or a solicitation of an offer to buy securities, financial instruments, or investment advisory services in any jurisdiction where such offer, solicitation, or distribution would be unlawful prior to registration or qualification under the financial promotion laws of that jurisdiction.
+      </p>
+      <p>
+        <strong class="text-sand-100 uppercase font-mono">Confirmation Ledger:</strong>
+        All mentions of regulatory registrations, licenses, AUM, track record, team credentials, or client engagements marked with <span class="bg-amber-950 text-ochre-400 px-1 py-0.5 border border-ochre-500/40 font-mono text-[10px]">[NEEDS CONFIRMATION]</span> indicate pending regulatory verification or confidential engagement protocols. View the <a href="/regulatory-disclaimers/" class="underline text-ochre-400">Full Regulatory & Confirmation Ledger</a>.
+      </p>
+    </div>
+
+    <!-- Copyright & Bottom Links -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-sand-300 gap-4">
+      <div>
+        &copy; {new Date().getFullYear()} {site.firmName}. All rights reserved.
+      </div>
+      <div class="flex items-center gap-6 text-xs">
+        <a href="/regulatory-disclaimers/" class="hover:text-ochre-400">Regulatory Disclaimers</a>
+        <a href="/consultation/" class="hover:text-ochre-400">Consultation Request</a>
+        <a href="/feed.xml" class="hover:text-ochre-400">RSS Feed</a>
       </div>
     </div>
+
   </div>
 </footer>

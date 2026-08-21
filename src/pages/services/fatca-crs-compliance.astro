@@ -1,0 +1,149 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "What is the key difference between FATCA Chapter 4 and CRS (Common Reporting Standard)?",
+    answer: "FATCA (Foreign Account Tax Compliance Act) is a US tax law enforced by the IRS that requires foreign financial institutions (FFIs) to report accounts held by US citizens and tax residents, backing this with a 30% statutory penalty withholding on US FDAP income. CRS is an OECD multilateral framework adopted by over 110 countries (including the UAE) for the global automatic exchange of tax information (AEOI) on foreign bank accounts of non-US residents."
+  },
+  {
+    question: "Why is correct IRS Form W-8BEN-E classification vital for Gulf family entities?",
+    answer: "Form W-8BEN-E (Certificate of Status of Beneficial Owner for United States Tax Withholding and Reporting) is supplied to US financial institutions, property custodians, and escrow agents. Selecting an incorrect entity classification (e.g. Active NFFE vs Passive NFFE vs Foreign Financial Institution) causes immediate 30% gross tax withholding at the US paying agent level."
+  },
+  {
+    question: "Do DIFC and ADGM SPVs need a Global Intermediary Identification Number (GIIN)?",
+    answer: "Pure passive asset-holding SPVs usually classify as Passive NFFEs (Non-Financial Foreign Entities) and do not require a GIIN, provided they supply UBO control information on Part XXIX of Form W-8BEN-E. However, family office entities managing financial assets under discretionary mandates qualify as Investment Entities (FFIs) and must register on the IRS FATCA portal to obtain a GIIN."
+  }
+];
+---
+
+<Layout
+  title="FATCA, CRS & Chapter 4 Withholding Advisory | Gulf–US Compliance"
+  description="Specialized FATCA, CRS, and Chapter 4 tax compliance advisory for DIFC/ADGM SPVs and Gulf family offices. Entity classification and IRS Form W-8BEN-E execution."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Advisory Mandate IV &bull; Review Date: October 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        FATCA, CRS & Chapter 4 Withholding Compliance
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Protecting Gulf family offices and DIFC/ADGM SPVs from punitive 30% US Chapter 4 withholding tax through precise entity classification and automatic exchange of information (AEOI) governance.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How should a DIFC SPV or ADGM Holding Company classify itself under FATCA Chapter 4 to prevent 30% penalty withholding on US investment income?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Under US Internal Revenue Code Sections 1471 through 1474 (Chapter 4 / FATCA), US paying agents are required to withhold 30% on gross payments of US-sourced dividends, interest, and real estate rents paid to foreign entities unless the foreign entity certifies its tax status on IRS Form W-8BEN-E. Misclassifying a DIFC or ADGM holding vehicle—for example, treating a Passive NFFE as an Active NFFE or failing to disclose US Controlling Persons—triggers automatic statutory withholding.
+        </p>
+      </div>
+
+      <!-- Entity Classification Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          FATCA & CRS Entity Classification Framework for Gulf Entities
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+                <th class="p-3 border border-obsidian-900">Entity Classification Type</th>
+                <th class="p-3 border border-obsidian-900">Definition & Qualification Criteria</th>
+                <th class="p-3 border border-obsidian-900">IRS Form W-8BEN-E Status</th>
+                <th class="p-3 border border-obsidian-900">GIIN & Reporting Requirement</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800 font-mono">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Active NFFE (Non-Financial Entity)</td>
+                <td class="p-3 text-slate-700 font-sans">&lt;50% passive income and &lt;50% passive assets (e.g. active operating business in UAE).</td>
+                <td class="p-3 text-emerald-700 font-semibold">Part XXV (Active NFFE)</td>
+                <td class="p-3 text-emerald-700">No GIIN required; No UBO disclosure on Part XXIX</td>
+              </tr>
+              <tr class="bg-amber-50/50">
+                <td class="p-3 font-semibold text-obsidian-950">Passive NFFE (Holding SPV)</td>
+                <td class="p-3 text-slate-700 font-sans">&gt;50% passive dividend/interest income or holding real estate/equities.</td>
+                <td class="p-3 text-amber-800 font-semibold">Part XXVI (Passive NFFE)</td>
+                <td class="p-3 text-amber-800">No GIIN required; Must certify Substantial US Owners in Part XXIX</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Investment Entity (FFI / Family Office)</td>
+                <td class="p-3 text-slate-700 font-sans">Entity managed by a financial institution or investing gross income primarily in securities.</td>
+                <td class="p-3 text-red-700 font-semibold">Part II (Reporting Model 1 FFI)</td>
+                <td class="p-3 text-red-700 font-semibold">GIIN Required; Annual UAE MoF AEOI Portal reporting</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Annual AEOI Compliance Friction & Penalties
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          FATCA and CRS compliance requires annual maintenance. The UAE Ministry of Finance mandates annual AEOI portal filings for registered FFIs and financial entities in DIFC and ADGM by June 30 each year, even if filing a nil return. Failure to submit compliant FATCA/CRS filings or incorrectly certifying Form W-8BEN-E carries local regulatory fines of up to AED 100,000 under Cabinet Resolution No. 27 of 2020, alongside automatic 30% gross US withholding tax.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Compliance Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+          <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+          <a href="/insights/us-corporate-transparency-act/" class="text-ochre-600 hover:underline">US Corporate Transparency Act &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Form W-8BEN-E & FATCA Classification Audit"
+        subtitle="Review entity classifications, GIIN requirements, and US paying agent documentation."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

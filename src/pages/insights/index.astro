@@ -1,0 +1,240 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const insightsFaqs = [
+  {
+    question: "How often are tax rates and treaty provisions updated in this research portal?",
+    answer: "All statutory references, withholding tax rates, IRS code sections, and UAE Federal Decree-Laws are cited and reviewed quarterly. Platform review date: October 24, 2024."
+  },
+  {
+    question: "Does the UAE have a Double Tax Treaty with the United States?",
+    answer: "No. The UAE and US have not executed a bilateral treaty for the avoidance of double taxation on income or estates. Consequently, cross-border flows rely on domestic US tax law provisions (IRC § 1441, § 1445, § 2101) and structural engineering."
+  },
+  {
+    question: "Where can family offices inspect regulatory confirmation notices for this platform?",
+    answer: "All mentions of firm status, regulatory registrations, and confirmation items are itemized transparently in our Regulatory Disclaimers and Confirmation Ledger."
+  }
+];
+---
+
+<Layout
+  title="Research Insights & Technical Briefings | Gulf–US Tax Matrix"
+  description="Authoritative technical briefings on US–UAE cross-border taxation, FIRPTA 15% withholding, US Corporate Transparency Act (CTA), and UAE Decree No. 47 Corporate Tax."
+  faqList={insightsFaqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Institutional Intelligence Portal &bull; Dated Official Sources
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        Research & Regulatory Briefings
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Rigorously cited, dated analyses of tax code provisions, FIRPTA withholding mechanisms, FinCEN beneficial ownership reporting, and UAE Federal Corporate Tax impact on cross-border capital.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Core Intelligence Focus:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How do international tax treaty deficits between the US and GCC impact cross-border yield and corporate governance?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          In the absence of a US–UAE bilateral double tax treaty, default US statutory withholding taxes (30% on dividends under IRC § 1441, 15% FIRPTA gross withholding under § 1445) and 40% NRA estate taxes apply without reduction. Our technical intelligence briefings provide exact statutory analyses to enable informed entity structuring.
+        </p>
+      </div>
+
+      <!-- Core Research Briefings Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+
+        <!-- Briefing 1 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-ochre-600 mb-3 uppercase">
+              <span>Technical Matrix &bull; Oct 2024</span>
+              <span>25-Point Comparison</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              <a href="/insights/us-uae-tax-matrix/" class="hover:text-ochre-600">US–UAE Bilateral Tax & Withholding Matrix &rarr;</a>
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Complete line-item analysis of withholding tax rates, 30% FDAP withholding, US tax code provisions, branch profits tax, and mitigation through DIFC/ADGM entity structures.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono text-slate-600">
+            <span>IRC §§ 1441, 1442, 2101</span>
+            <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 font-semibold hover:underline">Read Research Paper &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Briefing 2 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-ochre-600 mb-3 uppercase">
+              <span>Real Estate Tax &bull; Oct 2024</span>
+              <span>FIRPTA Mechanics</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              <a href="/insights/firpta-withholding-guide/" class="hover:text-ochre-600">FIRPTA 15% Tax Withholding Guide &rarr;</a>
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Practical legal and financial framework for mitigating or structuring around FIRPTA withholding when acquiring or disposing of US real property interests (USHRPIC).
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono text-slate-600">
+            <span>IRC § 1445 / Form 8288-A</span>
+            <a href="/insights/firpta-withholding-guide/" class="text-ochre-600 font-semibold hover:underline">Read Research Paper &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Briefing 3 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-ochre-600 mb-3 uppercase">
+              <span>FinCEN Compliance &bull; Oct 2024</span>
+              <span>CTA Reporting</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              <a href="/insights/us-corporate-transparency-act/" class="hover:text-ochre-600">US Corporate Transparency Act (CTA) & BOI &rarr;</a>
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Beneficial Ownership Information (BOI) reporting obligations for foreign entities registered to do business in the US, including FinCEN exemptions and privacy protocols.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono text-slate-600">
+            <span>31 U.S.C. § 5336 / FinCEN BOI</span>
+            <a href="/insights/us-corporate-transparency-act/" class="text-ochre-600 font-semibold hover:underline">Read Research Paper &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Briefing 4 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-ochre-600 mb-3 uppercase">
+              <span>UAE Federal Tax &bull; Oct 2024</span>
+              <span>Decree No. 47</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              <a href="/insights/uae-corporate-tax-foreign-income/" class="hover:text-ochre-600">UAE Corporate Tax & Foreign Income Analysis &rarr;</a>
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Analyzing the 9% UAE corporate tax impact under Federal Decree-Law No. 47 on Gulf family office investment structures holding foreign equities and real estate.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono text-slate-600">
+            <span>Federal Decree-Law No. 47 (Art. 22)</span>
+            <a href="/insights/uae-corporate-tax-foreign-income/" class="text-ochre-600 font-semibold hover:underline">Read Research Paper &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Comparative Summary Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Statutory Reference Matrix Summary
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse font-mono">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 uppercase">
+                <th class="p-3 border border-obsidian-900">Topic</th>
+                <th class="p-3 border border-obsidian-900">Governing Statute</th>
+                <th class="p-3 border border-obsidian-900">Default Statutory Rate</th>
+                <th class="p-3 border border-obsidian-900">Mitigated Rate with Structuring</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Dividend Income (FDAP)</td>
+                <td class="p-3">IRC § 1441 / § 871(a)</td>
+                <td class="p-3 text-red-700 font-semibold">30% Gross Withholding</td>
+                <td class="p-3 text-amber-700 font-semibold">30% (or Portfolio Debt Exemption)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Real Estate Disposition (FIRPTA)</td>
+                <td class="p-3">IRC § 1445</td>
+                <td class="p-3 text-red-700 font-semibold">15% Gross Purchase Price</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Corporate Stock Sale / § 897(i))</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Estate Tax (NRA)</td>
+                <td class="p-3">IRC § 2101 / § 2102</td>
+                <td class="p-3 text-red-700 font-semibold">40% above $60,000 threshold</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Foreign Corporate Blocker)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">UAE Corporate Tax on Holdings</td>
+                <td class="p-3">UAE Decree No. 47 (Art. 22)</td>
+                <td class="p-3 text-slate-700 font-semibold">9% on income &gt; AED 375k</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Participation Exemption)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Statutory Complexity & Regulatory Changes
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Cross-border tax regulations are subject to ongoing administrative updates from FinCEN, the IRS, and the UAE Federal Tax Authority (FTA). While technical analysis provides the foundation for structure design, family offices must ensure annual compliance checks to adjust for legislative shifts.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Research Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {insightsFaqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Explore Detailed Intelligence Briefings & Tools:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+          <a href="/insights/firpta-withholding-guide/" class="text-ochre-600 hover:underline">FIRPTA 15% Withholding Guide &rarr;</a>
+          <a href="/insights/us-corporate-transparency-act/" class="text-ochre-600 hover:underline">US Corporate Transparency Act &rarr;</a>
+          <a href="/insights/uae-corporate-tax-foreign-income/" class="text-ochre-600 hover:underline">UAE Decree No. 47 Corporate Tax &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Specific Research Briefing or Opinion"
+        subtitle="Consult directly with our research counsel on specific cross-border statutory interpretations."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

@@ -1,41 +1,92 @@
 {
-  "header": {
-    "logo": "/images/logos/logo-wordmark-blue.png",
-    "logo_alt_text": "CloudCannon logo",
-    "logo_url": "/",
-    "links": [
-      {
-        "link": "/about/",
-        "text": "About"
-      },
-      {
-        "link": "/blog/",
-        "text": "Blog"
-      },
-      {
-        "link": "https://github.com/CloudCannon/astro-starter/",
-        "text": "GitHub"
-      },
-      {
-        "link": "https://cloudcannon.com/",
-        "text": "CloudCannon"
-      }
-    ]
-  },
-  "footer": {
-    "logo": "/images/logos/logo-wordmark-white.png",
-    "logo_alt_text": "CloudCannon logo",
-    "logo_url": "/",
-    "copyright": "MyCompany. All rights reserved.",
-    "links": [
-      {
-        "link": "/blog/",
-        "text": "Blog"
-      },
-      {
-        "link": "/feed.xml",
-        "text": "RSS Feed"
-      }
-    ]
-  }
+  "main": [
+    {
+      "name": "Advisory Services",
+      "url": "/services/"
+    },
+    {
+      "name": "Insights & Treaty Matrix",
+      "url": "/insights/"
+    },
+    {
+      "name": "Cross-Border Tools",
+      "url": "#",
+      "children": [
+        {
+          "name": "Structure Selector",
+          "url": "/tools/structure-selector/"
+        },
+        {
+          "name": "Residency Days Tracker",
+          "url": "/tools/residency-days-tracker/"
+        }
+      ]
+    },
+    {
+      "name": "Regulatory & Disclaimers",
+      "url": "/regulatory-disclaimers/"
+    }
+  ],
+  "footer": [
+    {
+      "name": "Services Overview",
+      "url": "/services/"
+    },
+    {
+      "name": "US Real Estate Structuring",
+      "url": "/services/us-real-estate-structuring/"
+    },
+    {
+      "name": "US Estate Tax Mitigation",
+      "url": "/services/us-estate-tax-mitigation/"
+    },
+    {
+      "name": "DIFC & ADGM SPV Frameworks",
+      "url": "/services/difc-adgm-spv-frameworks/"
+    },
+    {
+      "name": "FATCA & CRS Compliance",
+      "url": "/services/fatca-crs-compliance/"
+    },
+    {
+      "name": "Family Office Governance",
+      "url": "/services/family-office-governance/"
+    },
+    {
+      "name": "Pre-Immigration Tax Planning",
+      "url": "/services/pre-immigration-tax-planning/"
+    },
+    {
+      "name": "US-UAE Tax Matrix",
+      "url": "/insights/us-uae-tax-matrix/"
+    },
+    {
+      "name": "FIRPTA Withholding Guide",
+      "url": "/insights/firpta-withholding-guide/"
+    },
+    {
+      "name": "US CTA Beneficial Ownership",
+      "url": "/insights/us-corporate-transparency-act/"
+    },
+    {
+      "name": "UAE Corporate Tax Analysis",
+      "url": "/insights/uae-corporate-tax-foreign-income/"
+    },
+    {
+      "name": "Structure Selector",
+      "url": "/tools/structure-selector/"
+    },
+    {
+      "name": "Residency Tracker",
+      "url": "/tools/residency-days-tracker/"
+    },
+    {
+      "name": "Regulatory Notices & Ledger",
+      "url": "/regulatory-disclaimers/"
+    },
+    {
+      "name": "Consultation Request",
+      "url": "/consultation/"
+    }
+  ]
 }

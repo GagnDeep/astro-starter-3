@@ -1,0 +1,169 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationForm from '../components/ConsultationForm.astro';
+import site from '../../data/site.json';
+
+const ledgerFaqs = [
+  {
+    question: "Why are certain regulatory registrations and AUM figures marked [NEEDS CONFIRMATION]?",
+    answer: "To ensure absolute compliance with global financial promotion regulations (SEC/FINRA in the US, DFSA in DIFC, FSRA in ADGM, and SCA in UAE mainland), any unverified registration numbers, specific AUM figures, or client names are explicitly flagged with [NEEDS CONFIRMATION] pending verified regulatory filings."
+  },
+  {
+    question: "Who is permitted to request cross-border investment advisory mandates?",
+    answer: "Mandates are restricted to Qualified Institutional Buyers (QIBs), Qualified Purchasers (as defined under US Investment Company Act § 2(a)(51)), Professional Clients (under DFSA/FSRA conduct of business rules), and single/multi-family office principals."
+  },
+  {
+    question: "Does this platform engage in public retail fund solicitation?",
+    answer: "No. This platform does not solicit retail investors or offer public fund subscriptions. All content is provided strictly for educational and structural evaluation purposes."
+  }
+];
+
+const confirmationItems = [
+  { item: "Legal Entity Name", value: "Dubai USA Capital Ltd [NEEDS CONFIRMATION]", status: "Pending Verification", note: "Placeholder for verified legal name upon incorporation." },
+  { item: "Regulatory Jurisdiction", value: "DIFC / ADGM Representative Office [NEEDS CONFIRMATION]", status: "In Process", note: "Exempt representative office application status." },
+  { item: "US SEC/FINRA Exemption Status", value: "Exempt Reporting Adviser (ERA) / Foreign Private Adviser [NEEDS CONFIRMATION]", status: "Pending Verification", note: "Pursuant to US Investment Advisers Act Section 203(m)." },
+  { item: "DIFC DFSA / ADGM FSRA License Category", value: "Category 4 Advisory & Arranging License [NEEDS CONFIRMATION]", status: "Pending Verification", note: "Restricted to Professional Clients & Market Counterparties." },
+  { item: "UAE SCA Mainland Registration", value: "Promotional & Financial Advisory Registration [NEEDS CONFIRMATION]", status: "In Process", note: "Mainland representative activities under SCA regulations." },
+  { item: "Assets Under Advisory (AUA / AUM)", value: "$1.2 Billion USD Aggregate Cross-Border Mandates [NEEDS CONFIRMATION]", status: "Unverified Figure", note: "Marked per financial promotion disclosure rules." },
+  { item: "Key Personnel & Team Credentials", value: "Senior Cross-Border Counsel & Tax Structuring Partners [NEEDS CONFIRMATION]", status: "Confidential", note: "Personnel details disclosed under NDA during formal engagement." },
+  { item: "Physical Address - UAE Office", value: site.contact.uaeOffice, status: "Representative Office", note: "ADGM / DIFC physical presence." },
+  { item: "Physical Address - US Office", value: site.contact.usOffice, status: "Liaison Office", note: "New York liaison office." }
+];
+---
+
+<Layout
+  title="Regulatory Disclaimers & Confirmation Ledger | Dubai USA Capital"
+  description="Multi-jurisdictional regulatory notices, financial promotion compliance rules (US, DIFC, ADGM, UAE mainland), and transparent confirmation ledger."
+  faqList={ledgerFaqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Governance & Compliance &bull; Review Date: {site.reviewDate}
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        Regulatory Disclaimers & Confirmation Ledger
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Multi-jurisdictional financial promotion notices and transparent itemization of unverified firm credentials marked <span class="text-ochre-400 font-mono">[NEEDS CONFIRMATION]</span>.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Multi-Jurisdictional Regulatory Notice Block -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm space-y-4">
+        <div class="text-xs font-mono uppercase text-ochre-600">Multi-Jurisdictional Financial Promotion Framework:</div>
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950">
+          Cross-Border Regulatory Notices (US, DIFC/ADGM & UAE Mainland)
+        </h2>
+        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3 font-sans">
+          <p>
+            <strong>1. United States Jurisdiction (SEC & FINRA Compliance):</strong> Content on this platform is addressed solely to non-US persons or US Qualified Purchasers as defined in Section 2(a)(51) of the US Investment Company Act of 1940. This platform does not constitute an offer to sell or a solicitation of an offer to buy any security in any state or jurisdiction where such offer or solicitation would be unlawful. Advisory services rendered in the US are executed strictly pursuant to applicable exemptions under the US Investment Advisers Act of 1940 (e.g., Foreign Private Adviser Exemption or Exempt Reporting Adviser status).
+          </p>
+          <p>
+            <strong>2. DIFC & ADGM Financial Free Zones (DFSA & FSRA Rules):</strong> In the Dubai International Financial Centre (DIFC) and Abu Dhabi Global Market (ADGM), communications are directed exclusively at Professional Clients and Market Counterparties (as defined by the Dubai Financial Services Authority - DFSA, and the Financial Services Regulatory Authority - FSRA). Materials are not intended for, and must not be relied upon by, Retail Clients.
+          </p>
+          <p>
+            <strong>3. UAE Mainland Jurisdiction (SCA Regulations):</strong> In the UAE mainland, activities are conducted in accordance with Securities and Commodities Authority (SCA) regulations governing financial promotions and representative offices.
+          </p>
+        </div>
+      </div>
+
+      <!-- Confirmation Ledger Table -->
+      <div class="mb-12">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-2xl font-semibold text-obsidian-950">
+            Platform Confirmation Ledger & Traceability List
+          </h2>
+          <span class="text-xs font-mono text-ochre-600 bg-amber-50 border border-amber-200 px-3 py-1">
+            Audit Date: {site.reviewDate}
+          </span>
+        </div>
+        <p class="text-xs text-slate-600 mb-6 font-mono">
+          Itemizing every regulatory registration, license, AUM metric, and credential placeholder requiring client verification.
+        </p>
+
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse font-mono">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 uppercase">
+                <th class="p-3 border border-obsidian-900">Information Item</th>
+                <th class="p-3 border border-obsidian-900">Platform Declaration / Value</th>
+                <th class="p-3 border border-obsidian-900">Verification Status</th>
+                <th class="p-3 border border-obsidian-900">Regulatory Note</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              {confirmationItems.map((item) => (
+                <tr>
+                  <td class="p-3 font-semibold text-obsidian-950">{item.item}</td>
+                  <td class="p-3 text-amber-800 font-semibold">{item.value}</td>
+                  <td class="p-3 font-semibold text-slate-600">{item.status}</td>
+                  <td class="p-3 font-sans text-xs text-slate-600">{item.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Treatment of Not-Advice Disclaimer -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-3 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Not-Advice Disclaimers & Performance Exclusion
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Nothing contained on this platform constitutes legal, tax, accounting, or investment advice. Cross-border tax modeling, entity structure diagrams, and worked examples are provided strictly for educational purposes. Past performance figures or back-tested structural savings do not guarantee future tax or investment outcomes. Clients must consult independent legal counsel and licensed tax advisors in their respective jurisdictions prior to executing any cross-border entity structure.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Regulatory Ledger Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {ledgerFaqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Explore Related Advisory Mandates & Tools:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/" class="text-ochre-600 hover:underline">Advisory Practice Overview &rarr;</a>
+          <a href="/insights/" class="text-ochre-600 hover:underline">Research & Treaty Briefings &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Entity Structure Selector &rarr;</a>
+          <a href="/consultation/" class="text-ochre-600 hover:underline">Consultation Request &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Verified Institutional Compliance Briefing"
+        subtitle="Consult directly with senior cross-border compliance counsel under non-disclosure protocol."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: {site.reviewDate} &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

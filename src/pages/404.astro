@@ -1,13 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const breadcrumbs = [
+  { name: "Page Not Found", url: "/404" }
+];
 ---
 
-<Layout title="404 - Not Found">
-  <section class="flex flex-col items-center justify-center min-h-[60vh] px-8">
-    <img src="/images/404.png" alt="Error illustration" class="max-w-sm mb-8" />
-    <h1 class="text-3xl md:text-4xl font-bold mb-4">Page not found!</h1>
-    <a href="/" class="text-blue-600 hover:text-blue-800 font-medium text-lg">
-      &larr; Back home
-    </a>
-  </section>
+<Layout
+  title="404 Page Not Found | AEROSPACE UAE"
+  description="The requested UAE aerospace supplier profile or procurement analysis page could not be located."
+  breadcrumbs={breadcrumbs}
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-8 py-16 text-center space-y-6">
+    <div class="inline-block p-4 bg-[#EFECE6] border-2 border-[#8A8375] font-mono font-bold text-2xl text-[#927133] tech-corner-box">
+      HTTP status 404: DIRECTORY INDEX GAP
+    </div>
+
+    <h1 class="text-3xl font-extrabold font-heading text-[#12171C]">
+      Requested Resource Not Located
+    </h1>
+
+    <p class="text-sm text-[#48525D] font-sans leading-relaxed max-w-lg mx-auto">
+      The specified supplier profile, sector classification, or intelligence report page does not exist in the active directory database or may have moved.
+    </p>
+
+    <div class="pt-4 flex flex-wrap justify-center gap-4 text-xs font-mono">
+      <a
+        href="/"
+        class="px-5 py-2.5 bg-[#1E262F] text-white font-bold uppercase hover:bg-[#927133] transition-colors"
+      >
+        RETURN TO HOMEPAGE →
+      </a>
+      <a
+        href="/suppliers"
+        class="px-5 py-2.5 bg-[#927133] text-white font-bold uppercase hover:bg-[#6E5322] transition-colors"
+      >
+        SEARCH SUPPLIERS MATRIX →
+      </a>
+      <a
+        href="/categories"
+        class="px-5 py-2.5 bg-[#F8F7F4] border border-[#8A8375] text-[#12171C] font-bold uppercase hover:bg-[#EFECE6] transition-colors"
+      >
+        CAPABILITY TAXONOMY →
+      </a>
+    </div>
+  </div>
 </Layout>

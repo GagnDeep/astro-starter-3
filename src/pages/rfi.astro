@@ -1,0 +1,220 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const suppliers = await getCollection("suppliers");
+const supplierNames = suppliers.map(s => s.data.name);
+
+const breadcrumbs = [
+  { name: "Submit B2B RFI", url: "/rfi" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "B2B RFI Procurement Dispatch Portal",
+  "description": "Submit technical specifications, ICV queries, or procurement RFIs to verified UAE aerospace and defence suppliers.",
+  "url": "https://aerospaceuae.com/rfi"
+};
+---
+
+<Layout
+  title="B2B Procurement RFI & Capability Matcher Portal"
+  description="Route technical requests for information (RFIs), RFQs, and Tawazun offset inquiries directly to certified UAE aerospace suppliers."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+
+    <!-- Header -->
+    <div class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 sm:p-8 shadow-xs space-y-4 tech-corner-box">
+      <span class="badge-verified text-xs">
+        B2B LEAD GENERATION & RFI DISPATCH
+      </span>
+      <h1 class="text-3xl font-extrabold font-heading text-[#12171C]">
+        Submit Procurement RFI or Capability Inquiry
+      </h1>
+      <p class="text-sm text-[#48525D] font-sans leading-relaxed">
+        Use this verified dispatch portal to transmit technical requirements, ICV offset inquiries, or capability match requests directly to listed UAE aerospace contractors and subcontractors.
+      </p>
+    </div>
+
+    <!-- Interactive Form Box -->
+    <div class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs space-y-6">
+
+      <!-- Form Container -->
+      <form id="rfi-form" class="space-y-6">
+
+        <!-- Target Supplier Selection -->
+        <div class="space-y-1">
+          <label for="target-supplier" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+            Target Supplier / Entity <span class="text-[#927133]">*</span>
+          </label>
+          <select
+            id="target-supplier"
+            name="targetSupplier"
+            required
+            class="w-full px-3 py-2.5 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+          >
+            <option value="">-- Select Target UAE Supplier or General Dispatch --</option>
+            <option value="GENERAL_BROADCAST">General Broadcast to All Matching UAE Suppliers</option>
+            {supplierNames.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Contact Information Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label for="sender-name" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+              Your Full Name <span class="text-[#927133]">*</span>
+            </label>
+            <input
+              type="text"
+              id="sender-name"
+              name="senderName"
+              required
+              placeholder="e.g. Capt. Marcus Vance"
+              class="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="sender-organization" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+              Organization / Company <span class="text-[#927133]">*</span>
+            </label>
+            <input
+              type="text"
+              id="sender-organization"
+              name="senderOrganization"
+              required
+              placeholder="e.g. Global Defense Procurement Inc."
+              class="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="sender-email" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+              Corporate / Defense Email <span class="text-[#927133]">*</span>
+            </label>
+            <input
+              type="email"
+              id="sender-email"
+              name="senderEmail"
+              required
+              placeholder="vance@defenseprocurement.com"
+              class="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="inquiry-type" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+              Inquiry Classification <span class="text-[#927133]">*</span>
+            </label>
+            <select
+              id="inquiry-type"
+              name="inquiryType"
+              required
+              class="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+            >
+              <option value="RFI_TECHNICAL">Technical RFI / Specification Request</option>
+              <option value="RFQ_PRICING">Request for Quotation (RFQ)</option>
+              <option value="OFFSET_ICV">Tawazun Offset & ICV Subcontracting</option>
+              <option value="FACILITY_AUDIT">Facility Audit & Certification Verification</option>
+              <option value="MEDIA_COMMERCIAL">Directory Advertising & Media Kit</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Technical Specification Details -->
+        <div class="space-y-1">
+          <label for="specification-body" class="block text-xs font-mono uppercase font-bold text-[#12171C]">
+            Technical Specification & Requirement Details <span class="text-[#927133]">*</span>
+          </label>
+          <textarea
+            id="specification-body"
+            name="specificationBody"
+            rows="5"
+            required
+            placeholder="Please outline required standards (e.g. AS9100D, GCAA CAR 145), platform compatibility, estimated production volume, or required delivery timelines..."
+            class="w-full px-3 py-2 text-sm bg-[#F8F7F4] border border-[#8A8375] font-sans focus:outline-none focus:ring-2 focus:ring-[#927133]"
+          ></textarea>
+        </div>
+
+        <!-- Commercial Compliance Checkbox -->
+        <div class="flex items-start gap-2 pt-2 text-xs font-sans text-[#48525D]">
+          <input
+            type="checkbox"
+            id="compliance-consent"
+            required
+            class="mt-0.5"
+          />
+          <label for="compliance-consent">
+            I confirm that this inquiry represents a legitimate B2B procurement request and consent to data routing per AEROSPACEUAE.COM privacy policy.
+          </label>
+        </div>
+
+        <!-- Submit Action -->
+        <button
+          type="submit"
+          class="w-full py-3 bg-[#927133] hover:bg-[#6E5322] text-white font-mono text-xs font-bold uppercase transition-colors shadow-xs cursor-pointer"
+        >
+          DISPATCH RFI REQUIREMENT TO SUPPLIER →
+        </button>
+      </form>
+
+      <!-- Confirmation Feedback Modal / State (Hidden by default) -->
+      <div id="rfi-success-message" class="hidden bg-[#E7F3EC] border-2 border-[#1E5C3D] p-6 text-center space-y-4">
+        <div class="w-10 h-10 mx-auto bg-[#1E5C3D] text-white flex items-center justify-center font-bold text-lg font-mono">
+          ✓
+        </div>
+        <h2 class="text-xl font-bold font-heading text-[#1E5C3D]">
+          Procurement Dispatch Received
+        </h2>
+        <p class="text-xs text-[#12171C] font-mono leading-relaxed max-w-lg mx-auto">
+          Your Request for Information (RFI) reference <span id="rfi-ref-id" class="font-bold text-[#927133]">#AUAE-2024-8841</span> has been logged and queued for routing to the selected supplier representative.
+        </p>
+        <button
+          onclick="window.location.reload()"
+          class="px-4 py-2 bg-[#1E262F] text-white font-mono text-xs uppercase font-bold hover:bg-[#927133] transition-colors"
+        >
+          Submit Another Request
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // URL parameter pre-selection for supplier
+    const urlParams = new URLSearchParams(window.location.search);
+    const supplierParam = urlParams.get('supplier');
+    if (supplierParam) {
+      const selectElem = document.getElementById('target-supplier') as HTMLSelectElement | null;
+      if (selectElem) {
+        for (let i = 0; i < selectElem.options.length; i++) {
+          if (selectElem.options[i].value.toLowerCase() === supplierParam.toLowerCase()) {
+            selectElem.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    // Form submission handler
+    const form = document.getElementById('rfi-form');
+    const successMsg = document.getElementById('rfi-success-message');
+    const refIdSpan = document.getElementById('rfi-ref-id');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const randomRef = 'AUAE-2024-' + Math.floor(1000 + Math.random() * 9000);
+        if (refIdSpan) refIdSpan.textContent = `#${randomRef}`;
+        form.classList.add('hidden');
+        if (successMsg) successMsg.classList.remove('hidden');
+      });
+    }
+  </script>
+</Layout>

@@ -1,0 +1,158 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const categories = await getCollection("categories");
+  const suppliers = await getCollection("suppliers");
+
+  return categories.map((category) => {
+    const matchingSuppliers = suppliers.filter((s) =>
+      s.data.categories.includes(category.id)
+    );
+    return {
+      params: { slug: category.id },
+      props: { category, suppliers: matchingSuppliers },
+    };
+  });
+}
+
+const { category, suppliers } = Astro.props;
+const { data } = category;
+const { Content } = await render(category);
+
+const breadcrumbs = [
+  { name: "Capability Taxonomy", url: "/categories" },
+  { name: data.name, url: `/categories/${category.id}` }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": `${data.name} UAE Suppliers`,
+  "description": data.description,
+  "url": `https://aerospaceuae.com/categories/${category.id}`
+};
+---
+
+<Layout
+  title={`${data.name} | UAE Aerospace Category`}
+  description={data.description}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-10">
+    <!-- Header -->
+    <div class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 sm:p-8 shadow-xs space-y-4 tech-corner-box">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDD8CE] pb-4">
+        <div>
+          <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+            CAPABILITY SECTOR CODE: {data.code.toUpperCase()}
+          </span>
+          <h1 class="text-3xl font-extrabold font-heading text-[#12171C] mt-1">
+            {data.name}
+          </h1>
+        </div>
+        <span class="bg-[#1E262F] text-white font-mono text-xs px-3 py-1.5 font-bold uppercase self-start sm:self-auto">
+          {suppliers.length} VERIFIED SUPPLIERS
+        </span>
+      </div>
+
+      <p class="text-sm text-[#48525D] font-sans leading-relaxed max-w-3xl">
+        {data.description}
+      </p>
+
+      <!-- Key Applications Matrix -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono bg-[#F8F7F4] p-4 border border-[#DDD8CE]">
+        <div>
+          <span class="text-[#6B737E] font-bold block uppercase mb-1">Sector Standards:</span>
+          <ul class="list-disc list-inside text-[#12171C]">
+            {data.key_standards.map((st) => (
+              <li key={st}>{st}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <span class="text-[#6B737E] font-bold block uppercase mb-1">Primary Applications:</span>
+          <ul class="list-disc list-inside text-[#12171C]">
+            {data.primary_applications.map((app) => (
+              <li key={app}>{app}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Overview Text -->
+    <article class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs prose-editorial">
+      <Content />
+    </article>
+
+    <!-- Matching Suppliers List (No-JS Compatible Path) -->
+    <div class="space-y-6">
+      <h2 class="text-2xl font-bold font-heading text-[#12171C] border-b-2 border-[#1E262F] pb-2">
+        Verified Suppliers in {data.name}
+      </h2>
+
+      {suppliers.length === 0 ? (
+        <p class="text-sm text-[#48525D] font-mono">No suppliers currently listed under this sector.</p>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {suppliers.map((supplier) => (
+            <div
+              key={supplier.id}
+              className="bg-[#FFFFFF] border border-[#DDD8CE] hover:border-[#927133] p-6 shadow-xs flex flex-col justify-between space-y-4 transition-all tech-corner-box group"
+            >
+              <div className="space-y-3">
+                <div className="flex justify-between items-start text-xs font-mono border-b border-[#DDD8CE] pb-2">
+                  <span class="text-[#927133] font-bold">{supplier.data.emirate}</span>
+                  <span class="bg-[#EFECE6] px-2 py-0.5 border border-[#DDD8CE] font-bold text-[#12171C]">
+                    {supplier.data.tier}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold font-heading text-[#12171C] group-hover:text-[#927133] transition-colors">
+                  <a href={`/suppliers/${supplier.id}`}>
+                    {supplier.data.name}
+                  </a>
+                </h3>
+
+                <p class="text-xs text-[#48525D] line-clamp-3 leading-relaxed">
+                  {supplier.data.summary}
+                </p>
+
+                <div className="space-y-1 pt-2">
+                  <span class="text-[11px] font-mono text-[#6B737E] uppercase font-bold block">
+                    Verified Certifications:
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {supplier.data.certifications.map((cert) => (
+                      <span key={cert} className="badge-verified text-[10px]">
+                        ✓ {cert}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-[#DDD8CE] flex items-center justify-between text-xs font-mono">
+                <a
+                  href={`/suppliers/${supplier.id}`}
+                  className="font-bold text-[#12171C] hover:text-[#927133] underline"
+                >
+                  FULL PROFILE & CITATIONS →
+                </a>
+                <a
+                  href={`/rfi?supplier=${encodeURIComponent(supplier.data.name)}`}
+                  className="bg-[#927133] hover:bg-[#6E5322] text-white px-3 py-1 font-bold transition-colors"
+                >
+                  RFI
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</Layout>

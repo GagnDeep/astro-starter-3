@@ -1,5 +1,100 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from "../layouts/Layout.astro";
+
+const breadcrumbs = [
+  { name: "About & Methodology", url: "/about" }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Aerospace UAE & Fact-Checking Methodology",
+  "description": "Editorial standards, sourcing standards, fact-checking methodology, and commercial revenue model transparency for AEROSPACEUAE.COM.",
+  "url": "https://aerospaceuae.com/about"
+};
 ---
 
-<AboutPage />
+<Layout
+  title="About Aerospace UAE | Fact-Checking & Sourcing Policy"
+  description="Read about AEROSPACEUAE.COM's strict fact-verification standards, public source citations policy, data gap disclosures, and commercial revenue model."
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-10">
+
+    <!-- Page Header -->
+    <div class="bg-[#FFFFFF] border-2 border-[#1E262F] p-6 sm:p-8 shadow-xs space-y-4 tech-corner-box">
+      <span class="text-xs font-mono text-[#927133] uppercase font-bold tracking-widest block">
+        EDITORIAL STANDARDS & METHODOLOGY
+      </span>
+      <h1 class="text-3xl font-extrabold font-heading text-[#12171C]">
+        About AEROSPACEUAE.COM
+      </h1>
+      <p class="text-sm text-[#48525D] font-sans leading-relaxed">
+        AEROSPACE UAE is an independent B2B directory, capability taxonomy, and procurement intelligence platform dedicated exclusively to the United Arab Emirates aerospace, defence, and space supply chains.
+      </p>
+    </div>
+
+    <!-- Editorial Principles & Sourcing Standard -->
+    <article class="bg-[#FFFFFF] border border-[#DDD8CE] p-6 sm:p-8 shadow-xs prose-editorial space-y-6">
+
+      <h2>1. Sourcing Philosophy: Sourced Facts, Zero Fabrication</h2>
+      <p>
+        In an industry governed by strict national security, non-disclosure agreements, and regulatory oversight, directory accuracy earns trust through rigor. AEROSPACE UAE operates under an absolute prohibition against inventing or estimating company capabilities, military contract values, or technical standards.
+      </p>
+      <ul>
+        <li><strong>100% Verified Public Data:</strong> Every listed capability, certification, executive name, facility square meterage, and contract value originates directly from audited public filings, government press releases (Tawazun Council, UAE Ministry of Defence, MoIAT), regulatory clearances (GCAA, FAA, EASA), or official OEM announcements (Airbus, Boeing, GE Aerospace, Rolls-Royce, Lockheed Martin).</li>
+        <li><strong>Data Gap Disclosures:</strong> Where public records are incomplete or restricted by non-disclosure agreements, data gaps are explicitly marked with a <code>[NEEDS CONFIRMATION]</code> tag rather than filled with speculation.</li>
+      </ul>
+
+      <h2>2. Fact-Checking & Citation Process</h2>
+      <p>
+        Company profiles and trade analysis pieces undergo a rigorous three-step verification workflow prior to publication:
+      </p>
+      <ol>
+        <li><strong>Primary Source Verification:</strong> Cross-referencing against official corporate registry filings (ADX, DED, Free Zone authorities).</li>
+        <li><strong>Regulatory Certification Check:</strong> Validating active quality management standards (AS9100D, ISO 9001:2015, NADCAP) and airworthiness authorizations (GCAA CAR 145, EASA Part 145, FAA Part 145).</li>
+        <li><strong>Dated Figures & Footnote Integrity:</strong> Disclosing exact dates for contract announcements and financial figures to ensure historical context.</li>
+      </ol>
+
+      <h2>3. Commercial Transparency & Revenue Model</h2>
+      <p>
+        AEROSPACE UAE maintains complete separation between editorial analysis and commercial listing services. Our revenue is generated through four transparent channels:
+      </p>
+      <ul>
+        <li><strong>Verified Directory Listings:</strong> Basic company inclusion is free; enhanced profile features (expanded capability matrix, direct document downloads) are available via paid supplier subscription tiers.</li>
+        <li><strong>Corporate Sponsorship:</strong> Premium placement for free zone districts, industrial parks, and Tier-1 prime contractors. Sponsored content is always labeled clearly with a <code>SPONSORED</code> badge.</li>
+        <li><strong>Programmatic & Industry Advertising:</strong> Display advertising targeted strictly to aerospace B2B procurement directors and defence analysts.</li>
+        <li><strong>B2B Lead Generation & RFI Routing:</strong> Processing qualified technical Requests for Information (RFIs) and RFQ routing on behalf of listed suppliers.</li>
+      </ul>
+
+      <h2>4. Correction Policy & Contact</h2>
+      <p>
+        We welcome corrections or verified updates from corporate communications directors, regulatory officers, and defence journalists. To request an update or submit verified public press releases, please contact our editorial bureau at <code>editorial@aerospaceuae.com</code>.
+      </p>
+
+    </article>
+
+    <!-- Methodology Summary Matrix -->
+    <div class="bg-[#1E262F] text-white p-6 shadow-xs space-y-3 font-mono text-xs border-t-4 border-[#927133]">
+      <div class="text-[#C4A15A] font-bold uppercase tracking-wider">
+        VERIFICATION COMMITMENT SUMMARY
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[#9AA3AE]">
+        <div>
+          <span class="text-white font-bold block">SOURCES</span>
+          100% Public Filings
+        </div>
+        <div>
+          <span class="text-white font-bold block">SPECULATION</span>
+          Strictly Zero Tolerance
+        </div>
+        <div>
+          <span class="text-white font-bold block">INCOMPLETE DATA</span>
+          Disclosed via [NEEDS CONFIRMATION]
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Layout>

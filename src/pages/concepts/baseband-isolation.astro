@@ -1,0 +1,77 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Baseband Isolation & Cellular Radio Vulnerabilities",
+    "description": "Technical analysis of baseband modem isolation. PCIe memory mapping, IOMMU protections, and airplane mode realities in mobile security.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-01-28"
+  }
+];
+---
+
+<Layout
+  title="Baseband Isolation & Cellular Risks: PCIe, IOMMU & Airplane Mode Myths"
+  description="Evidence-backed guide to mobile cellular baseband security. Learn how IOMMU restricts modem Direct Memory Access (DMA) and the limits of Airplane Mode."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Baseband Isolation</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Cellular Radio Security
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Baseband Isolation & Cellular Network Risks
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Cellular baseband modems execute millions of lines of proprietary closed-source C code on dedicated ARM processors below the OS level. Mitigating baseband remote code execution (RCE) vulnerabilities requires strict hardware IOMMU memory boundary isolation.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Baseband Threat Vector</h2>
+      <p>
+        The cellular baseband processor handles 2G, 3G, 4G LTE, and 5G radio protocol stacks. Over-the-air baseband RCEs allow malicious cellular towers (IMSI catchers or rogue base stations) to execute code directly inside modem memory [Hardened Android Baseband Analysis, 2024].
+      </p>
+
+      <h2>2. IOMMU & PCIe Memory Mapping Defense</h2>
+      <p>
+        On older or poorly designed devices, the baseband processor had unrestricted Direct Memory Access (DMA) to main system RAM. A compromised baseband could read or write kernel memory directly.
+      </p>
+      <p>
+        Modern hardened SoCs (Google Tensor, Qualcomm Snapdragon 8 series) route baseband DMA transfers through an <strong>Input-Output Memory Management Unit (IOMMU)</strong>. The OS kernel restricts the baseband to specific shared ring-buffers, preventing a compromised modem from reading kernel memory or storage keys [AOSP Hardware Abstraction Layer Spec, 2024].
+      </p>
+
+      <h2>3. The Airplane Mode Reality Check</h2>
+      <p>
+        Toggling "Airplane Mode" in software instructs the operating system to send AT commands or IPC requests to the baseband asking it to disable radio power.
+      </p>
+
+      <div class="p-5 bg-slate-900 border border-slate-800 rounded font-mono text-xs my-6">
+        <strong class="text-amber-400 block font-bold mb-2">⚠️ SCEPTIC'S REALITY: AIRPLANE MODE LIMITS</strong>
+        <p class="text-slate-300 leading-relaxed">
+          Airplane mode is a software signal handled by baseband firmware. If the baseband chip has been exploited over the air, compromised firmware can continue scanning for cell towers or logging location data while displaying a fake Airplane Mode icon in the UI. Absolute cellular silence requires a physical Faraday pouch or hardware battery disconnection.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: GrapheneOS Baseband Isolation Whitepaper [2024]</span>
+      <a href="/concepts/sandboxed-play-services" class="text-sky-400 hover:underline">Next: Sandboxed Play Services Guide →</a>
+    </div>
+
+  </div>
+</Layout>

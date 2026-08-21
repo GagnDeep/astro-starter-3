@@ -1,0 +1,96 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Mobile Threat Modelling: Categorizing Adversaries & Defense Boundaries",
+    "description": "Evidence-led guide to mobile security threat modelling. Classifying targeted zero-day exploits, physical forensic extraction, and ad-tech surveillance.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-01-15",
+    "dateModified": "2025-02-15"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mostprivatephone.com" },
+      { "@type": "ListItem", "position": 2, "name": "Concepts", "item": "https://mostprivatephone.com/concepts/threat-modelling" },
+      { "@type": "ListItem", "position": 3, "name": "Threat Modelling", "item": "https://mostprivatephone.com/concepts/threat-modelling" }
+    ]
+  }
+];
+---
+
+<Layout
+  title="Mobile Threat Modelling 101: Physical vs Remote Security Boundaries"
+  description="Comprehensive guide to smartphone threat modelling. Analyze adversary profiles, physical forensic extraction limits, remote zero-day exploit mitigations, and non-goals."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">Threat Modelling</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Foundational Concept Guide
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Mobile Security Threat Modelling
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Security is meaningless without specifying the adversary. A device configured to prevent commercial ad-tech tracking is completely inadequate against physical forensic extraction tools like Cellebrite or GrayKey. Conversely, turning on aggressive zero-day mitigations creates unnecessary usability friction for everyday users.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Four Primary Mobile Adversary Profiles</h2>
+
+      <h3>Adversary Tier 1: Commercial Data Harvesters & Location Brokers</h3>
+      <p>
+        <strong>Capabilities:</strong> SDK-based device fingerprinting, Bluetooth beacon triangulation, cross-app advertising identifiers, Wi-Fi probe logging, and ISP DNS monitoring [EFF Surveillance Report, 2024].<br/>
+        <strong>Required Countermeasures:</strong> Per-app network permissions, MAC address randomization, Storage Scopes, and removal of default system telemetry binaries.
+      </p>
+
+      <h3>Adversary Tier 2: Physical Seizure & Forensic Extraction (Evil-Maid Attacks)</h3>
+      <p>
+        <strong>Capabilities:</strong> Physical access to powered-off (BFU - Before First Unlock) or locked (AFU - After First Unlock) devices using commercial exploitation hardware (Cellebrite, MSAB, GrayKey) to bruteforce storage encryption keys or exploit bootrom vulnerabilities [NIST Mobile Forensics Guide, 2024].<br/>
+        <strong>Required Countermeasures:</strong> Android Verified Boot (AVB 2.0) with custom root-of-trust key locking, Titan M2 PIN brute-force throttling, short auto-reboot timers, and strong alphanumeric lockscreen passphrases.
+      </p>
+
+      <h3>Adversary Tier 3: Remote Zero-Day Exploitation (State-Sponsored NSO/Pegasus)</h3>
+      <p>
+        <strong>Capabilities:</strong> Zero-click iMessage or WhatsApp media parser exploits, memory corruption in WebKit or V8 JavaScript engines, baseband RCEs [Citizen Lab Investigations, 2024].<br/>
+        <strong>Required Countermeasures:</strong> Hardware ARMv9 Memory Tagging Extension (MTE), hardened_malloc allocator, per-app exploit mitigations (JIT compiler disabling, exec-spawning restrictions).
+      </p>
+
+      <h3>Adversary Tier 4: Cellular Network Operators & Baseband Triangulation</h3>
+      <p>
+        <strong>Capabilities:</strong> IMSI catching, LTE/5G tower triangulation, silent SMS pinging.<br/>
+        <strong>Required Countermeasures:</strong> Physical Faraday isolation or mechanical radio disconnect switches. <em>No software OS update can prevent tower-side signal triangulation when connected to a network.</em>
+      </p>
+
+      <h2>2. What Threat Modelling Does NOT Protect Against (Non-Goals)</h2>
+      <div class="p-5 bg-slate-900 border border-slate-800 rounded font-mono text-xs my-6 space-y-2">
+        <strong class="text-amber-400 block font-bold">⚠️ UNIVERSAL LIMITATIONS OF MOBILE HARDENING</strong>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li><strong>User Social Engineering:</strong> Entering credentials into a phishing page or approving malicious OAuth prompts bypasses hardware secure elements.</li>
+          <li><strong>Sim-Swap Attacks:</strong> Cellular SMS authentication tokens are stolen at the carrier account level, completely outside device control.</li>
+          <li><strong>Physical Camera/Audio Surveillance in Room:</strong> A hardened phone cannot prevent ambient audio recording if an adversary places physical bugs in the room.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: GrapheneOS Threat Model Whitepaper [Updated Feb 2025]</span>
+      <a href="/concepts/verified-boot" class="text-sky-400 hover:underline">Next: Verified Boot Guide →</a>
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Competitor Review Research, Queries Worth Owning & Primary Source Citation Log",
+  "description": "Market research analyzing competitor privacy review sites, key SEO query opportunities, device support lifespans, and primary source verification log.",
+  "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+  "datePublished": "2025-02-15"
+};
+---
+
+<Layout
+  title="Competitor Market Research & Primary Source Citation Log"
+  description="Analysis of 5-7 competitor privacy review sites, search queries worth owning in mobile security, and primary source citation log (GrapheneOS, AOSP, Vendor BSPs)."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">Market Analysis</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Market Analysis & Primary Sources
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Competitor Analysis & Queries Worth Owning
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed">
+        Research analyzing 5-7 competitor privacy review sites, organic search queries worth owning, device patch commitments, and primary source documentation logs [Dated: Feb 2025].
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+
+      <h2>1. Competitor Landscape Evaluation (5-7 Sites Researched)</h2>
+
+      <div class="space-y-4 my-6">
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs">
+          <strong class="text-white text-sm block mb-1">1. PrivacyGuides.org (Mobile Category)</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            <em>Strengths:</em> Strict community consensus, accurate GrapheneOS / CalyxOS recommendations.<br/>
+            <em>Weaknesses:</em> Lacks interactive diagnostic tools; brief hardware reviews without full spec comparison tables.
+          </p>
+        </div>
+
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs">
+          <strong class="text-white text-sm block mb-1">2. Techlore (Googless Mobile Reviews)</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            <em>Strengths:</em> High video production quality and accessible de-Googling guides.<br/>
+            <em>Weaknesses:</em> Video-first format makes technical hardware attestation specs hard to search and reference.
+          </p>
+
+        </div>
+
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs">
+          <strong class="text-white text-sm block mb-1">3. Mobilsicher.de (German Security Portal)</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            <em>Strengths:</em> Rigorous German regulatory compliance and app network traffic analysis.<br/>
+            <em>Weaknesses:</em> Regionally restricted to German language market; slow updates on ARMv9 hardware MTE.
+          </p>
+        </div>
+
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs">
+          <strong class="text-white text-sm block mb-1">4. CyberGuerilla & RestOfWorld Mobile Guides</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            <em>Strengths:</em> Strong focus on activist threat models.<br/>
+            <em>Weaknesses:</em> Often overstate threat model capabilities (e.g. recommending Linux phones without verified boot for high-risk targets).
+          </p>
+        </div>
+
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs">
+          <strong class="text-white text-sm block mb-1">5. Android Police & XDA Developers Security Deep Dives</strong>
+          <p class="text-slate-300 text-[11px] leading-relaxed">
+            <em>Strengths:</em> High technical detail on AOSP patch bulletins.<br/>
+            <em>Weaknesses:</em> Ad-heavy user experience; focused on consumer stock Android rather than privacy/hardening.
+          </p>
+        </div>
+      </div>
+
+      <h2>2. High-Intent Search Queries Worth Owning</h2>
+      <ul>
+        <li><code>grapheneos vs calyxos security comparison 2025</code></li>
+        <li><code>pixel 9 pro grapheneos hardware attestation review</code></li>
+        <li><code>best private smartphone with locked bootloader</code></li>
+        <li><code>can you lock bootloader with custom key on fairphone 5</code></li>
+        <li><code>armv9 memory tagging extension grapheneos pixel 8a</code></li>
+        <li><code>sandboxed google play vs microg signature spoofing</code></li>
+        <li><code>does airplane mode stop cell tower triangulation</code></li>
+      </ul>
+
+      <h2>3. Primary Source Documentation Log (Dated Citations)</h2>
+      <div class="p-4 bg-slate-900 border border-slate-800 rounded font-mono text-xs space-y-2">
+        <p>• <strong>GrapheneOS Project Documentation:</strong> <a href="https://grapheneos.org" class="text-sky-400 hover:underline">grapheneos.org</a> [Updated Feb 2025]</p>
+        <p>• <strong>AOSP Android Verified Boot 2.0 Spec:</strong> <a href="https://source.android.com/docs/security/features/verifiedboot" class="text-sky-400 hover:underline">source.android.com</a> [2024]</p>
+        <p>• <strong>Google Pixel Security Bulletins & Update Lifespans:</strong> <a href="https://support.google.com/pixelphone/answer/4457705" class="text-sky-400 hover:underline">support.google.com</a> [Jan 2025]</p>
+        <p>• <strong>ARM Architecture Reference Manual (ARMv9 MTE):</strong> <a href="https://developer.arm.com" class="text-sky-400 hover:underline">developer.arm.com</a> [2024]</p>
+        <p>• <strong>Fairphone 5 Security & Longevity Statement:</strong> <a href="https://shop.fairphone.com" class="text-sky-400 hover:underline">fairphone.com</a> [2024]</p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs text-slate-400">
+      Research Log Version 1.0 • Dated February 2025
+    </div>
+
+  </div>
+</Layout>

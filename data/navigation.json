@@ -1,40 +1,68 @@
 {
   "header": {
-    "logo": "/images/logos/logo-wordmark-blue.png",
-    "logo_alt_text": "CloudCannon logo",
+    "logo_text": "MOSTPRIVATEPHONE",
     "logo_url": "/",
     "links": [
       {
-        "link": "/about/",
-        "text": "About"
+        "link": "/#devices",
+        "text": "Device Matrix"
       },
       {
-        "link": "/blog/",
-        "text": "Blog"
+        "link": "/concepts/threat-modelling",
+        "text": "Concepts"
       },
       {
-        "link": "https://github.com/CloudCannon/astro-starter/",
-        "text": "GitHub"
+        "link": "/tools/threat-model-quiz",
+        "text": "Threat Quiz"
       },
       {
-        "link": "https://cloudcannon.com/",
-        "text": "CloudCannon"
+        "link": "/tools/compatibility-checker",
+        "text": "Compatibility"
+      },
+      {
+        "link": "/tools/os-comparison",
+        "text": "OS Matrix"
+      },
+      {
+        "link": "/methodology",
+        "text": "Methodology"
+      },
+      {
+        "link": "/affiliate-disclosure",
+        "text": "Affiliate Policy"
       }
     ]
   },
   "footer": {
-    "logo": "/images/logos/logo-wordmark-white.png",
-    "logo_alt_text": "CloudCannon logo",
-    "logo_url": "/",
-    "copyright": "MyCompany. All rights reserved.",
+    "copyright": "mostprivatephone.com",
     "links": [
       {
-        "link": "/blog/",
-        "text": "Blog"
+        "link": "/methodology",
+        "text": "Methodology"
+      },
+      {
+        "link": "/affiliate-disclosure",
+        "text": "Affiliate & Jurisdiction Disclosure"
+      },
+      {
+        "link": "/privacy-policy",
+        "text": "Privacy Policy"
+      },
+      {
+        "link": "/about",
+        "text": "About & Sceptic's Pledge"
+      },
+      {
+        "link": "/competitors-analysis",
+        "text": "Market Analysis"
       },
       {
         "link": "/feed.xml",
         "text": "RSS Feed"
+      },
+      {
+        "link": "/sitemap-index.xml",
+        "text": "Sitemap"
       }
     ]
   }

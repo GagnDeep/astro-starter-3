@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Hardware Attestation & Review Methodology",
+  "description": "Verification protocol for testing mobile security claims: Auditor app attestation, AVB 2.0 root key verification, and memory safety benchmarks."
+};
+---
+
+<Layout
+  title="Testing & Verification Methodology: Hardware Attestation Protocols"
+  description="Verification protocol used by mostprivatephone.com to test smartphone security claims. Hardware key attestation via Auditor app, AVB 2.0 custom key locking, and MTE validation."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">Methodology</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Evidence Protocol
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Testing & Verification Methodology
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed">
+        We never accept vendor marketing claims at face value. Every device reviewed on <code>mostprivatephone.com</code> undergoes a standard four-part cryptographic and hardware verification protocol before publication.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+
+      <h2>Step 1: Android Verified Boot (AVB 2.0) Custom Key Enrollment Test</h2>
+      <p>
+        We attempt to flash an official custom OS release (GrapheneOS or CalyxOS) onto the target hardware, extract the OS public key VBMeta digest, and enroll it into the bootloader eFuse storage via Fastboot (<code>fastboot flash avb_custom_key</code>). If the bootloader cannot be locked or fails verification during cold boot, the device is flagged for bootloader risk.
+      </p>
+
+      <h2>Step 2: Hardware Secure Element Attestation (Auditor App)</h2>
+      <p>
+        We execute the open-source Auditor app on the candidate device and pair it with an isolated secondary verification device. The Auditor protocol verifies the Titan M2 / Secure Element EC key signature, confirming the OS binary build hash matches production release keys and that hardware root of trust remains intact.
+      </p>
+
+      <h2>Step 3: ARMv9 Memory Tagging Extension (MTE) Validation</h2>
+      <p>
+        For ARMv9 hardware (Pixel 8 / 9 series), we run custom C/C++ memory corruption test binaries (out-of-bounds heap read and use-after-free allocation) to confirm the CPU raises immediate hardware SIGSEGV exceptions in synchronous MTE mode.
+      </p>
+
+      <h2>Step 4: Network Telemetry & Captive Portal Inspection</h2>
+      <p>
+        We connect the device to an isolated Wi-Fi access point running Wireshark network packet capturing. We log all outbound DNS queries, NTP time sync requests, and captive portal HTTP checks during first-boot and idle standby to verify zero unprompted telemetry to vendor analytics endpoints.
+      </p>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs text-slate-400">
+      Protocol Standard Version 2.4 • Dated: February 2025
+    </div>
+
+  </div>
+</Layout>

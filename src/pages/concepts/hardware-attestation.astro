@@ -1,0 +1,73 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Hardware Security Modules & Attestation: Titan M2 and Auditor App Protocol",
+    "description": "Cryptographic remote attestation analysis. How Titan M2 secure element chips verify system integrity and enforce PIN brute-force throttling.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-01-25"
+  }
+];
+---
+
+<Layout
+  title="Hardware Attestation & Titan M2: Cryptographic Zero-Trust Verification"
+  description="Technical deep dive into smartphone hardware security modules (Titan M2), secure key attestation, and zero-trust verification via the GrapheneOS Auditor app."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Hardware Attestation</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Hardware Integrity
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Hardware Security Modules & Attestation
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Software cannot reliably verify its own integrity—if an operating system kernel is compromised, it can simply lie to diagnostics. Hardware attestation solves this by delegating cryptographic verification to an isolated silicon chip (Titan M2).
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. Titan M2 Hardware Security Module Architecture</h2>
+      <p>
+        The Titan M2 is an independent RISC-V secure element embedded in Google Pixel hardware. It operates completely isolated from the primary Tensor application processor, featuring built-in true random number generation (TRNG), hardware AES/ECC acceleration, and physical tamper resistance [Google Titan M2 Whitepaper, 2024].
+      </p>
+
+      <h2>2. Hardware Key Attestation Protocol</h2>
+      <p>
+        During manufacturing, Google provisions a factory key certificate chain inside the Titan M2 secure element. When a hardware key attestation request is initiated (e.g. by the open-source Auditor app):
+      </p>
+
+      <ol>
+        <li>The Titan M2 generates a fresh asymmetric key pair inside hardware.</li>
+        <li>It creates an attestation certificate containing the exact OS hash, bootloader lock state, verified boot patch level, and OS public key.</li>
+        <li>This certificate is signed by the hardware key and transmitted to a secondary device (Auditor paired app or server) for zero-trust verification [GrapheneOS Auditor Protocol, 2024].</li>
+      </ol>
+
+      <h2>3. Hardware-Enforced PIN Brute-Force Throttling</h2>
+      <p>
+        Storage encryption keys on Android are derived from a combination of the user's lockscreen PIN/passphrase and a secret key stored inside the Titan M2. Titan M2 enforces exponentially increasing delay timers between failed PIN attempts in hardware. Even if an attacker physically desolders the storage flash chip, they cannot bruteforce the PIN without the Titan M2 enforcing these delays.
+      </p>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: GrapheneOS Auditor Protocol & Titan M2 Specs [2024]</span>
+      <a href="/concepts/baseband-isolation" class="text-sky-400 hover:underline">Next: Baseband Isolation Guide →</a>
+    </div>
+
+  </div>
+</Layout>

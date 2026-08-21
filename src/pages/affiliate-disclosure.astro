@@ -1,0 +1,81 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Affiliate & Legal Jurisdiction Disclosure Statement",
+  "description": "Commercial transparency policy adhering to US FTC 16 CFR § 255, EU UCPD Directive 2005/29/EC, UK ASA CAP Code, and German UWG § 5a."
+};
+---
+
+<Layout
+  title="Affiliate & Jurisdiction Disclosure: FTC, EU, UK ASA Compliance"
+  description="Commercial policy and legal affiliate disclosure rules across US FTC, EU UCPD Directive, UK ASA CAP Code, and German UWG § 5a regulations."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400">Affiliate Disclosure</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Regulatory Transparency Policy
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Affiliate & Jurisdiction Disclosure Statement
+      </h1>
+      <p class="text-slate-300 text-base leading-relaxed">
+        <code>mostprivatephone.com</code> adheres to strict commercial disclosure mandates across global legal jurisdictions. Our readership detects marketing immediately—we maintain complete editorial independence and full funding transparency.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+
+      <h2>1. Funding Model & Affiliate Relationships</h2>
+      <p>
+        To maintain operational independence without displaying intrusive third-party display advertisements or tracking scripts, <code>mostprivatephone.com</code> participates in affiliate referral programs with selected hardware vendors and refurbished equipment suppliers (e.g., Fairphone, Nitrokey, Amazon, refurbished hardware marketplaces).
+      </p>
+      <p>
+        When you click a retail link marked with <code>[Affiliate / Retail Link]</code> and complete a purchase, we may receive a small referral commission at zero additional cost to you.
+      </p>
+
+      <h2>2. Key Independent Non-Affiliate Declarations</h2>
+      <div class="p-5 bg-slate-900 border border-slate-800 rounded font-mono text-xs my-6 space-y-2">
+        <strong class="text-emerald-400 font-bold block text-sm mb-2">✓ CRITICAL NON-AFFILIATE DECLARATIONS</strong>
+        <ul class="list-disc list-inside text-slate-300 space-y-1">
+          <li><strong>GrapheneOS Project:</strong> GrapheneOS is an open-source non-profit foundation and does NOT offer an affiliate program. We recommend GrapheneOS based purely on technical evidence and security benchmarks.</li>
+          <li><strong>CalyxOS / Calyx Institute:</strong> CalyxOS is a 501(c)(3) non-profit and does NOT offer commercial affiliate compensation.</li>
+          <li><strong>No Paid Reviews or Pre-written Copy:</strong> We never accept sponsored reviews, paid product placements, or vendor review copy.</li>
+        </ul>
+      </div>
+
+      <h2>3. Global Jurisdiction Disclosure Compliance Rules</h2>
+
+      <h3>United States (FTC 16 CFR § 255)</h3>
+      <p>
+        In accordance with the US Federal Trade Commission (FTC) Guides Concerning the Use of Endorsements and Testimonials in Advertising (16 CFR § 255), all affiliate links on this site are clearly labeled before user interaction. Material connections between this site and hardware suppliers are explicitly disclosed.
+      </p>
+
+      <h3>European Union (EU UCPD Directive 2005/29/EC)</h3>
+      <p>
+        Under the EU Unfair Commercial Practices Directive (UCPD) 2005/29/EC and national implementations (e.g. German Unfair Competition Act / UWG § 5a Abs. 4), commercial intent is declared up-front. Affiliate referral links do not manipulate consumer choices through hidden commercial sponsorship.
+      </p>
+
+      <h3>United Kingdom (UK ASA CAP Code Rule 3.7)</h3>
+      <p>
+        In compliance with the UK Advertising Standards Authority (ASA) and the CAP Code (Rule 3.7 regarding identification of commercial communications), all affiliate content is clearly identifiable as commercial referral links prior to outbound navigation.
+      </p>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs text-slate-400">
+      Policy Last Reviewed & Updated: February 15, 2025
+    </div>
+
+  </div>
+</Layout>

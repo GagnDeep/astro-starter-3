@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Vendor Security Patch Commitments & Chipset BSP Kernel Lifecycles",
+    "description": "Analysis of Android patch level guarantees. Evaluating AOSP monthly security bulletins against Qualcomm, MediaTek, and Tensor vendor BSP maintenance.",
+    "author": { "@type": "Organization", "name": "MostPrivatePhone Research Team" },
+    "datePublished": "2025-02-01"
+  }
+];
+---
+
+<Layout
+  title="Patch Commitments & Kernel EOL Realities: AOSP vs Chipset BSPs"
+  description="Technical analysis of Android security patch commitments. Why 7-year marketing claims depend on SoC vendor BSP driver maintenance, Linux kernel backports, and AOSP monthly security bulletins."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <nav class="font-mono text-xs text-slate-400 mb-6 flex items-center space-x-2">
+      <a href="/" class="hover:text-emerald-400">Home</a>
+      <span>/</span>
+      <a href="/concepts/threat-modelling" class="hover:text-emerald-400">Concepts</a>
+      <span>/</span>
+      <span class="text-emerald-400">Patch Commitments</span>
+    </nav>
+
+    <div class="border-b border-slate-800 pb-8 mb-8">
+      <span class="badge-verified px-2.5 py-1 text-xs rounded uppercase font-mono tracking-wider">
+        Lifecycle & Patch Integrity
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold font-display text-white mt-3 mb-4">
+        Patch Commitments & Vendor Kernel Lifecycles
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        A smartphone cannot maintain security without timely monthly vendor security patches. Marketing promises of "10 years of support" often conflict with the harsh reality of unpatched Board Support Package (BSP) closed-source driver vulnerabilities.
+      </p>
+    </div>
+
+    <div class="prose max-w-none">
+      <h2>1. The Anatomy of an Android Security Patch</h2>
+      <p>
+        An Android Security Patch Level (SPL) consists of two distinct components released monthly by Google:
+      </p>
+      <ul>
+        <li><strong>AOSP Framework Patches (2025-XX-01):</strong> Open-source fixes for Android framework, system services, and ART runtime vulnerabilities.</li>
+        <li><strong>Vendor & Kernel BSP Patches (2025-XX-05):</strong> Proprietary binary driver fixes for GPU, Wi-Fi, cellular modem, camera ISP, and SoC chipsets provided by Qualcomm, MediaTek, or Google Tensor teams [Android Security Bulletin, Jan 2025].</li>
+      </ul>
+
+      <h2>2. Why Custom ROMs Struggle After Vendor End-of-Life (EOL)</h2>
+      <p>
+        When a hardware vendor drops official BSP support for an older SoC (e.g. Qualcomm Snapdragon 845 or 855), community ROMs (LineageOS, /e/OS) can continue updating the open-source AOSP framework. However, they <strong>cannot fix closed-source binary GPU or baseband driver vulnerabilities</strong>. The hardware remains vulnerable to physical or local privilege escalation exploits [GrapheneOS End of Life Policy, 2024].
+      </p>
+
+      <h2>3. Vendor Support Horizon Comparison Table</h2>
+      <div class="overflow-x-auto my-6 border border-slate-800 rounded">
+        <table class="w-full text-left text-xs font-mono text-slate-300">
+          <thead class="bg-slate-900 border-b border-slate-800 text-slate-100">
+            <tr>
+              <th class="p-3">Device Target</th>
+              <th class="p-3">SoC Platform</th>
+              <th class="p-3">Guaranteed Patch Window</th>
+              <th class="p-3">Vendor BSP Driver Source Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/40">
+            <tr>
+              <td class="p-3 font-bold text-white">Pixel 8 / 8a / 9 Series</td>
+              <td class="p-3">Google Tensor G3 / G4</td>
+              <td class="p-3 text-emerald-400 font-bold">7 Years (Through 2031+)</td>
+              <td class="p-3 text-slate-200">Full Monthly Vendor Firmware Releases</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Fairphone 5</td>
+              <td class="p-3">Qualcomm QCM6490</td>
+              <td class="p-3 text-emerald-400 font-bold">10 Years (Through 2033)</td>
+              <td class="p-3 text-amber-300">Long-Life Industrial Enterprise Chipset</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Legacy Qualcomm / MediaTek Phones</td>
+              <td class="p-3">Snapdragon / Dimensity</td>
+              <td class="p-3 text-rose-400">2 to 3 Years Typical</td>
+              <td class="p-3 text-rose-400">Abandoned after initial retail cycle</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-800 font-mono text-xs flex justify-between items-center text-slate-400">
+      <span>Primary Source Citation: Android Security Bulletins & GrapheneOS Support Docs [2025]</span>
+      <a href="/concepts/memory-tagging" class="text-sky-400 hover:underline">Next: Memory Tagging Guide →</a>
+    </div>
+
+  </div>
+</Layout>

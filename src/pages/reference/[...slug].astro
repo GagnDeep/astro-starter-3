@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const refs = await getCollection('reference');
+  return refs.map(entry => ({
+    params: { slug: entry.slug }, props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+<Layout title={entry.data.title} description={entry.data.description}>
+  <main class="max-w-3xl mx-auto p-8">
+    <a href="/reference" class="text-accent text-sm font-bold uppercase tracking-wider hover:underline mb-8 inline-block">&larr; Back to Reference</a>
+    <h1 class="text-4xl font-display font-bold uppercase mb-4 text-primary">{entry.data.title}</h1>
+    <p class="text-xl text-text-muted mb-8 border-b border-border pb-8">{entry.data.description}</p>
+
+    <article class="prose prose-lg">
+      <Content />
+    </article>
+
+    <footer class="mt-16 pt-8 border-t border-border">
+      <!-- UTM Honeypot Footer Capture -->
+      <form action="/contact" method="GET" class="hidden" aria-hidden="true">
+        <input type="text" name="b_name" tabindex="-1" value="" autocomplete="off" />
+        <input type="hidden" name="utm_source" value="reference_footer" />
+      </form>
+    </footer>
+  </main>
+</Layout>

@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+let users = 5000;
+let resolution = '1080p';
+let error = '';
+let result = null;
+
+const bandwidthMap = {
+  '720p': 2.5, // Mbps
+  '1080p': 5.0, // Mbps
+  '4k': 20.0 // Mbps
+};
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    users = Number(data.get('users'));
+    resolution = String(data.get('resolution')) as keyof typeof bandwidthMap;
+
+    if (users < 0) {
+      error = "Concurrent users must be a positive number.";
+    } else if (!bandwidthMap[resolution as keyof typeof bandwidthMap]) {
+      error = "Invalid resolution selected.";
+    } else {
+      const mbpsPerUser = bandwidthMap[resolution as keyof typeof bandwidthMap];
+      const totalMbps = users * mbpsPerUser;
+      const totalGbps = totalMbps / 1000;
+
+      // AWS Egress roughly $0.09 per GB. 1 hour of streaming at Gbps -> GB.
+      const bytesPerSecond = totalMbps * 1000000 / 8;
+      const gbPerHour = (bytesPerSecond * 3600) / 1000000000;
+      const costPerHour = gbPerHour * 0.09;
+
+      result = { totalGbps, gbPerHour, costPerHour };
+    }
+  } catch (e) {
+    error = "Invalid form submission.";
+  }
+}
+---
+
+<Layout title="Video Bandwidth Estimator" description="Estimate server load and bandwidth costs for live streaming fitness classes.">
+  <main class="max-w-4xl mx-auto p-8">
+    <h1 class="text-primary text-4xl mb-4 font-bold uppercase tracking-wide font-display">Live Class Bandwidth Estimator</h1>
+    <p class="text-text-muted mb-8 text-lg max-w-2xl">Calculate the required network bandwidth and estimated AWS egress costs for streaming live workout classes to concurrent users.</p>
+
+    <div class="bg-bg-alt p-8 rounded border border-border shadow-sm">
+      <form method="POST" class="space-y-6">
+        <div>
+          <label for="users" class="block font-bold mb-2">Concurrent Viewers</label>
+          <input type="number" id="users" name="users" value={users} required class="w-full p-3 border border-border bg-bg text-text rounded" />
+        </div>
+        <div>
+          <label for="resolution" class="block font-bold mb-2">Video Resolution</label>
+          <select id="resolution" name="resolution" class="w-full p-3 border border-border bg-bg text-text rounded">
+            <option value="720p" selected={resolution === '720p'}>720p (2.5 Mbps)</option>
+            <option value="1080p" selected={resolution === '1080p'}>1080p (5.0 Mbps)</option>
+            <option value="4k" selected={resolution === '4k'}>4K (20.0 Mbps)</option>
+          </select>
+          <p class="text-sm text-text-muted mt-1">Bitrates based on standard H.264 encoding guidelines.</p>
+        </div>
+
+        {error && <div class="p-4 bg-primary/10 border-l-4 border-primary text-primary font-bold" role="alert">{error}</div>}
+
+        <button type="submit" class="bg-primary text-bg px-6 py-3 font-bold uppercase tracking-wider hover:bg-accent transition-colors">Estimate Load</button>
+      </form>
+    </div>
+
+    {result && (
+      <div class="mt-8 p-8 border-2 border-accent bg-bg-alt" aria-live="polite">
+        <h2 class="text-2xl font-display uppercase mb-4">Load Estimates</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Required Bandwidth</p>
+            <p class="text-3xl font-bold text-text">{result.totalGbps.toFixed(2)} Gbps</p>
+          </div>
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Data Transfer (per hour)</p>
+            <p class="text-3xl font-bold text-text">{result.gbPerHour.toFixed(0)} GB/hr</p>
+          </div>
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Est. AWS Egress Cost</p>
+            <p class="text-3xl font-bold text-primary">~${result.costPerHour.toFixed(2)} / hr</p>
+          </div>
+        </div>
+      </div>
+    )}
+  </main>
+</Layout>

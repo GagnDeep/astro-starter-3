@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+let users = 1000;
+let devCost = 50000;
+let ltv = 100;
+let error = '';
+let result = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    users = Number(data.get('users'));
+    devCost = Number(data.get('devCost'));
+    ltv = Number(data.get('ltv'));
+
+    if (users < 0 || devCost < 0 || ltv < 0) {
+      error = "All values must be positive numbers.";
+    } else {
+      const revenue = users * ltv;
+      const profit = revenue - devCost;
+      const roi = (profit / devCost) * 100;
+      result = { revenue, profit, roi };
+    }
+  } catch (e) {
+    error = "Invalid form submission.";
+  }
+}
+---
+
+<Layout title="Fitness App ROI Calculator" description="Calculate the return on investment for your fitness app development project.">
+  <main class="max-w-4xl mx-auto p-8">
+    <h1 class="text-primary text-4xl mb-4 font-bold uppercase tracking-wide font-display">Fitness App ROI Calculator</h1>
+    <p class="text-text-muted mb-8 text-lg max-w-2xl">Estimate the potential return on investment for your custom fitness application based on user acquisition and lifetime value metrics.</p>
+
+    <div class="bg-bg-alt p-8 rounded border border-border shadow-sm">
+      <form method="POST" class="space-y-6">
+        <div>
+          <label for="users" class="block font-bold mb-2">Estimated Active Users</label>
+          <input type="number" id="users" name="users" value={users} required class="w-full p-3 border border-border bg-bg text-text rounded" />
+        </div>
+        <div>
+          <label for="devCost" class="block font-bold mb-2">Development Cost ($)</label>
+          <input type="number" id="devCost" name="devCost" value={devCost} required class="w-full p-3 border border-border bg-bg text-text rounded" />
+          <p class="text-sm text-text-muted mt-1">Average custom app costs range from $40k to $150k.</p>
+        </div>
+        <div>
+          <label for="ltv" class="block font-bold mb-2">Average User Lifetime Value ($)</label>
+          <input type="number" id="ltv" name="ltv" value={ltv} required class="w-full p-3 border border-border bg-bg text-text rounded" />
+          <p class="text-sm text-text-muted mt-1">Industry standard LTV for fitness apps is ~$65-120 [NEEDS CONFIRMATION].</p>
+        </div>
+
+        {error && <div class="p-4 bg-primary/10 border-l-4 border-primary text-primary font-bold" role="alert">{error}</div>}
+
+        <button type="submit" class="bg-primary text-bg px-6 py-3 font-bold uppercase tracking-wider hover:bg-accent transition-colors">Calculate ROI</button>
+      </form>
+    </div>
+
+    {result && (
+      <div class="mt-8 p-8 border-2 border-accent bg-bg-alt" aria-live="polite">
+        <h2 class="text-2xl font-display uppercase mb-4">Calculation Results</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Estimated Revenue</p>
+            <p class="text-3xl font-bold text-text">${result.revenue.toLocaleString()}</p>
+          </div>
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Net Profit</p>
+            <p class={`text-3xl font-bold ${result.profit >= 0 ? 'text-text' : 'text-primary'}`}>
+              ${result.profit.toLocaleString()}
+            </p>
+          </div>
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">ROI</p>
+            <p class="text-3xl font-bold text-accent">{result.roi.toFixed(2)}%</p>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-border">
+          <p class="text-sm text-text-muted">Need help reaching these numbers? <a href="/contact" class="text-primary underline">Contact our development team</a> for a precise quote.</p>
+        </div>
+      </div>
+    )}
+  </main>
+</Layout>

@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+let weight = 70;
+let weightUnit = 'kg';
+let duration = 30;
+let activity = 'running';
+let error = '';
+let result = null;
+
+// Standard MET values from Compendium of Physical Activities
+const metValues = {
+  'walking': 3.5, // brisk walking
+  'running': 9.8, // ~6 mph
+  'cycling': 7.5, // moderate effort
+  'yoga': 2.5,
+  'weightlifting': 3.0 // general
+};
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    weight = Number(data.get('weight'));
+    weightUnit = String(data.get('weightUnit'));
+    duration = Number(data.get('duration'));
+    activity = String(data.get('activity')) as keyof typeof metValues;
+
+    if (weight <= 0 || duration <= 0) {
+      error = "Weight and duration must be positive values.";
+    } else if (!metValues[activity as keyof typeof metValues]) {
+      error = "Invalid activity selected.";
+    } else {
+      const weightInKg = weightUnit === 'lbs' ? weight * 0.453592 : weight;
+      const met = metValues[activity as keyof typeof metValues];
+
+      // Calorie burn formula: Calories = MET * Weight (kg) * Time (hrs)
+      const durationInHours = duration / 60;
+      const caloriesBurned = met * weightInKg * durationInHours;
+
+      result = { caloriesBurned, met, weightInKg };
+    }
+  } catch (e) {
+    error = "Invalid form submission.";
+  }
+}
+---
+
+<Layout title="Calorie Burn Algorithm Configurator" description="Test and configure calorie burn algorithms using standard MET values.">
+  <main class="max-w-4xl mx-auto p-8">
+    <h1 class="text-primary text-4xl mb-4 font-bold uppercase tracking-wide font-display">Calorie Algorithm Configurator</h1>
+    <p class="text-text-muted mb-8 text-lg max-w-2xl">Validate your fitness app's calorie calculation logic against standard Metabolic Equivalent of Task (MET) constants.</p>
+
+    <div class="bg-bg-alt p-8 rounded border border-border shadow-sm">
+      <form method="POST" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="weight" class="block font-bold mb-2">User Weight</label>
+            <div class="flex">
+              <input type="number" id="weight" name="weight" value={weight} required class="flex-1 p-3 border border-border bg-bg text-text rounded-l" />
+              <select name="weightUnit" class="p-3 border-y border-r border-border bg-bg-alt text-text rounded-r">
+                <option value="kg" selected={weightUnit === 'kg'}>kg</option>
+                <option value="lbs" selected={weightUnit === 'lbs'}>lbs</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="duration" class="block font-bold mb-2">Duration (minutes)</label>
+            <input type="number" id="duration" name="duration" value={duration} required class="w-full p-3 border border-border bg-bg text-text rounded" />
+          </div>
+        </div>
+
+        <div>
+          <label for="activity" class="block font-bold mb-2">Activity Profile</label>
+          <select id="activity" name="activity" class="w-full p-3 border border-border bg-bg text-text rounded">
+            <option value="walking" selected={activity === 'walking'}>Walking (Brisk, 3.5 MET)</option>
+            <option value="running" selected={activity === 'running'}>Running (~6 mph, 9.8 MET)</option>
+            <option value="cycling" selected={activity === 'cycling'}>Cycling (Moderate, 7.5 MET)</option>
+            <option value="yoga" selected={activity === 'yoga'}>Yoga (2.5 MET)</option>
+            <option value="weightlifting" selected={activity === 'weightlifting'}>Weightlifting (General, 3.0 MET)</option>
+          </select>
+          <p class="text-sm text-text-muted mt-2">MET values sourced from the <cite>Compendium of Physical Activities</cite>.</p>
+        </div>
+
+        {error && <div class="p-4 bg-primary/10 border-l-4 border-primary text-primary font-bold" role="alert">{error}</div>}
+
+        <button type="submit" class="bg-primary text-bg px-6 py-3 font-bold uppercase tracking-wider hover:bg-accent transition-colors">Run Algorithm</button>
+      </form>
+    </div>
+
+    {result && (
+      <div class="mt-8 p-8 border-2 border-accent bg-bg-alt" aria-live="polite">
+        <h2 class="text-2xl font-display uppercase mb-4">Algorithm Output</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <p class="text-text-muted mb-1 text-sm uppercase tracking-wider">Total Calories Burned</p>
+            <p class="text-4xl font-bold text-accent">{result.caloriesBurned.toFixed(1)} kcal</p>
+          </div>
+          <div class="text-sm text-text-muted">
+            <p class="font-bold mb-1 text-text">Formula Used:</p>
+            <code class="block bg-bg p-2 rounded border border-border">kcal = MET * weight(kg) * time(hrs)</code>
+            <p class="mt-2">Applied: {result.met} * {result.weightInKg.toFixed(1)}kg * {(duration/60).toFixed(2)}hrs</p>
+          </div>
+        </div>
+      </div>
+    )}
+  </main>
+</Layout>

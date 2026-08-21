@@ -1,0 +1,481 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsultationForm from '../components/ConsultationForm.astro';
+import site from '../../data/site.json';
+
+const homepageFaqs = [
+  {
+    question: "Why do Gulf investors face up to 40% US Estate Tax without a bilateral tax treaty?",
+    answer: "Under US Internal Revenue Code (IRC) Sections 2101 and 2102, Non-Resident Aliens (NRAs) investing directly in US-situs assets (e.g. US real estate, stocks in US corporations) receive an estate tax exemption threshold of only $60,000, compared to over $13.61 million for US citizens (2024). Asset values above $60,000 are taxed at progressive rates up to 40%. Because no bilateral estate tax treaty exists between the US and UAE, structural tax engineering (such as foreign corporate holding vehicles or DIFC/ADGM SPV blockers) is essential."
+  },
+  {
+    question: "How does a DIFC or ADGM Special Purpose Vehicle (SPV) act as a US tax blocker?",
+    answer: "A foreign corporate vehicle (such as a DIFC or ADGM SPV electively treated as a corporation for US tax purposes) holds the US real estate or US corporate shares. Upon the death of the ultimate HNW principal, the individual owns shares in a foreign corporation (non-US situs asset), thereby legally shielding the underlying US asset from direct US estate tax jurisdiction under IRC Section 2104."
+  },
+  {
+    question: "What are the FIRPTA withholding rules on US real estate sales by foreign entities?",
+    answer: "Under the Foreign Investment in Real Property Tax Act (FIRPTA / IRC Section 1445), buyers purchasing US real property from a foreign person must withhold 15% of the gross purchase price at closing, unless specific treaty exemptions or withholding certificate procedures (IRS Form 8288-A) are applied."
+  },
+  {
+    question: "How does UAE Corporate Tax (Federal Decree-Law No. 47) affect Gulf-US structures?",
+    answer: "Effective June 2023, the UAE introduced a 9% corporate tax on taxable business income exceeding AED 375,000. However, foreign dividend income and capital gains derived from qualifying foreign holdings by UAE entities may qualify for Participation Exemption under Article 22, provided foreign ownership conditions are satisfied."
+  }
+];
+---
+
+<Layout
+  title="Gulf–US Cross-Border Investment Advisory | DIFC & ADGM SPVs"
+  description="Discreet, institutional advisory for Gulf family offices and HNW principals investing in US real estate and private equity. Estate tax mitigation, FIRPTA, FATCA/CRS compliance."
+  faqList={homepageFaqs}
+>
+
+  <!-- HERO SECTION: Editorial / Insight-Led Header -->
+  <section class="relative bg-obsidian-950 text-sand-50 pt-16 pb-24 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top Eyebrow / Classification Marker -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-obsidian-800 text-xs font-mono">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-2 h-2 bg-ochre-500"></span>
+          <span class="text-ochre-500 uppercase tracking-widest font-semibold">Institutional Advisory Briefing</span>
+          <span class="text-sand-300">|</span>
+          <span class="text-sand-300">Gulf–US Capital Corridors</span>
+        </div>
+        <div class="text-sand-300">
+          Platform Review: <span class="text-sand-100 font-semibold">{site.reviewDate}</span>
+        </div>
+      </div>
+
+      <!-- Main Headline Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-sand-50 leading-[1.12] tracking-tight">
+            Structuring Gulf Capital in the US: Navigating the 40% Estate Tax Exposure & Bilateral Tax Deficit.
+          </h1>
+          <p class="text-base sm:text-lg text-sand-300 max-w-3xl leading-relaxed font-sans font-light">
+            In the absence of a US–UAE bilateral income or estate tax treaty, direct investment into US real estate and private markets subjects Non-Resident Alien (NRA) principals to severe fiscal drag, including a $60,000 estate tax threshold and 30% statutory withholding. We engineer compliant DIFC/ADGM holding frameworks to preserve multi-generational capital.
+          </p>
+
+          <div class="pt-4 flex flex-wrap gap-4 text-xs font-mono uppercase tracking-wider">
+            <a
+              href="/consultation/"
+              class="px-6 py-3.5 bg-ochre-500 hover:bg-ochre-400 text-obsidian-950 font-semibold border border-ochre-500 transition-all"
+            >
+              Request Institutional Consultation
+            </a>
+            <a
+              href="/insights/us-uae-tax-matrix/"
+              class="px-6 py-3.5 bg-obsidian-900 hover:bg-obsidian-800 text-sand-100 border border-obsidian-700 transition-all"
+            >
+              Examine Bilateral Tax Matrix &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Key Capital Metrics Block -->
+        <div class="lg:col-span-4 bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8 space-y-6">
+          <div class="text-xs font-mono uppercase text-ochre-500 tracking-wider pb-3 border-b border-obsidian-800">
+            Cross-Border Regulatory Baseline
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="font-serif text-3xl font-semibold text-sand-50">40% Max</div>
+              <div class="text-xs text-sand-300 mt-1">US Federal Estate Tax on NRA US-situs assets over $60,000 threshold (IRC § 2101).</div>
+            </div>
+
+            <div class="border-t border-obsidian-800 pt-4">
+              <div class="font-serif text-3xl font-semibold text-sand-50">30% Statutory</div>
+              <div class="text-xs text-sand-300 mt-1">FDAP income tax withholding on US dividends without treaty reduction (IRC § 1441).</div>
+            </div>
+
+            <div class="border-t border-obsidian-800 pt-4">
+              <div class="font-serif text-3xl font-semibold text-sand-50">15% FIRPTA</div>
+              <div class="text-xs text-sand-300 mt-1">Gross withholding tax on foreign dispositions of US real property interests (IRC § 1445).</div>
+            </div>
+
+            <div class="border-t border-obsidian-800 pt-4">
+              <div class="font-serif text-3xl font-semibold text-ochre-400">0 Bilateral Tax Treaties</div>
+              <div class="text-xs text-sand-300 mt-1">Neither US nor UAE maintain a double taxation treaty for income or estate taxes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: Core Advisory Mandates -->
+  <section class="py-20 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-sand-200">
+        <div>
+          <span class="text-xs font-mono uppercase text-ochre-600 tracking-widest block mb-2">Core Advisory Mandates</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian-950">
+            Cross-Border Structural Engineering
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-slate-600 mt-4 md:mt-0 max-w-md">
+          Tailored for Single Family Offices (SFOs), HNW Principals, and GCC Sovereign Wealth Funds holding US real assets.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Card 1: US Real Estate Structuring -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate I</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              US Real Estate Structuring
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Engineering corporate holding frameworks for US commercial real estate and luxury residential portfolios to eliminate direct 40% NRA estate tax exposure and mitigate 15% FIRPTA withholding upon exit.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">IRC § 1445 / § 2104</span>
+            <a href="/services/us-real-estate-structuring/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 2: US Estate Tax Mitigation -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate II</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              US Estate Tax Mitigation
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Implementing tiered foreign blocker corporations, foreign trust structures, and irrevocable wealth preservation frameworks designed specifically for GCC nationals with $5M+ in US equities or property.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">$60k NRA Limit</span>
+            <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 3: DIFC & ADGM SPV Holding -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate III</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              DIFC & ADGM Asset SPVs
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Establishing Special Purpose Vehicles (SPVs) and Foundations in financial free zones (DIFC / ADGM) integrated with Delaware LLCs or Cayman C-Corps for clean governance and estate isolation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">Common Law Governance</span>
+            <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 4: FATCA & CRS Compliance -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate IV</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              FATCA, CRS & Chapter 4
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Entity classification (FFI vs NFFE), Form W-8BEN-E completion, GIIN registration, and international automatic exchange of tax information (AEOI) reporting for Gulf family office vehicles.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">IRS Form W-8BEN-E</span>
+            <a href="/services/fatca-crs-compliance/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 5: Family Office Governance -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate V</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              Family Office Succession
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Harmonizing Sharia-compliant succession mechanisms with US trust law and common law foundations to manage intergenerational transfer of dual-jurisdiction operating assets.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">Multi-Gen Governance</span>
+            <a href="/services/family-office-governance/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 6: Pre-Immigration Tax Planning -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 mb-3 uppercase">Mandate VI</div>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-3">
+              Pre-Immigration Tax Plan
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-6">
+              Structuring foreign asset bases prior to becoming a US income tax resident (via EB-5, Green Card, or Substantial Presence) to step up basis and avoid global income taxation drag.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-600">IRC § 7701(b) SPT</span>
+            <a href="/services/pre-immigration-tax-planning/" class="text-ochre-600 font-semibold hover:underline">Read Briefing &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: Comparative Analysis Table (Honest Complexity) -->
+  <section class="py-20 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase text-ochre-600 tracking-widest block mb-2">Comparative Framework Analysis</span>
+        <h2 class="font-serif text-3xl font-semibold text-obsidian-950">
+          Direct vs Blocker Holding Structures for US Assets
+        </h2>
+        <p class="text-sm text-slate-700 mt-2 max-w-2xl">
+          An objective evaluation of ownership models for GCC Non-Resident Aliens acquiring US commercial real estate ($10M nominal value).
+        </p>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-sand-200 shadow-sm">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="bg-obsidian-950 text-sand-50 font-mono text-xs uppercase tracking-wider">
+              <th class="p-4 border border-obsidian-900">Structure Variant</th>
+              <th class="p-4 border border-obsidian-900">US Estate Tax Risk (IRC § 2101)</th>
+              <th class="p-4 border border-obsidian-900">FIRPTA Withholding at Exit</th>
+              <th class="p-4 border border-obsidian-900">Annual US Income Tax Filing</th>
+              <th class="p-4 border border-obsidian-900">Complexity & Maintenance Cost</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sand-200 text-slate-800">
+            <tr>
+              <td class="p-4 font-semibold text-obsidian-950 bg-sand-50">Direct Individual Title</td>
+              <td class="p-4 text-red-700 font-semibold">High (Up to 40% on amount &gt; $60k)</td>
+              <td class="p-4 text-amber-700">15% Gross Purchase Price</td>
+              <td class="p-4">Form 1040-NR required</td>
+              <td class="p-4 text-slate-600">Low upfront / Destructive at death</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-obsidian-950 bg-sand-50">US LLC Only (Disregarded)</td>
+              <td class="p-4 text-red-700 font-semibold">High (Look-through applies)</td>
+              <td class="p-4 text-amber-700">15% Gross Purchase Price</td>
+              <td class="p-4">Form 1040-NR required</td>
+              <td class="p-4 text-slate-600">Low upfront / Fails estate isolation</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-obsidian-950 bg-sand-50">US C-Corporation</td>
+              <td class="p-4 text-amber-700">High (Shares in US Corp are US situs)</td>
+              <td class="p-4 text-emerald-700">0% FIRPTA on share sale (if non-USHRC)</td>
+              <td class="p-4">Form 1120 required</td>
+              <td class="p-4 text-slate-600">Moderate / Double tax on dividends</td>
+            </tr>
+            <tr class="bg-amber-50/50 font-medium">
+              <td class="p-4 font-semibold text-obsidian-950">DIFC/ADGM SPV + US Blocker Corp</td>
+              <td class="p-4 text-emerald-700 font-semibold">Protected (0% Estate Tax exposure)</td>
+              <td class="p-4 text-emerald-700">Managed via Section 897(i) / Corp exit</td>
+              <td class="p-4">Form 1120 (US Corp level)</td>
+              <td class="p-4 text-slate-700">Institutional / Highest legal integrity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 flex flex-wrap justify-between items-center text-xs font-mono text-slate-600 gap-4">
+        <div>*Figures based on US Internal Revenue Code regulations effective October 2024.</div>
+        <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 font-semibold hover:underline">
+          View full 25-point bilateral tax matrix &rarr;
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: Interactive Tools Overview -->
+  <section class="py-20 bg-obsidian-950 text-sand-50 border-b border-obsidian-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase text-ochre-500 tracking-widest block mb-2">Decision Engineering Tools</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sand-50">
+          Institutional Cross-Border Calculators
+        </h2>
+        <p class="text-sm text-sand-300 mt-2 max-w-2xl">
+          Deterministic tools built with verified statutory constants. Features client-side instant execution with pure HTML/Form server-side fallbacks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Tool 1 Feature Card -->
+        <div class="bg-obsidian-900 border border-obsidian-700 p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 bg-ochre-500/10 border border-ochre-500/30 text-ochre-400 text-[10px] font-mono uppercase">
+                Interactive Tool I
+              </span>
+              <span class="text-xs font-mono text-sand-300">Cited Constants</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-sand-50 mb-3">
+              Gulf–US Structure Selector
+            </h3>
+            <p class="text-sm text-sand-300 leading-relaxed mb-6">
+              Input your target asset class (real estate, PE, equities), investment scale ($1M–$100M+), and investor status to evaluate optimal entity configurations across DIFC SPVs, ADGM Foundations, Delaware LLCs, and Cayman C-Corps.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-obsidian-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-sand-300">No-JS Fallback Supported</span>
+            <a
+              href="/tools/structure-selector/"
+              class="px-4 py-2 bg-ochre-500 hover:bg-ochre-400 text-obsidian-950 text-xs font-mono font-semibold uppercase tracking-wider"
+            >
+              Launch Tool &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Tool 2 Feature Card -->
+        <div class="bg-obsidian-900 border border-obsidian-700 p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 bg-ochre-500/10 border border-ochre-500/30 text-ochre-400 text-[10px] font-mono uppercase">
+                Interactive Tool II
+              </span>
+              <span class="text-xs font-mono text-sand-300">IRC § 7701(b) Formula</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-sand-50 mb-3">
+              US SPT & UAE Residency Days Tracker
+            </h3>
+            <p class="text-sm text-sand-300 leading-relaxed mb-6">
+              Track physical presence days in the US under the 3-year weighted Substantial Presence Test (1 + 1/3 + 1/6 formula) alongside UAE 90-day and 183-day tax residency requirements under Cabinet Decision No. 85 of 2022.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-obsidian-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-sand-300">Form 8840 Evaluation</span>
+            <a
+              href="/tools/residency-days-tracker/"
+              class="px-4 py-2 bg-ochre-500 hover:bg-ochre-400 text-obsidian-950 text-xs font-mono font-semibold uppercase tracking-wider"
+            >
+              Launch Tracker &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: Research & Briefings Portal Teaser -->
+  <section class="py-20 bg-sand-50 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-sand-200">
+        <div>
+          <span class="text-xs font-mono uppercase text-ochre-600 tracking-widest block mb-2">Authoritative Insights</span>
+          <h2 class="font-serif text-3xl font-semibold text-obsidian-950">
+            Regulatory & Tax Treaty Analysis
+          </h2>
+        </div>
+        <a href="/insights/" class="text-xs font-mono text-ochre-600 font-semibold hover:underline mt-4 md:mt-0">
+          View All Technical Briefings &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <a href="/insights/us-uae-tax-matrix/" class="bg-white border border-sand-200 p-6 hover:border-ochre-500 transition-colors block">
+          <div class="text-[10px] font-mono text-ochre-600 uppercase mb-2">Tax Matrix</div>
+          <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2">
+            US–UAE Bilateral Tax & Withholding Analysis
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Detailed breakdown of 30% FDAP withholding on US dividends, branch profits tax, and capital gains rules.
+          </p>
+          <div class="mt-4 text-[10px] font-mono text-slate-300">Updated Oct 2024</div>
+        </a>
+
+        <a href="/insights/firpta-withholding-guide/" class="bg-white border border-sand-200 p-6 hover:border-ochre-500 transition-colors block">
+          <div class="text-[10px] font-mono text-ochre-600 uppercase mb-2">Real Estate Tax</div>
+          <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2">
+            FIRPTA 15% Tax Withholding Guide
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Mechanics of IRS Form 8288-A withholding certificates and Section 897(i) election for foreign corporate sellers.
+          </p>
+          <div class="mt-4 text-[10px] font-mono text-slate-300">Updated Oct 2024</div>
+        </a>
+
+        <a href="/insights/us-corporate-transparency-act/" class="bg-white border border-sand-200 p-6 hover:border-ochre-500 transition-colors block">
+          <div class="text-[10px] font-mono text-ochre-600 uppercase mb-2">FinCEN Reporting</div>
+          <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2">
+            US Corporate Transparency Act (CTA)
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Beneficial Ownership Information (BOI) reporting for foreign entities registered to do business in the US.
+          </p>
+          <div class="mt-4 text-[10px] font-mono text-slate-300">Updated Oct 2024</div>
+        </a>
+
+        <a href="/insights/uae-corporate-tax-foreign-income/" class="bg-white border border-sand-200 p-6 hover:border-ochre-500 transition-colors block">
+          <div class="text-[10px] font-mono text-ochre-600 uppercase mb-2">UAE Tax Law</div>
+          <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2">
+            UAE Decree No. 47 Corporate Tax Analysis
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Evaluating the 9% UAE corporate tax impact on GCC family offices holding US real estate and equities.
+          </p>
+          <div class="mt-4 text-[10px] font-mono text-slate-300">Updated Oct 2024</div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 6: Frequently Asked Questions (FAQ) -->
+  <section class="py-20 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono uppercase text-ochre-600 tracking-widest block mb-2">Institutional Clarity</span>
+        <h2 class="font-serif text-3xl font-semibold text-obsidian-950">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-xs font-mono text-slate-600 mt-2">
+          Direct statutory answers for family office directors and legal advisors.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        {homepageFaqs.map((faq, idx) => (
+          <div class="bg-white border border-sand-200 p-6 sm:p-8">
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3 flex items-start gap-3">
+              <span class="text-ochre-600 font-mono text-base">{idx + 1}.</span>
+              <span>{faq.question}</span>
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed pl-7">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 7: Consultation Intake Section -->
+  <section class="py-20 bg-obsidian-950 text-sand-50" id="consultation">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm />
+    </div>
+  </section>
+
+</Layout>

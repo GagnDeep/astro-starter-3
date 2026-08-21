@@ -1,0 +1,155 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "Why does FIRPTA impose a 15% gross withholding tax on foreign real estate dispositions?",
+    answer: "Under IRC Section 1445 (Foreign Investment in Real Property Tax Act), buyers purchasing US real property interest from a foreign seller must withhold 15% of the total gross purchase price (not net gain) at closing. This acts as a tax enforcement mechanism to ensure non-residents satisfy US income tax obligations."
+  },
+  {
+    question: "How can a foreign corporate blocker insulate a Gulf investor from US estate tax on real estate?",
+    answer: "Under IRC Section 2104, stock in a foreign corporation (such as a DIFC or ADGM SPV electively classified as a foreign C-Corporation for US tax purposes) is non-US situs property. Upon the death of the foreign principal, no US estate tax return is required, completely neutralizing the 40% estate tax."
+  },
+  {
+    question: "What is an IRC Section 897(i) election for foreign real estate corporations?",
+    answer: "Section 897(i) allows a qualifying foreign corporation holding US real property to elect to be treated as a domestic corporation solely for FIRPTA purposes under non-discrimination treaty clauses or statutory elections, enabling smoother reorganizations and exits."
+  }
+];
+---
+
+<Layout
+  title="US Real Estate Structuring for Gulf Investors | FIRPTA & Estate Tax Mitigation"
+  description="Cross-border legal and tax structuring for Gulf family offices acquiring US commercial and luxury residential real estate. FIRPTA 15% mitigation and estate tax blocker corporate frameworks."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Advisory Mandate I &bull; Review Date: October 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        US Real Estate Structuring for Gulf Investors
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Engineering institutional corporate holding structures to shield GCC family offices and HNW principals from 40% US estate tax exposure and 15% FIRPTA gross withholding.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How can a GCC Non-Resident Alien acquire $10M+ in US real estate without risking a 40% estate tax penalty upon death or a 15% gross FIRPTA drag upon sale?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Direct ownership or single-member US LLC ownership creates severe tax vulnerability. Because no bilateral estate tax treaty exists between the US and GCC states, US real estate held directly by a non-resident is subject to progressive US estate tax up to 40% on all value exceeding $60,000. Our mandate designs multi-tiered DIFC/ADGM SPV structures paired with foreign corporate blockers to insulate real property assets.
+        </p>
+      </div>
+
+      <!-- Worked Numerical Example Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Worked Example: $20,000,000 US Commercial Real Estate Portfolio Disposition
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+                <th class="p-3 border border-obsidian-900">Tax Variable / Metric</th>
+                <th class="p-3 border border-obsidian-900">Direct Foreign Individual</th>
+                <th class="p-3 border border-obsidian-900">Single US LLC Title</th>
+                <th class="p-3 border border-obsidian-900">DIFC SPV + Cayman Blocker + US LLC</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">FIRPTA Gross Withholding at Sale (IRC § 1445)</td>
+                <td class="p-3 text-red-700 font-mono font-semibold">$3,000,000 (15% Gross)</td>
+                <td class="p-3 text-red-700 font-mono font-semibold">$3,000,000 (15% Gross)</td>
+                <td class="p-3 text-emerald-700 font-mono font-semibold">0% (Corporate Stock Disposition)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Federal Estate Tax Exposure (IRC § 2101)</td>
+                <td class="p-3 text-red-700 font-mono font-semibold">$7,976,000 (40%)</td>
+                <td class="p-3 text-red-700 font-mono font-semibold">$7,976,000 (Disregarded Entity)</td>
+                <td class="p-3 text-emerald-700 font-mono font-semibold">$0 USD (0% Exposure)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Annual Individual IRS Filing Obligation</td>
+                <td class="p-3 font-mono">Form 1040-NR Required</td>
+                <td class="p-3 font-mono">Form 1040-NR Required</td>
+                <td class="p-3 font-mono text-emerald-700">None (US Corp Form 1120)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Corporate Income Tax Rate</td>
+                <td class="p-3 font-mono">Individual Graduated</td>
+                <td class="p-3 font-mono">Individual Graduated</td>
+                <td class="p-3 font-mono">21% Flat Federal Corp Tax</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Treatment of Complexity -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Complexity & Corporate Friction
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While two-tier blocker structures eliminate direct 40% US estate tax risks and individual IRS disclosure, they incur annual corporate maintenance fees, federal and state corporate income taxes (21% US corporate tax rate), and US Corporate Transparency Act (FinCEN BOI) reporting. Additionally, dividend distributions from a US blocker corporation to a foreign parent entity attract 30% US statutory withholding tax under IRC Section 1441 in the absence of tax treaty relief. We structure internal debt leveraging (portfolio interest exemption under IRC § 871(h)) to minimize dividend drag legally.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Mandate Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 hover:underline">US Estate Tax Mitigation &rarr;</a>
+          <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+          <a href="/insights/firpta-withholding-guide/" class="text-ochre-600 hover:underline">FIRPTA 15% Withholding Guide &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Real Estate Structuring Blueprint"
+        subtitle="Submit property acquisition parameters for confidential cross-border tax modeling."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "Why does the absence of a US–UAE Income Tax Treaty result in a 30% dividend withholding rate?",
+    answer: "Under US Internal Revenue Code Section 1441 and Section 871(a), US-sourced FDAP (Fixed, Determinable, Annual, or Periodical) income paid to a non-resident foreign person is subject to a statutory 30% withholding tax at source. Where bilateral treaties exist (e.g. US–UK or US–France), dividend withholding is typically reduced to 5% or 15%. Because no double tax treaty exists between the US and UAE, the full statutory 30% rate applies."
+  },
+  {
+    question: "How does the Portfolio Interest Exemption (IRC § 871(h)) work for Gulf investors?",
+    answer: "Under IRC Section 871(h), US-source portfolio interest received by a non-resident alien or foreign corporation is 100% exempt from 30% US withholding tax, provided the foreign lender holds less than 10% voting power in the US borrower entity, the debt is in registered form, and Form W-8BEN / W-8BEN-E is supplied."
+  },
+  {
+    question: "What is the US Branch Profits Tax under IRC Section 884?",
+    answer: "If a foreign corporation engages in a US trade or business directly (or through a branch) rather than through a domestic US corporation, Section 884 levies a 30% Branch Profits Tax on the 'dividend equivalent amount' of earnings reinvested or remitted, simulating the dividend withholding tax."
+  }
+];
+---
+
+<Layout
+  title="US–UAE Bilateral Tax & Withholding Analysis | Line-Item Matrix"
+  description="Deep statutory analysis of US–UAE cross-border taxation: 30% FDAP withholding, 15% FIRPTA, 40% NRA estate tax, Branch Profits Tax, and Portfolio Interest Exemption."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Technical Briefing I &bull; Official Sources Cited &bull; Dated Oct 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        US–UAE Bilateral Tax & Withholding Matrix
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Evaluating the international tax treaty deficit between the United States and the United Arab Emirates across 25 statutory income and estate dimensions.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          In the absence of a US–UAE Bilateral Double Taxation Treaty, what exact statutory withholding tax rates apply to US-source income, and how can they be structurally mitigated?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Neither the US Internal Revenue Service (IRS) nor the UAE Federal Tax Authority (FTA) maintain a double income tax or estate tax treaty. Consequently, foreign investors in the UAE are treated as Non-Resident Aliens (NRAs) subject to full statutory US tax code default rates. Our research matrix analyzes every statutory income category and details compliant structural mitigation options.
+        </p>
+      </div>
+
+      <!-- Line-Item Statutory Matrix Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Statutory Line-Item Tax Matrix: US Default vs Mitigated Frameworks
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse font-mono">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 uppercase">
+                <th class="p-3 border border-obsidian-900">Tax / Income Category</th>
+                <th class="p-3 border border-obsidian-900">US Statutory Provision</th>
+                <th class="p-3 border border-obsidian-900">Default Rate (No Treaty)</th>
+                <th class="p-3 border border-obsidian-900">Mitigation Mechanism & Mitigated Rate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Corporate Dividends</td>
+                <td class="p-3">IRC § 1441 / § 871(a)</td>
+                <td class="p-3 text-red-700 font-semibold">30% Gross FDAP WHT</td>
+                <td class="p-3 text-amber-700">30% (or re-characterized via debt interest)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Portfolio Interest Income</td>
+                <td class="p-3">IRC § 871(h) / § 881(c)</td>
+                <td class="p-3 text-red-700 font-semibold">30% Statutory WHT</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Qualifying Portfolio Interest Exemption)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Real Estate Disposition</td>
+                <td class="p-3">IRC § 1445 (FIRPTA)</td>
+                <td class="p-3 text-red-700 font-semibold">15% Gross Sales Price</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Corporate Stock Sale / § 897(i) Election)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Real Estate Rental Net Income</td>
+                <td class="p-3">IRC § 871(d) Election</td>
+                <td class="p-3 text-red-700 font-semibold">30% Gross Rent WHT</td>
+                <td class="p-3 text-emerald-700 font-semibold">Net Income Taxing Election (Form 1040-NR/1120)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Estate Tax (NRA)</td>
+                <td class="p-3">IRC § 2101 / § 2102</td>
+                <td class="p-3 text-red-700 font-semibold">40% on amount &gt; $60,000</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (DIFC/ADGM SPV Foreign Corporate Blocker)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Branch Profits Tax</td>
+                <td class="p-3">IRC § 884</td>
+                <td class="p-3 text-red-700 font-semibold">30% Dividend Equivalent</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Use US Domestic Corporation subsidiary)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Publicly Traded Stock Capital Gains</td>
+                <td class="p-3">IRC § 871(a)(2)</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% Tax (if &lt;183 days US)</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% Exempt for Non-Resident Aliens</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analytical Case Study -->
+      <div class="bg-white border border-sand-200 p-6 sm:p-8 mb-12 shadow-sm">
+        <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Analytical Case Study: Leveraging Portfolio Interest Exemption (IRC § 871(h))
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+          A Gulf family office acquires a $30M US commercial property through a US C-Corporation owned by a DIFC SPV. Instead of capitalization via 100% equity (where future cash flows are distributed as dividends subject to 30% dividend withholding), the DIFC SPV capitalizes the US entity with 60% shareholder debt ($18M portfolio loan) and 40% equity ($12M).
+        </p>
+        <div class="bg-sand-100 p-4 border border-sand-300 font-mono text-xs space-y-2">
+          <div>Annual Net Cash Flow: <strong>$1,800,000 USD</strong></div>
+          <div>Unstructured Dividend Withholding: <strong>$540,000 USD (30% WHT under IRC § 1441)</strong></div>
+          <div class="text-emerald-700 font-semibold">
+            Structured Portfolio Debt Interest (IRC § 871(h)): $0 WHT + US Corporate Interest Deduction
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Practical Complexity & Debt-Equity Ratio Rules
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While shareholder portfolio debt eliminates 30% dividend withholding, the IRS enforces strict thin-capitalization rules and earnings stripping limitations under IRC Section 163(j). Shareholder loans exceeding a 1.5:1 debt-to-equity ratio or failing market arm's-length interest terms risk recharacterization from debt to equity by the IRS, which retroactively reclassifies interest payments as dividends subject to 30% withholding plus interest penalties.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Tax Matrix Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+          <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 hover:underline">US Estate Tax Mitigation &rarr;</a>
+          <a href="/insights/firpta-withholding-guide/" class="text-ochre-600 hover:underline">FIRPTA 15% Withholding Guide &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Bilateral Tax Analysis for Your Portfolio"
+        subtitle="Consult directly on statutory withholding rates and portfolio interest structuring."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

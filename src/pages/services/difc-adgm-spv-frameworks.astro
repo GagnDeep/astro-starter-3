@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "Why choose a DIFC or ADGM SPV over traditional offshore jurisdictions like BVI or Cayman?",
+    answer: "DIFC (Dubai International Financial Centre) and ADGM (Abu Dhabi Global Market) operate under English Common Law courts with world-class regulatory standing, FATF compliance, and access to UAE Double Taxation Agreements. They avoid the OECD greylist stigmas of legacy offshore tax havens while functioning as foreign blocker corporations for US IRC § 2104 purposes."
+  },
+  {
+    question: "Can an ADGM Foundation hold shares in US operating corporations?",
+    answer: "Yes. An ADGM Foundation is an independent corporate body with full legal personality. It can hold 100% of the shares in a DIFC or ADGM Special Purpose Vehicle (SPV), which in turn holds Delaware LLCs or US C-Corps, establishing perpetual family governance and asset isolation."
+  },
+  {
+    question: "How does UAE Corporate Tax (Federal Decree-Law No. 47) apply to DIFC and ADGM SPVs?",
+    answer: "Qualifying Free Zone Persons (QFZPs) and pure holding SPVs deriving passive foreign dividend and capital gain income generally qualify for the 0% corporate tax rate or Participation Exemption under Article 22 of Federal Decree-Law No. 47."
+  }
+];
+---
+
+<Layout
+  title="DIFC & ADGM SPV Asset Holding Frameworks | Gulf–US Capital Structuring"
+  description="Establishing Special Purpose Vehicles (SPVs) and Foundations in DIFC and ADGM as foreign corporate blockers for US real estate and equity allocations."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Advisory Mandate III &bull; Review Date: October 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        DIFC & ADGM Asset Holding Frameworks
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Utilizing common-law financial free zones in Dubai and Abu Dhabi to create institutional holding entities that insulate GCC family office assets from US estate tax exposure.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How do DIFC Prescribed Companies and ADGM Category 4 SPVs function as robust foreign corporate blockers under US tax law?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Under US Internal Revenue Code Section 2104(a), shares in a foreign corporation owned by a Non-Resident Alien (NRA) are legally classified as non-US situs property. Establishing a DIFC Prescribed Company or ADGM SPV provides an onshore, common-law holding vehicle that elects corporate tax status for US tax purposes (Form 8832), successfully removing US real estate and equities from direct US estate taxation jurisdiction while retaining local UAE substance.
+        </p>
+      </div>
+
+      <!-- Comparative Framework Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Comparative Analysis: DIFC SPV vs ADGM SPV vs Cayman HoldCo
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+                <th class="p-3 border border-obsidian-900">Feature / Metric</th>
+                <th class="p-3 border border-obsidian-900">DIFC Prescribed Company</th>
+                <th class="p-3 border border-obsidian-900">ADGM Special Purpose Vehicle</th>
+                <th class="p-3 border border-obsidian-900">Cayman Islands HoldCo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800 font-mono">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Governing Legal System</td>
+                <td class="p-3 text-emerald-700">DIFC Common Law / Courts</td>
+                <td class="p-3 text-emerald-700">ADGM English Common Law</td>
+                <td class="p-3 text-slate-600">Cayman Common Law</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Estate Tax Blocker Status</td>
+                <td class="p-3 text-emerald-700 font-semibold">100% Effective (Foreign Corp)</td>
+                <td class="p-3 text-emerald-700 font-semibold">100% Effective (Foreign Corp)</td>
+                <td class="p-3 text-emerald-700 font-semibold">100% Effective (Foreign Corp)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">UAE Economic Substance (ESR)</td>
+                <td class="p-3">Exempt Holding / Low Friction</td>
+                <td class="p-3">Exempt Holding / Low Friction</td>
+                <td class="p-3 text-amber-700">Offshore Substance Rules</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Access to UAE Tax Residency Cert</td>
+                <td class="p-3 text-emerald-700 font-semibold">Eligible (FTA Criteria)</td>
+                <td class="p-3 text-emerald-700 font-semibold">Eligible (FTA Criteria)</td>
+                <td class="p-3 text-red-700">Ineligible</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Worked Structural Example -->
+      <div class="bg-white border border-sand-200 p-6 sm:p-8 mb-12 shadow-sm">
+        <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Worked Architecture: Three-Tier Multi-Jurisdictional Holding Pipeline
+        </h3>
+        <div class="bg-sand-100 p-6 border border-sand-300 font-mono text-xs space-y-4">
+          <div class="p-3 bg-obsidian-950 text-sand-50 border-l-4 border-ochre-500">
+            <strong>Tier 1 (Perpetual Governance):</strong> ADGM Foundation (Private Wealth & Family Charter)
+          </div>
+          <div class="text-center text-slate-600 font-bold">&darr; Holds 100% Ordinary Shares &darr;</div>
+          <div class="p-3 bg-white text-obsidian-950 border border-sand-300 border-l-4 border-ochre-500">
+            <strong>Tier 2 (Foreign Corporate Blocker):</strong> DIFC Prescribed Company (Elects IRC § 7701 C-Corp Status)
+          </div>
+          <div class="text-center text-slate-600 font-bold">&darr; Holds 100% Membership Interests &darr;</div>
+          <div class="p-3 bg-sand-200 text-obsidian-950 border-l-4 border-ochre-500">
+            <strong>Tier 3 (US Real Property Title):</strong> Delaware Real Estate Holding LLC (Files Form 1120)
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Operational Friction & Regulatory Obligations
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Establishing DIFC and ADGM SPVs incurs setup and annual renewal expenses (ranging from $3,000 to $10,000 annually), requiring registered corporate service providers (CSPs), lease office addresses, annual audit filings, and compliance with Ultimate Beneficial Owner (UBO) register regulations under Cabinet Decision No. 109 of 2023. Our team conducts cost-benefit reviews before entity incorporation.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Free Zone SPV Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+          <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 hover:underline">US Estate Tax Mitigation &rarr;</a>
+          <a href="/services/family-office-governance/" class="text-ochre-600 hover:underline">Family Office Governance &rarr;</a>
+          <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Free Zone SPV Incorporation Model"
+        subtitle="Consult directly on establishing DIFC or ADGM holding entities."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

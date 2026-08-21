@@ -1,0 +1,134 @@
+---
+import site from "../../data/site.json";
+
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalUrl?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  faqList?: FAQItem[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = "/siteicon.png",
+  canonicalUrl,
+  type = "website",
+  publishedTime = "2024-10-24T00:00:00Z",
+  modifiedTime = "2024-10-24T00:00:00Z",
+  faqList = [],
+} = Astro.props;
+
+const siteTitle = site.title;
+const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+const currentUrl = canonicalUrl || new URL(Astro.url.pathname, site.url).toString();
+const ogImageUrl = new URL(image, site.url).toString();
+
+// Organization Schema (FinancialService)
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "FinancialService",
+  "name": site.firmName,
+  "url": site.url,
+  "logo": new URL("/siteicon.png", site.url).toString(),
+  "description": site.description,
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": site.contact.uaeOffice,
+      "addressLocality": "Abu Dhabi",
+      "addressCountry": "AE"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": site.contact.usOffice,
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10153",
+      "addressCountry": "US"
+    }
+  ],
+  "knowsAbout": [
+    "Cross-Border Investment Structuring",
+    "US Estate Tax Mitigation for Non-Resident Aliens",
+    "DIFC and ADGM Special Purpose Vehicles (SPVs)",
+    "FIRPTA Withholding Mitigation",
+    "FATCA and CRS Compliance"
+  ]
+};
+
+// Article Schema if type === 'article'
+const articleSchema = type === "article" ? {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title || siteTitle,
+  "description": description,
+  "image": [ogImageUrl],
+  "datePublished": publishedTime,
+  "dateModified": modifiedTime,
+  "author": {
+    "@type": "Organization",
+    "name": site.firmName,
+    "url": site.url
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": site.firmName,
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/siteicon.png", site.url).toString()
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": currentUrl
+  }
+} : null;
+
+// FAQ Schema if faqList has items
+const faqSchema = faqList && faqList.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqList.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+} : null;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={currentUrl} />
+
+<!-- OpenGraph -->
+<meta property="og:site_name" content="Dubai USA Capital" />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={currentUrl} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={currentUrl} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Structured Data / JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

@@ -1,0 +1,193 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const faqs = [
+  {
+    question: "Why is the US Estate Tax exemption threshold so low for Non-Resident Aliens ($60,000)?",
+    answer: "Under IRC Section 2102(b), non-resident non-citizens are granted a unified credit of only $13,000, which equivalizes to an estate tax exemption threshold of $60,000 in US-situs assets. In contrast, US citizens and domiciliaries enjoy a lifetime estate exemption exceeding $13.61 million (2024). Asset values above $60,000 face progressive tax rates from 18% to 40%."
+  },
+  {
+    question: "What assets are considered 'US-Situs Property' for Non-Resident Alien estate taxation?",
+    answer: "Under IRC Section 2104, US-situs property includes: real estate located in the US, tangible personal property in the US, shares of stock issued by domestic US corporations (regardless of physical certificate location), and debt obligations of US persons or government entities."
+  },
+  {
+    question: "Does holding US stocks through a US LLC eliminate estate tax?",
+    answer: "No. A single-member US LLC is classified as a 'disregarded entity' under US Treasury Regulations (§ 301.7701-3). The IRS looks through the LLC directly to the NRA individual owner, rendering the underlying US stocks or real estate subject to full 40% estate taxation."
+  }
+];
+---
+
+<Layout
+  title="US Estate Tax Mitigation & NRA Planning | 40% Tax Shielding"
+  description="Cross-border estate tax mitigation strategies for Gulf HNW principals and family offices holding US equities, real estate, and private equity. IRC § 2101 shielding."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Advisory Mandate II &bull; Review Date: October 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        US Estate Tax Mitigation for Non-Resident Aliens (NRAs)
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Eliminating up to 40% US federal estate tax exposure on US equities, real estate, and venture capital allocations for GCC principals exceeding the $60,000 statutory limit.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Specific Primary Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How can a Gulf family office insulate a $25M portfolio of US public equities and tech private equity from 40% estate tax without liquidating US holdings?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Under US Internal Revenue Code (IRC § 2101), shares in US corporations (e.g. Apple, Microsoft, US PE funds) held directly by an individual Non-Resident Alien are classified as US-situs property. Upon the principal's death, the IRS levies up to 40% estate tax on all value above $60,000. Our mandate restructures portfolio title under foreign corporate blocker vehicles (such as DIFC or ADGM SPVs electively treated as foreign corporations), converting US-situs property into non-US situs shares (IRC § 2104(a)).
+        </p>
+      </div>
+
+      <!-- Progressive Tax Rates Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          US Federal Estate Tax Rates for Non-Resident Aliens (IRC § 2001 / § 2101)
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+                <th class="p-3 border border-obsidian-900">Taxable US Estate Value Range</th>
+                <th class="p-3 border border-obsidian-900">Base Tax Amount</th>
+                <th class="p-3 border border-obsidian-900">Marginal Tax Rate on Excess</th>
+                <th class="p-3 border border-obsidian-900">Effective Tax Exposure</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800 font-mono">
+              <tr>
+                <td class="p-3">$0 – $60,000 USD</td>
+                <td class="p-3">$0</td>
+                <td class="p-3 text-emerald-700 font-semibold">0% (Exempt)</td>
+                <td class="p-3 text-emerald-700">$0 USD</td>
+              </tr>
+              <tr>
+                <td class="p-3">$60,001 – $100,000 USD</td>
+                <td class="p-3">$18,200</td>
+                <td class="p-3">28%</td>
+                <td class="p-3 text-amber-700">$11,200 – $23,800</td>
+              </tr>
+              <tr>
+                <td class="p-3">$100,001 – $500,000 USD</td>
+                <td class="p-3">$38,200</td>
+                <td class="p-3">34%</td>
+                <td class="p-3 text-amber-700">$38,200 – $155,800</td>
+              </tr>
+              <tr class="bg-amber-50">
+                <td class="p-3 font-semibold text-obsidian-950">$1,000,000+ USD</td>
+                <td class="p-3 font-semibold">$345,800</td>
+                <td class="p-3 text-red-700 font-semibold">40% Maximum Rate</td>
+                <td class="p-3 text-red-700 font-semibold">40% Near-Flat Rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Worked Case Study -->
+      <div class="bg-white border border-sand-200 p-6 sm:p-8 mb-12 shadow-sm">
+        <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Worked Case Study: $10,000,000 US Equities Portfolio
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs font-sans">
+          <div class="space-y-3 bg-red-50/50 p-6 border border-red-200">
+            <div class="font-mono text-red-800 uppercase font-semibold">Unstructured Direct Ownership</div>
+            <p class="text-slate-700 leading-relaxed">
+              A UAE national holds $10M of US mega-cap technology stocks in a personal brokerage account.
+            </p>
+            <div class="font-mono text-slate-800 space-y-1">
+              <div>Gross US Estate: <strong>$10,000,000</strong></div>
+              <div>Statutory NRA Exemption: <strong>$60,000</strong></div>
+              <div>Taxable Estate: <strong>$9,940,000</strong></div>
+              <div class="text-red-700 font-bold text-sm pt-2 border-t border-red-200">
+                US Federal Estate Tax Owed: $3,976,000 (39.76% Effective Tax)
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 bg-emerald-50/50 p-6 border border-emerald-200">
+            <div class="font-mono text-emerald-800 uppercase font-semibold">DIFC SPV Corporate Blocker Structure</div>
+            <p class="text-slate-700 leading-relaxed">
+              Brokerage account titled to 100% owned DIFC SPV (classified as foreign C-Corp for US tax purposes).
+            </p>
+            <div class="font-mono text-slate-800 space-y-1">
+              <div>Gross US Estate (Situs Shares): <strong>$0 (Foreign Corp Shares)</strong></div>
+              <div>Statutory NRA Exemption: <strong>Not Applicable</strong></div>
+              <div>Taxable US Estate: <strong>$0</strong></div>
+              <div class="text-emerald-700 font-bold text-sm pt-2 border-t border-emerald-200">
+                US Federal Estate Tax Owed: $0 USD (100% Tax Preserved)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Complexity & Corporate Maintenance
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While foreign blocker entities completely insulate non-resident aliens from 40% estate taxes, they change income tax treatment. Dividends paid by US corporations to a foreign corporate blocker attract 30% statutory withholding under IRC Section 1441 without treaty reduction. Additionally, transferring existing US assets into a foreign blocker requires careful capital gain analysis to avoid triggering immediate realization events under IRS debt-equity rules.
+        </p>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-6">
+          Estate Tax Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          {faqs.map((faq, idx) => (
+            <div class="bg-white border border-sand-200 p-6">
+              <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+                <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+                <span>{faq.question}</span>
+              </h3>
+              <p class="text-xs text-slate-700 leading-relaxed pl-6">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4+ Internal Links Navigation -->
+      <div class="pt-6 border-t border-sand-200 text-xs font-mono">
+        <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+          <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+          <a href="/services/pre-immigration-tax-planning/" class="text-ochre-600 hover:underline">Pre-Immigration Tax Planning &rarr;</a>
+          <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Estate Tax Exposure Audit"
+        subtitle="Confidential evaluation of existing US asset holdings and estate blocker design."
+      />
+    </div>
+  </section>
+
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal or tax advice.
+  </div>
+</Layout>

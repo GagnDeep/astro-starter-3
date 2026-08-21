@@ -1,0 +1,378 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ConsultationForm from '../../../components/ConsultationForm.astro';
+
+// Handle server-side query parameter submission for no-JS fallback
+const searchParams = Astro.url.searchParams;
+const currentYearDays = parseFloat(searchParams.get('y1') || '0');
+const prevYearDays = parseFloat(searchParams.get('y2') || '0');
+const priorYearDays = parseFloat(searchParams.get('y3') || '0');
+const uaeDays = parseFloat(searchParams.get('uaeDays') || '0');
+
+let serverCalc = null;
+if (searchParams.has('y1')) {
+  // SPT Formula: Current Year (1.0) + Year - 1 (1/3) + Year - 2 (1/6)
+  const weightedDays = currentYearDays + (prevYearDays / 3) + (priorYearDays / 6);
+  const meetsCurrentYearRequirement = currentYearDays >= 31;
+  const meetsSPTThreshold = weightedDays >= 183 && meetsCurrentYearRequirement;
+
+  // UAE Residency (183 days default, 90 days with ties)
+  const meetsUAEResidency183 = uaeDays >= 183;
+  const meetsUAEResidency90 = uaeDays >= 90;
+
+  let sptStatus = "";
+  let Form8840Eligible = false;
+  if (currentYearDays >= 183) {
+    sptStatus = "US Tax Resident (Exceeds 183 physical days in current year. Substantial Presence Test satisfied automatically under IRC § 7701(b)(3)).";
+    Form8840Eligible = false;
+  } else if (meetsSPTThreshold) {
+    sptStatus = "Substantial Presence Test Triggered (Weighted 3-year total is " + weightedDays.toFixed(1) + " days >= 183 days).";
+    Form8840Eligible = currentYearDays < 183;
+  } else {
+    sptStatus = "Non-Resident Alien Status Preserved (Weighted 3-year total is " + weightedDays.toFixed(1) + " days < 183 days).";
+    Form8840Eligible = false;
+  }
+
+  serverCalc = {
+    weightedDays: weightedDays.toFixed(1),
+    sptStatus,
+    meetsSPTThreshold,
+    Form8840Eligible,
+    meetsUAEResidency183,
+    meetsUAEResidency90
+  };
+}
+
+const faqs = [
+  {
+    question: "What is the 3-Year Weighted Formula under IRC Section 7701(b)?",
+    answer: "The US Internal Revenue Code counts all physical presence days in the current tax year (x 1.0), plus one-third of the days in the preceding year (x 1/3), plus one-sixth of the days in the year prior to that (x 1/6). If the weighted sum equals or exceeds 183 days, and the individual spent at least 31 days in the US during the current year, they are classified as a US tax resident for global income tax purposes."
+  },
+  {
+    question: "What is IRS Form 8840 (Closer Connection Exception)?",
+    answer: "If an individual satisfies the SPT weighted formula (exceeding 183 weighted days) BUT spent fewer than 183 actual physical days in the US during the current year, they may claim the 'Closer Connection Exception' under IRC Section 7701(b)(3)(B) by filing IRS Form 8840. They must establish a closer connection and tax home in a foreign country (such as the UAE)."
+  },
+  {
+    question: "How do UAE Tax Residency days work under Cabinet Decision No. 85 of 2022?",
+    answer: "Effective March 2023, an individual is considered a UAE Tax Resident if they are physically present in the UAE for 183 days or more in a 12-month period, OR if they spend at least 90 days in the UAE and hold a valid UAE residency visa, permanent place of residence, or carry out a business/employment in the UAE."
+  }
+];
+---
+
+<Layout
+  title="US Substantial Presence Test (SPT) & UAE Residency Days Tracker"
+  description="Calculate US tax residency exposure under the 3-year weighted formula (IRC § 7701(b)) and track UAE tax residency compliance (Cabinet Decision No. 85)."
+  faqList={faqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Statutory Compliance Calculator &bull; IRC § 7701(b) & UAE Cabinet Decision No. 85
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        US Substantial Presence & UAE Days Tracker
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Determine US global income tax residency exposure using the IRS 3-year weighted presence formula alongside UAE 90-day and 183-day tax residency rules.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Input Form (Client & Server Fallback) -->
+        <div class="lg:col-span-6 bg-white border border-sand-200 p-8 shadow-sm">
+          <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-2">
+            Physical Presence Days Input
+          </h2>
+          <p class="text-xs text-slate-600 mb-6 font-mono">
+            Enter actual physical days spent in the United States and UAE for the specified tax years.
+          </p>
+
+          <form id="residencyForm" method="GET" action="/tools/residency-days-tracker/" class="space-y-6">
+
+            <div class="bg-sand-100 p-4 border border-sand-300 space-y-4">
+              <div class="text-xs font-mono uppercase font-semibold text-obsidian-950 border-b border-sand-300 pb-2">
+                US Physical Presence Days (IRS IRC § 7701(b))
+              </div>
+
+              <!-- Current Tax Year (2024) -->
+              <div>
+                <label for="y1" class="block text-xs font-mono text-obsidian-950 mb-1">
+                  Current Year (2024) Days in US <span class="text-ochre-600">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="y1"
+                  name="y1"
+                  min="0"
+                  max="366"
+                  value={currentYearDays || 120}
+                  required
+                  class="w-full bg-white border border-sand-300 text-obsidian-950 text-sm px-3.5 py-2.5 focus:outline-none focus:border-ochre-600"
+                />
+              </div>
+
+              <!-- Year - 1 (2023) -->
+              <div>
+                <label for="y2" class="block text-xs font-mono text-obsidian-950 mb-1">
+                  Prior Year 1 (2023) Days in US <span class="text-ochre-600">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="y2"
+                  name="y2"
+                  min="0"
+                  max="365"
+                  value={prevYearDays || 110}
+                  required
+                  class="w-full bg-white border border-sand-300 text-obsidian-950 text-sm px-3.5 py-2.5 focus:outline-none focus:border-ochre-600"
+                />
+              </div>
+
+              <!-- Year - 2 (2022) -->
+              <div>
+                <label for="y3" class="block text-xs font-mono text-obsidian-950 mb-1">
+                  Prior Year 2 (2022) Days in US <span class="text-ochre-600">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="y3"
+                  name="y3"
+                  min="0"
+                  max="365"
+                  value={priorYearDays || 100}
+                  required
+                  class="w-full bg-white border border-sand-300 text-obsidian-950 text-sm px-3.5 py-2.5 focus:outline-none focus:border-ochre-600"
+                />
+              </div>
+            </div>
+
+            <!-- UAE Days Input -->
+            <div class="bg-sand-100 p-4 border border-sand-300 space-y-4">
+              <div class="text-xs font-mono uppercase font-semibold text-obsidian-950 border-b border-sand-300 pb-2">
+                UAE Physical Presence Days (Cabinet Decision No. 85)
+              </div>
+
+              <div>
+                <label for="uaeDays" class="block text-xs font-mono text-obsidian-950 mb-1">
+                  Current Year Days in UAE <span class="text-ochre-600">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="uaeDays"
+                  name="uaeDays"
+                  min="0"
+                  max="366"
+                  value={uaeDays || 190}
+                  required
+                  class="w-full bg-white border border-sand-300 text-obsidian-950 text-sm px-3.5 py-2.5 focus:outline-none focus:border-ochre-600"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-obsidian-950 hover:bg-obsidian-900 text-sand-50 font-semibold uppercase text-xs font-mono tracking-wider transition-all"
+            >
+              Compute Residency Exposure
+            </button>
+          </form>
+        </div>
+
+        <!-- Output / Results Display -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-obsidian-950 text-sand-50 p-8 border border-obsidian-800 shadow-lg">
+            <div class="flex items-center justify-between pb-4 border-b border-obsidian-800 mb-6">
+              <span class="text-xs font-mono uppercase text-ochre-500">Substantial Presence Test Calculation</span>
+              <span class="text-[10px] font-mono text-sand-300">IRS Formula Applied</span>
+            </div>
+
+            <div id="residencyOutputContainer" class="space-y-6">
+              {serverCalc ? (
+                <div>
+                  <div class="text-xs font-mono text-sand-300 uppercase mb-1">Weighted 3-Year US Presence Total:</div>
+                  <div class="font-serif text-3xl text-ochre-400 font-semibold mb-4">
+                    {serverCalc.weightedDays} Weighted Days
+                  </div>
+
+                  <div class="space-y-4 text-xs font-mono border-t border-obsidian-800 pt-4">
+                    <div>
+                      <span class="text-sand-300 block">US Tax Residency Classification:</span>
+                      <span class={`font-semibold text-sm ${serverCalc.meetsSPTThreshold ? 'text-amber-400' : 'text-emerald-400'}`}>
+                        {serverCalc.sptStatus}
+                      </span>
+                    </div>
+
+                    <div>
+                      <span class="text-sand-300 block">IRS Form 8840 (Closer Connection) Eligibility:</span>
+                      <span class="text-sand-100">
+                        {serverCalc.Form8840Eligible ? 'Eligible to file IRS Form 8840 (Spent < 183 actual days in 2024).' : 'Not Applicable / Ineligible.'}
+                      </span>
+                    </div>
+
+                    <div class="border-t border-obsidian-800 pt-3">
+                      <span class="text-sand-300 block">UAE Tax Residency Status (Decision No. 85):</span>
+                      <span class="text-emerald-400 font-semibold">
+                        {serverCalc.meetsUAEResidency183 ? 'Qualifies under 183-Day Rule (Full UAE Tax Resident Certificate Eligible).' : serverCalc.meetsUAEResidency90 ? 'Qualifies under 90-Day Rule (Requires valid UAE visa & permanent home/employment).' : 'Below 90-Day UAE Threshold.'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <div class="text-xs font-mono text-sand-300 uppercase mb-1">Weighted 3-Year US Presence Total:</div>
+                  <div class="font-serif text-3xl text-ochre-400 font-semibold mb-4" id="outWeightedTotal">
+                    173.3 Weighted Days
+                  </div>
+
+                  <div class="space-y-4 text-xs font-mono border-t border-obsidian-800 pt-4">
+                    <div>
+                      <span class="text-sand-300 block">US Tax Residency Classification:</span>
+                      <span class="text-emerald-400 font-semibold text-sm" id="outSptClass">
+                        Non-Resident Alien Status Preserved (173.3 weighted days &lt; 183 day limit).
+                      </span>
+                    </div>
+
+                    <div>
+                      <span class="text-sand-300 block">IRS Form 8840 (Closer Connection) Eligibility:</span>
+                      <span class="text-sand-100" id="outForm8840">
+                        Not required (Weighted total is below 183 days).
+                      </span>
+                    </div>
+
+                    <div class="border-t border-obsidian-800 pt-3">
+                      <span class="text-sand-300 block">UAE Tax Residency Status (Decision No. 85):</span>
+                      <span class="text-emerald-400 font-semibold" id="outUaeRes">
+                        Qualifies under 183-Day Rule (190 physical days in UAE).
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-obsidian-800 text-[11px] text-sand-300 leading-relaxed font-mono">
+              <strong class="text-ochre-500">Calculation Constants:</strong> IRC § 7701(b)(3) multiplier: Year 1 = 1.0; Year 2 = 0.3333; Year 3 = 0.1667. UAE Cabinet Decision No. 85 threshold: 183 physical days (or 90 days with ties).
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 p-6 text-xs text-amber-900 space-y-2">
+            <div class="font-semibold font-mono uppercase text-amber-800">Global Tax Warning</div>
+            <p>
+              Crossing the 183 weighted day threshold without timely filing IRS Form 8840 subjects the individual to global US income tax disclosure (Form 1040) and FATCA/FBAR foreign account reporting (FinCEN Form 114) with severe penalties for non-compliance.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-8 text-center">
+        Residency & Days Tracking Frequently Asked Questions
+      </h2>
+      <div class="space-y-6">
+        {faqs.map((faq, idx) => (
+          <div class="bg-white border border-sand-200 p-6">
+            <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+              <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+              <span>{faq.question}</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed pl-6">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links Navigation -->
+  <section class="py-12 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs font-mono">
+      <div class="text-slate-600 uppercase mb-3">Related Advisory Services & Research:</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/services/pre-immigration-tax-planning/" class="text-ochre-600 hover:underline">Pre-Immigration Tax Planning &rarr;</a>
+        <a href="/services/fatca-crs-compliance/" class="text-ochre-600 hover:underline">FATCA & CRS Compliance &rarr;</a>
+        <a href="/insights/us-uae-tax-matrix/" class="text-ochre-600 hover:underline">US–UAE Bilateral Tax Matrix &rarr;</a>
+        <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm
+        title="Request Confidential Residency Audit"
+        subtitle="Review travel logs, IRS Form 8840 filings, and dual-jurisdiction tax exposure with senior cross-border tax counsel."
+      />
+    </div>
+  </section>
+
+  <!-- Client-side Calculation Script for JS Users -->
+  <script>
+    const y1Input = document.getElementById('y1') as HTMLInputElement | null;
+    const y2Input = document.getElementById('y2') as HTMLInputElement | null;
+    const y3Input = document.getElementById('y3') as HTMLInputElement | null;
+    const uaeDaysInput = document.getElementById('uaeDays') as HTMLInputElement | null;
+    const form = document.getElementById('residencyForm');
+
+    function updateResidencyOutput() {
+      if (!y1Input || !y2Input || !y3Input || !uaeDaysInput) return;
+
+      const y1 = parseFloat(y1Input.value) || 0;
+      const y2 = parseFloat(y2Input.value) || 0;
+      const y3 = parseFloat(y3Input.value) || 0;
+      const uaeDays = parseFloat(uaeDaysInput.value) || 0;
+
+      const weightedTotal = y1 + (y2 / 3) + (y3 / 6);
+
+      const outWeightedTotal = document.getElementById('outWeightedTotal');
+      const outSptClass = document.getElementById('outSptClass');
+      const outForm8840 = document.getElementById('outForm8840');
+      const outUaeRes = document.getElementById('outUaeRes');
+
+      if (!outWeightedTotal || !outSptClass || !outForm8840 || !outUaeRes) return;
+
+      outWeightedTotal.innerText = `${weightedTotal.toFixed(1)} Weighted Days`;
+
+      if (y1 >= 183) {
+        outSptClass.innerText = "US Tax Resident (Exceeds 183 physical days in current year. Substantial Presence Test satisfied automatically under IRC § 7701(b)(3)).";
+        outSptClass.className = "font-semibold text-sm text-red-400";
+        outForm8840.innerText = "Ineligible (Physical presence in 2024 is >= 183 days).";
+      } else if (weightedTotal >= 183 && y1 >= 31) {
+        outSptClass.innerText = `Substantial Presence Test Triggered (Weighted 3-year total is ${weightedTotal.toFixed(1)} days >= 183 days).`;
+        outSptClass.className = "font-semibold text-sm text-amber-400";
+        outForm8840.innerText = "Eligible to file IRS Form 8840 (Closer Connection Exception to UAE).";
+      } else {
+        outSptClass.innerText = `Non-Resident Alien Status Preserved (Weighted 3-year total is ${weightedTotal.toFixed(1)} days < 183 days).`;
+        outSptClass.className = "font-semibold text-sm text-emerald-400";
+        outForm8840.innerText = "Not required (Weighted total is below 183 days).";
+      }
+
+      if (uaeDays >= 183) {
+        outUaeRes.innerText = `Qualifies under 183-Day Rule (${uaeDays} physical days in UAE). Full UAE Tax Resident Certificate eligible.`;
+        outUaeRes.className = "font-semibold text-emerald-400";
+      } else if (uaeDays >= 90) {
+        outUaeRes.innerText = `Qualifies under 90-Day Rule (${uaeDays} physical days in UAE). Requires valid UAE residence visa & permanent home/employment.`;
+        outUaeRes.className = "font-semibold text-amber-400";
+      } else {
+        outUaeRes.innerText = `Below 90-Day UAE Threshold (${uaeDays} days in UAE). Does not qualify as UAE tax resident under Decision No. 85.`;
+        outUaeRes.className = "font-semibold text-red-400";
+      }
+    }
+
+    if (form) {
+      form.addEventListener('input', updateResidencyOutput);
+      updateResidencyOutput();
+    }
+  </script>
+</Layout>

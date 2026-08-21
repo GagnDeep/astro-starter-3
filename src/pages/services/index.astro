@@ -1,0 +1,258 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ConsultationForm from '../../components/ConsultationForm.astro';
+
+const servicesFaqs = [
+  {
+    question: "What primary cross-border risks affect Gulf family offices investing in US assets?",
+    answer: "The three primary risks are: (1) Direct US Estate Tax exposure of up to 40% on Non-Resident Alien assets exceeding $60,000 (IRC § 2101); (2) Unmitigated 30% FDAP income withholding tax on dividend flows due to the lack of a US-UAE double tax treaty (IRC § 1441); and (3) FIRPTA 15% gross withholding tax on foreign real estate dispositions (IRC § 1445)."
+  },
+  {
+    question: "How do DIFC and ADGM SPVs integrate with US corporate holding entities?",
+    answer: "A DIFC or ADGM Special Purpose Vehicle (SPV) serves as the top-tier foreign shareholding entity. By owning 100% of a US corporate blocker (e.g., Delaware C-Corp) or Cayman Holding Company, the individual HNW principal owns stock in a foreign corporation (a non-US situs asset under IRC § 2104), eliminating direct US estate tax jurisdiction."
+  },
+  {
+    question: "Are our advisory mandates subject to regulatory financial promotion restrictions?",
+    answer: "Yes. In compliance with SEC/FINRA in the US, DFSA in the DIFC, FSRA in ADGM, and SCA in UAE mainland, our materials are addressed solely to qualified institutional buyers, family office principals, and professional clients. No public solicitation or performance guarantees are made."
+  }
+];
+---
+
+<Layout
+  title="Cross-Border Advisory Services Overview | Gulf–US Investment Structuring"
+  description="Comprehensive cross-border advisory mandates for Gulf family offices: US real estate structuring, estate tax mitigation, DIFC/ADGM SPVs, FATCA/CRS compliance."
+  faqList={servicesFaqs}
+>
+  <div class="bg-obsidian-950 text-sand-50 py-12 border-b border-obsidian-800 motif-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-xs font-mono text-ochre-500 uppercase tracking-widest mb-2">
+        Institutional Practice Mandates &bull; Review Date: October 24, 2024
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-normal text-sand-50 mb-4">
+        Cross-Border Investment Advisory Practice
+      </h1>
+      <p class="text-sm sm:text-base text-sand-300 max-w-3xl leading-relaxed font-sans">
+        Discreet, specialized legal and tax engineering for Gulf family offices, sovereign wealth vehicles, and HNW principals deploying capital into US real estate, private equity, and capital markets.
+      </p>
+    </div>
+  </div>
+
+  <section class="py-16 bg-sand-50 text-obsidian-950 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Primary Specific Question Block -->
+      <div class="bg-white border-l-4 border-ochre-500 p-6 sm:p-8 border border-sand-200 mb-12 shadow-sm">
+        <div class="text-xs font-mono uppercase text-ochre-600 mb-1">Core Structural Question:</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian-950 mb-3">
+          How can Gulf capital acquire US assets while eliminating the 40% NRA Estate Tax and managing 30% statutory withholding?
+        </h2>
+        <p class="text-sm text-slate-700 leading-relaxed font-sans">
+          Without a bilateral double taxation treaty between the US and UAE, direct individual title or simple pass-through LLC ownership exposes foreign investors to US estate tax jurisdiction above a nominal $60,000 threshold. Our advisory mandates implement multi-tiered holding structures that separate economic ownership from direct US situs title.
+        </p>
+      </div>
+
+      <!-- Practice Area Mandates Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+
+        <!-- Practice 1 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area I</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/us-real-estate-structuring/" class="hover:text-ochre-600">US Real Estate Structuring &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Structuring commercial and residential real property acquisitions to neutralize 15% FIRPTA gross withholding and eliminate direct estate tax liability.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Governing Code: IRC § 1445, § 897(i)
+          </div>
+        </div>
+
+        <!-- Practice 2 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area II</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/us-estate-tax-mitigation/" class="hover:text-ochre-600">US Estate Tax Mitigation &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Designing foreign corporate blocker companies and trust architectures for non-resident aliens with $5M+ in US-situs equities or properties.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Governing Code: IRC § 2101, § 2104
+          </div>
+        </div>
+
+        <!-- Practice 3 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area III</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/difc-adgm-spv-frameworks/" class="hover:text-ochre-600">DIFC & ADGM Asset SPVs &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Establishing common-law free zone SPVs and Foundations in Abu Dhabi (ADGM) and Dubai (DIFC) to hold foreign corporate blocker shares.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Framework: DFSA / FSRA SPV Regulations
+          </div>
+        </div>
+
+        <!-- Practice 4 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area IV</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/fatca-crs-compliance/" class="hover:text-ochre-600">FATCA, CRS & Chapter 4 WHT &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Completing IRS W-8BEN-E certifications, GIIN registrations, and automatic exchange of information (AEOI) reporting for Gulf entities.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Governing Code: IRC Chapter 4 / IRS Form W-8BEN-E
+          </div>
+        </div>
+
+        <!-- Practice 5 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area V</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/family-office-governance/" class="hover:text-ochre-600">Family Office Governance &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Harmonizing Sharia succession mechanics with common law trusts and US corporate governance for multi-generational wealth preservation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Governance: Family Charter & Foundation Laws
+          </div>
+        </div>
+
+        <!-- Practice 6 -->
+        <div class="bg-white border border-sand-200 p-8 flex flex-col justify-between hover:border-ochre-500 transition-colors">
+          <div>
+            <div class="text-xs font-mono text-ochre-600 uppercase mb-2">Practice Area VI</div>
+            <h3 class="font-serif text-xl font-semibold text-obsidian-950 mb-3">
+              <a href="/services/pre-immigration-tax-planning/" class="hover:text-ochre-600">Pre-Immigration Tax Planning &rarr;</a>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed mb-4">
+              Structuring foreign assets prior to acquiring US green card or satisfying Substantial Presence Test (SPT) to prevent worldwide income taxation drag.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-sand-100 text-[11px] font-mono text-slate-600">
+            Governing Code: IRC § 7701(b) / § 1014
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Worked Numerical Example Table -->
+      <div class="mb-12">
+        <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-4">
+          Comparative Worked Example: $15M US Commercial Property Acquisition
+        </h2>
+        <div class="overflow-x-auto bg-white border border-sand-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950 text-sand-50 font-mono uppercase">
+                <th class="p-3 border border-obsidian-900">Tax / Fee Variable</th>
+                <th class="p-3 border border-obsidian-900">Direct Individual Ownership</th>
+                <th class="p-3 border border-obsidian-900">Single US LLC Ownership</th>
+                <th class="p-3 border border-obsidian-900">DIFC SPV + Blocker Corp Structure</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sand-200 text-slate-800">
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">US Estate Tax Threshold (IRC § 2102)</td>
+                <td class="p-3 text-red-700 font-mono">$60,000</td>
+                <td class="p-3 text-red-700 font-mono">$60,000 (Disregarded)</td>
+                <td class="p-3 text-emerald-700 font-mono font-semibold">Protected (Foreign Corp Shares)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Estimated Estate Tax Liability at Death</td>
+                <td class="p-3 text-red-700 font-mono">$5,976,000 (40%)</td>
+                <td class="p-3 text-red-700 font-mono">$5,976,000 (40%)</td>
+                <td class="p-3 text-emerald-700 font-mono font-semibold">$0 USD</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">FIRPTA Gross Withholding at Disposition</td>
+                <td class="p-3 text-amber-700 font-mono">$2,250,000 (15%)</td>
+                <td class="p-3 text-amber-700 font-mono">$2,250,000 (15%)</td>
+                <td class="p-3 text-emerald-700 font-mono font-semibold">0% (via Corp exit / Section 897(i))</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-obsidian-950">Individual IRS Audit Exposure</td>
+                <td class="p-3 font-mono">High (Form 1040-NR required)</td>
+                <td class="p-3 font-mono">High (Form 1040-NR required)</td>
+                <td class="p-3 font-mono text-emerald-700">None (Corporate Form 1120 filed)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Honest Complexity Analysis -->
+      <div class="bg-sand-100 border border-sand-300 p-6 sm:p-8 space-y-4 mb-12">
+        <h3 class="font-serif text-xl font-semibold text-obsidian-950">
+          Honest Treatment of Structural Complexity & Fiduciary Maintenance
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          While multi-tiered corporate blocker frameworks insulate foreign investors from direct US estate taxation and individual IRS reporting, they introduce operational overhead: annual corporate maintenance fees across free zones (DIFC/ADGM) and US jurisdictions (Delaware), mandatory US Corporate Transparency Act (CTA) Beneficial Ownership Information disclosures, and 21% US corporate income tax on operating earnings. Our advisory team conducts rigorous cost-benefit modeling prior to entity implementation.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-2xl font-semibold text-obsidian-950 mb-8 text-center">
+        Advisory Practice Frequently Asked Questions
+      </h2>
+      <div class="space-y-6">
+        {servicesFaqs.map((faq, idx) => (
+          <div class="bg-white border border-sand-200 p-6">
+            <h3 class="font-serif text-lg font-semibold text-obsidian-950 mb-2 flex items-start gap-2">
+              <span class="text-ochre-600 font-mono text-sm">{idx + 1}.</span>
+              <span>{faq.question}</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed pl-6">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4+ Internal Links Navigation -->
+  <section class="py-12 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs font-mono">
+      <div class="text-slate-600 uppercase mb-3">Explore Detailed Advisory Mandates & Tools:</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/services/us-real-estate-structuring/" class="text-ochre-600 hover:underline">US Real Estate Structuring &rarr;</a>
+        <a href="/services/us-estate-tax-mitigation/" class="text-ochre-600 hover:underline">US Estate Tax Mitigation &rarr;</a>
+        <a href="/services/difc-adgm-spv-frameworks/" class="text-ochre-600 hover:underline">DIFC & ADGM SPV Frameworks &rarr;</a>
+        <a href="/tools/structure-selector/" class="text-ochre-600 hover:underline">Gulf–US Structure Selector &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-obsidian-950 text-sand-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ConsultationForm />
+    </div>
+  </section>
+
+  <!-- Not Advice Disclaimer & Review Date -->
+  <div class="bg-obsidian-900 text-sand-300 text-[11px] font-mono py-4 px-8 border-t border-obsidian-800 text-center">
+    Platform Review Date: October 24, 2024 &bull; Educational and structural analysis only. Does not constitute legal, tax, or investment advice.
+  </div>
+</Layout>

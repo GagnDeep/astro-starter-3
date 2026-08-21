@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import FormInput from '../../components/FormInput.astro';
+import Card from '../../components/Card.astro';
+
+let result = null;
+let error = null;
+
+if (Astro.request.method === "POST") {
+  try {
+    const data = await Astro.request.formData();
+    const dau = Number(data.get('dau'));
+    const pingRate = Number(data.get('pingRate')); // pings per user per hour
+    const payloadSize = Number(data.get('payloadSize')); // bytes
+
+    if (dau > 0 && pingRate > 0 && payloadSize > 0) {
+      // Data in Bytes per day
+      const dataPerDayBytes = dau * (pingRate * 24) * payloadSize;
+      const dataPerMonthGB = (dataPerDayBytes * 30) / (1024 * 1024 * 1024);
+      result = dataPerMonthGB;
+    } else {
+      error = "Values must be greater than 0.";
+    }
+  } catch (e) {
+    error = "Processing error.";
+  }
+}
+---
+
+<Layout title="Bandwidth Estimator | Tools" description="Calculate server load and bandwidth for fitness tracker IoT pings.">
+  <div class="max-w-3xl space-y-8">
+    <a href="/tools" class="text-sm font-bold text-[var(--color-primary)] hover:underline uppercase tracking-wide">&larr; Back to Tools</a>
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">IoT Bandwidth Estimator</h1>
+    <p class="text-[var(--color-muted)] text-lg">
+      Calculate monthly data transfer requirements based on active users and device ping rates. Crucial for capacity planning when integrating heart-rate monitors.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-12 pt-8">
+      <div>
+        <form method="POST" class="space-y-4">
+          <FormInput label="Daily Active Users (DAU)" name="dau" type="number" required />
+          <FormInput label="Pings per User / Hour" name="pingRate" type="number" required />
+          <FormInput label="Average Payload Size (Bytes)" name="payloadSize" type="number" required />
+
+          <Button type="submit" class="w-full">Estimate Load</Button>
+        </form>
+      </div>
+
+      <div>
+        <Card title="Estimated Monthly Transfer" class="h-full flex flex-col justify-center items-center text-center">
+          {error ? (
+            <p class="text-red-500 font-bold" role="alert">{error}</p>
+          ) : result !== null ? (
+            <div>
+              <p class="text-5xl font-bold text-[var(--color-primary)] font-[family-name:var(--font-display)]">{result.toFixed(2)}</p>
+              <p class="text-sm text-[var(--color-muted)] mt-2 uppercase tracking-wide">Gigabytes / Month</p>
+            </div>
+          ) : (
+            <p class="text-[var(--color-muted)]">Enter payload expectations.</p>
+          )}
+        </Card>
+      </div>
+    </div>
+  </div>
+</Layout>

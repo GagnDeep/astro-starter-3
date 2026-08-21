@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+<Layout title={`${post.data.title} | Journal`} description={post.data.summary}>
+  <article class="max-w-3xl prose prose-invert prose-p:text-[var(--color-text)] prose-headings:text-[var(--color-text)] prose-headings:font-[family-name:var(--font-display)] prose-a:text-[var(--color-primary)]">
+    <a href="/posts" class="text-sm font-bold text-[var(--color-primary)] no-underline uppercase tracking-wide">&larr; Journal Index</a>
+    <header class="mt-8 mb-12 not-prose border-b border-[var(--color-border)] pb-8">
+      <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)] mb-4">{post.data.title}</h1>
+      <div class="flex gap-4 text-sm text-[var(--color-muted)] uppercase tracking-wide">
+        <time>{post.data.date.toLocaleDateString()}</time>
+        <span>By {post.data.author}</span>
+      </div>
+    </header>
+    <Content />
+
+    <footer class="mt-16 p-8 bg-[var(--color-surface)] border border-[var(--color-border)] cut-corner not-prose text-center">
+      <p class="text-[var(--color-muted)] mb-4">Are you facing similar engineering challenges?</p>
+      <a href="/contact" class="inline-block px-8 py-4 font-bold bg-[var(--color-primary)] text-[var(--color-base)] hover:bg-[var(--color-secondary)] transition-colors uppercase tracking-widest text-sm cut-corner font-[family-name:var(--font-sans)]">Work With Us</a>
+    </footer>
+  </article>
+</Layout>

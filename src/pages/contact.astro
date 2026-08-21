@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FormInput from '../components/FormInput.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="Contact | createfitnessapp" description="Get in touch to start building your health technology.">
+  <div class="max-w-2xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Contact</h1>
+    <p class="text-xl text-[var(--color-muted)]">
+      Ready to build? Tell us about your project. We typically respond within 24 hours.
+    </p>
+
+    <form class="space-y-6 mt-8" action="/success" method="POST" data-netlify="true" name="contact">
+      <div class="sr-only" aria-hidden="true">
+        <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+      </div>
+      <input type="hidden" name="form-name" value="contact" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <FormInput label="Name" name="name" required />
+        <FormInput label="Email" name="email" type="email" required />
+      </div>
+
+      <div class="flex flex-col mb-4">
+        <label for="message" class="mb-2 font-medium text-sm text-[var(--color-text)]">
+          Project Details <span class="text-[var(--color-primary)]" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows="5"
+          class="px-4 py-2 border border-[var(--color-border)] bg-[var(--color-base)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-primary)] transition-colors pulse-edge"
+        ></textarea>
+      </div>
+
+      <Button type="submit">Send Message</Button>
+    </form>
+  </div>
+</Layout>

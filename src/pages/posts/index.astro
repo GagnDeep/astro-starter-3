@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts');
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Layout title="Engineering Journal | createfitnessapp" description="Deep dives into health tech challenges.">
+  <div class="max-w-4xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Engineering Journal</h1>
+    <div class="space-y-8 mt-8">
+      {posts.map(post => (
+        <a href={`/posts/${post.slug}`} class="block group">
+          <article class="p-6 bg-[var(--color-surface)] border-l-4 border-l-[var(--color-primary)] border-y border-r border-y-[var(--color-border)] border-r-[var(--color-border)] hover:bg-[var(--color-border)] transition-colors cut-corner-sm">
+            <time class="text-xs text-[var(--color-primary)] font-bold uppercase tracking-widest">{post.data.date.toLocaleDateString()}</time>
+            <h2 class="text-2xl font-bold text-[var(--color-text)] my-2 group-hover:text-[var(--color-primary)] transition-colors font-[family-name:var(--font-display)]">{post.data.title}</h2>
+            <p class="text-[var(--color-muted)]">{post.data.summary}</p>
+          </article>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

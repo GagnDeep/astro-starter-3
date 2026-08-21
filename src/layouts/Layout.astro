@@ -1,87 +1,92 @@
 ---
-import path from "node:path";
-import "../styles/main.css";
-import site from "../../data/site.json";
-import Header from "../components/navigation/header.astro";
-import Footer from "../components/navigation/footer.astro";
-import { SEO } from "astro-seo";
+import '../styles/global.css';
+import '@fontsource/jetbrains-mono';
+import '@fontsource/space-grotesk';
+import SEO from '../components/SEO.astro';
 
-export interface SEOProps {
-  page_description: string | null;
-  featured_image: string | null;
-  featured_image_alt: string | null;
-  canonical_url: string | null;
-  no_index: boolean | null;
-  open_graph_type: string | null;
-  author_twitter_handle: string | null;
+interface Props {
+	title: string;
+	description?: string;
 }
 
-export interface Props {
-  title: string;
-  seo?: SEOProps;
-}
-
-const { seo, title } = Astro.props;
-const baseUrl = Astro.site?.toString() ?? "";
-
-let pageTitle = "";
-if (!title) {
-  pageTitle = site.site_title;
-} else if (Astro.url.pathname === "/") {
-  pageTitle = title;
-} else {
-  pageTitle = `${title} | ${site.site_title}`;
-}
-
-const description = seo?.page_description ?? site.description;
-const image = seo?.featured_image ?? site.image;
-const imagePath = path.join(baseUrl, image);
-const imageAlt = seo?.featured_image_alt ?? site.image_alt;
-const canonicalURL = new URL(seo?.canonical_url ?? Astro.url.pathname, baseUrl);
+const { title, description = "Fitness app development services. Expert design and engineering for health and fitness products." } = Astro.props;
 ---
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+        <link rel="alternate" type="application/rss+xml" title="createfitnessapp Technical Blog RSS Feed" href="/feed.xml" />
+        <SEO title={title} description={description} />
+	</head>
+	<body class="min-h-screen flex flex-col relative bg-[var(--color-base)] text-[var(--color-text)] antialiased">
 
-    <SEO
-      noindex={seo?.no_index || false}
-      title={pageTitle}
-      description={description}
-      canonical={canonicalURL.toString()}
-      openGraph={{
-        basic: {
-          title: pageTitle,
-          url: baseUrl?.toString(),
-          type: seo?.open_graph_type || "website",
-          image: imagePath,
-        },
-        optional: { description },
-        image: { url: imagePath, alt: imageAlt },
-      }}
-      twitter={{
-        creator: `${seo?.author_twitter_handle || site.twitter_site}`,
-        site: `${site.twitter_site}`,
-        card: "summary_large_image",
-      }}
-    />
-  </head>
-  <body class="flex flex-col min-h-screen">
-    <Header />
-    <main class="flex-1">
-      <slot />
-    </main>
-    <Footer />
-    <script>
-      if (window.inEditorMode) {
-        import("../scripts/register-components.ts").catch((error) => {
-          console.warn("Failed to load CloudCannon component registration:", error);
-        });
-      }
-    </script>
-  </body>
+		<div class="relative z-10 flex flex-col min-h-screen">
+			<header class="py-6 px-4 md:px-8 border-b border-[var(--color-border)]">
+				<div class="max-w-6xl mx-auto flex justify-between items-center">
+					<a href="/" class="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors">
+						createfitnessapp
+					</a>
+					<nav class="hidden md:flex gap-8 font-medium text-sm uppercase tracking-wider">
+						<a href="/tools" class="hover:text-[var(--color-primary)] transition-colors">Tools</a>
+						<a href="/library" class="hover:text-[var(--color-primary)] transition-colors">Library</a>
+						<a href="/topics" class="hover:text-[var(--color-primary)] transition-colors">Topics</a>
+						<a href="/glossary" class="hover:text-[var(--color-primary)] transition-colors">Glossary</a>
+						<a href="/posts" class="hover:text-[var(--color-primary)] transition-colors">Journal</a>
+						<a href="/about" class="hover:text-[var(--color-primary)] transition-colors">About</a>
+						<a href="/contact" class="hover:text-[var(--color-primary)] transition-colors">Contact</a>
+					</nav>
+				</div>
+			</header>
+
+			<main class="flex-grow max-w-6xl mx-auto w-full px-4 md:px-8 py-12">
+				<slot />
+			</main>
+
+			<footer class="py-12 px-4 md:px-8 border-t border-[var(--color-border)] mt-auto bg-[var(--color-surface)] cut-corner-sm mx-4 mb-4 md:mx-8">
+				<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+					<div>
+						<h3 class="font-[family-name:var(--font-display)] text-lg font-bold mb-4 text-[var(--color-primary)]">createfitnessapp</h3>
+						<p class="text-sm text-[var(--color-muted)]">Building the next generation of health and fitness applications.</p>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-secondary)]">Resources</h4>
+						<ul class="space-y-2 text-sm text-[var(--color-muted)]">
+							<li><a href="/library" class="hover:text-[var(--color-text)] transition-colors">Reference Library</a></li>
+							<li><a href="/glossary" class="hover:text-[var(--color-text)] transition-colors">Glossary</a></li>
+							<li><a href="/tools" class="hover:text-[var(--color-text)] transition-colors">Developer Tools</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-secondary)]">Company</h4>
+						<ul class="space-y-2 text-sm text-[var(--color-muted)]">
+							<li><a href="/about" class="hover:text-[var(--color-text)] transition-colors">About Us</a></li>
+							<li><a href="/pricing" class="hover:text-[var(--color-text)] transition-colors">Pricing</a></li>
+							<li><a href="/contact" class="hover:text-[var(--color-text)] transition-colors">Contact</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-secondary)]">Legal</h4>
+						<ul class="space-y-2 text-sm text-[var(--color-muted)]">
+							<li><a href="/legal" class="hover:text-[var(--color-text)] transition-colors">Privacy & Terms</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-[var(--color-border)] flex justify-between items-center text-xs text-[var(--color-muted)]">
+					<p>&copy; {new Date().getFullYear()} createfitnessapp. All rights reserved.</p>
+					<div class="sr-only" aria-hidden="true">
+						<form action="/honeypot-trap" method="post">
+							<input type="text" name="email_trap" tabindex="-1" autocomplete="off" />
+						</form>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</body>
 </html>

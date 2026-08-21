@@ -1,5 +1,21 @@
 ---
-import AboutPage from "../content/pages/about.astro";
+import Layout from '../layouts/Layout.astro';
 ---
 
-<AboutPage />
+<Layout title="About Us | createfitnessapp" description="About the team behind createfitnessapp. We engineer precision health technology.">
+  <div class="max-w-3xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">About Us</h1>
+    <div class="prose prose-lg text-[var(--color-text)]">
+      <p class="text-xl text-[var(--color-muted)]">
+        We are a collective of engineers and designers specializing exclusively in health and fitness technology.
+      </p>
+      <p>
+        Building a fitness app isn't just about drawing UI. It requires strict data compliance, understanding hardware sensor data streams, and building reliable sync engines. We reject the bloated, one-size-fits-all approach to software development.
+      </p>
+      <h2 class="text-2xl font-bold mt-8 mb-4 font-[family-name:var(--font-display)]">Our Philosophy: Kinetic Precision</h2>
+      <p>
+        Every millisecond of lag in a rep counter, every dropped heart-rate ping, and every confusing graph destroys trust. We build tools that feel as sharp, electric, and grounded as a perfect workout.
+      </p>
+    </div>
+  </div>
+</Layout>

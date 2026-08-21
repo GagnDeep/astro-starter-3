@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('library');
+  return docs.map(doc => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await doc.render();
+---
+<Layout title={`${doc.data.title} | Library`} description={doc.data.description}>
+  <article class="max-w-3xl prose prose-invert prose-p:text-[var(--color-text)] prose-headings:text-[var(--color-text)] prose-headings:font-[family-name:var(--font-display)] prose-a:text-[var(--color-primary)]">
+    <a href="/library" class="text-sm font-bold text-[var(--color-primary)] no-underline uppercase tracking-wide">&larr; Library Index</a>
+    <h1 class="mt-8">{doc.data.title}</h1>
+    <Content />
+
+    <div class="mt-12 p-6 bg-[var(--color-surface)] border border-[var(--color-border)] cut-corner-sm not-prose">
+      <h3 class="font-bold text-[var(--color-text)] mb-2 uppercase tracking-wide">Developer Guidelines</h3>
+      <p class="text-sm text-[var(--color-muted)]">Follow strict compliance standards when implementing this reference. Ensure proper encryption and routing rules. View <a href="/tools" class="text-[var(--color-primary)] hover:underline">Tools</a>.</p>
+    </div>
+  </article>
+</Layout>

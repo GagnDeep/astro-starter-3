@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  class?: string;
+}
+
+const { title, href, class: className = "" } = Astro.props;
+const Wrapper = href ? "a" : "div";
+const attrs = href ? { href } : {};
+---
+<Wrapper {...attrs} class={`block p-6 bg-[var(--color-surface)] hover:bg-[var(--color-border)] transition-colors cut-corner ${className}`}>
+  <h3 class="text-xl font-bold mb-2 text-[var(--color-text)] font-[family-name:var(--font-display)]">{title}</h3>
+  <div class="text-[var(--color-muted)] text-sm">
+    <slot />
+  </div>
+</Wrapper>

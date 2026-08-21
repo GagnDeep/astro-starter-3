@@ -1,13 +1,17 @@
-import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
-import editableRegions from "@cloudcannon/editable-regions/astro-integration";
-import mdx from "@astrojs/mdx";
-import tailwindcss from "@tailwindcss/vite";
+// @ts-check
+import { defineConfig } from 'astro/config';
 
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+
+import mdx from '@astrojs/mdx';
+
+// https://astro.build/config
 export default defineConfig({
-  site: "https://tiny-jackal.cloudvent.net/",
-  integrations: [react(), editableRegions(), mdx()],
+  site: 'https://createfitnessapp.com',
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss()]
   },
+
+  integrations: [sitemap(), mdx()]
 });

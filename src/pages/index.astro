@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout title="createfitnessapp | Fitness App Development">
+  <div class="space-y-24">
+    <section class="max-w-4xl pt-12">
+      <h1 class="text-5xl md:text-7xl font-bold leading-none mb-8 text-[var(--color-primary)]">
+        KINETIC<br/>PRECISION.
+      </h1>
+      <p class="text-xl md:text-2xl text-[var(--color-muted)] leading-relaxed font-light mb-12 max-w-2xl">
+        We engineer high-performance health technology. Real data, seamless syncing, and flawless user experiences across iOS and Android.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6">
+        <Button href="/contact">Build With Us</Button>
+        <Button href="/library" variant="secondary">View Reference</Button>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-8 pt-12 border-t border-[var(--color-border)]">
+      <div>
+        <h2 class="text-2xl font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-text)]">01. Architecture</h2>
+        <p class="text-[var(--color-muted)]">HIPAA-compliant data pipelines. Real-time sensor ingestion. We design backends that don't crumble under load.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-text)]">02. Interfaces</h2>
+        <p class="text-[var(--color-muted)]">No more sluggish React Native charts. We utilize native modules for ultra-smooth 60fps graph rendering.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold mb-4 font-[family-name:var(--font-display)] text-[var(--color-text)]">03. Logic</h2>
+        <p class="text-[var(--color-muted)]">Algorithms built on verified kinesiology constants, not guesswork. See our <a href="/tools" class="text-[var(--color-secondary)] hover:underline">Tools</a> to verify.</p>
+      </div>
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+
+const topics = await getCollection('taxonomy');
+---
+<Layout title="Topics | createfitnessapp" description="Architectural patterns by app category.">
+  <div class="max-w-4xl space-y-8">
+    <h1 class="text-4xl md:text-5xl font-bold font-[family-name:var(--font-display)]">Topics</h1>
+    <div class="grid md:grid-cols-2 gap-4 mt-8">
+      {topics.map(topic => (
+        <Card title={topic.data.title} href={`/topics/${topic.slug}`}>
+          {topic.data.description}
+        </Card>
+      ))}
+    </div>
+  </div>
+</Layout>
